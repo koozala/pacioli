@@ -878,9 +878,6 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="PruefenLaeuft" xml:space="preserve">
     <value>Validating …</value>
   </data>
-  <data name="Pruefergebnis" xml:space="preserve">
-    <value>Result</value>
-  </data>
   <data name="PruefergebnisTip" xml:space="preserve">
     <value>Shows the result of the last online validation of this document.</value>
   </data>
@@ -901,6 +898,12 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   </data>
   <data name="ApiKeyPrompt" xml:space="preserve">
     <value>Enter the API key for the W System service. Pacioli keeps the key encrypted in the file pacioli.db.</value>
+  </data>
+  <data name="ApiKeyWebsiteLink" xml:space="preserve">
+    <value>W System (wsystem.dev)</value>
+  </data>
+  <data name="ApiKeyGetKeyLink" xml:space="preserve">
+    <value>Get a free API key</value>
   </data>
   <data name="ApiKeyPrivacy" xml:space="preserve">
     <value>Note: For each online validation, Pacioli sends the full invoice file to api.wsystem.dev.</value>

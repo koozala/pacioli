@@ -50,11 +50,8 @@ namespace Pacioli.WindowsApp.Controls
             FF_CloseButton.Text = Resources.Schliessen;
             closeButtonTip.SetToolTip(FF_CloseButton, Resources.DokumentSchliessen);
 
-            FF_ValidateButton.Text = Resources.PruefenOnline;
-            closeButtonTip.SetToolTip(FF_ValidateButton, Resources.PruefenOnlineTip);
-
-            FF_ShowValidationButton.Text = Resources.Pruefergebnis;
-            closeButtonTip.SetToolTip(FF_ShowValidationButton, Resources.PruefergebnisTip);
+            FF_ShowValidationButton.Text = Resources.PruefenOnline;
+            UpdateValidationTooltip();
         }
 
         /*
@@ -309,12 +306,19 @@ namespace Pacioli.WindowsApp.Controls
             UpdateColumns();
         }
 
-        private async void FF_ValidateButton_Click(object sender, EventArgs e)
+        private async void FF_ShowValidationButton_Click(object sender, EventArgs e)
         {
-            await ValidateOnlineAsync();
+            if (LastValidation != null)
+            {
+                ShowValidationResult();
+            }
+            else
+            {
+                await ValidateOnlineAsync();
+            }
         }
 
-        private void FF_ShowValidationButton_Click(object sender, EventArgs e)
+        private void FF_ValidationStatusLabel_Click(object? sender, EventArgs e)
         {
             ShowValidationResult();
         }
@@ -443,18 +447,41 @@ namespace Pacioli.WindowsApp.Controls
         private void SetValidating(bool validating)
         {
             IsValidating = validating;
-            FF_ValidateButton.Enabled = !validating;
-            FF_ValidateButton.Text = validating ? Resources.PruefenLaeuft : Resources.PruefenOnline;
+            FF_ShowValidationButton.Enabled = !validating;
+            FF_ShowValidationButton.Text = validating ? Resources.PruefenLaeuft : Resources.PruefenOnline;
             UseWaitCursor = validating;
         }
 
-        /* The button of the result has the color of the result: green if valid, red if not. */
+        /* Shows the status panel ("Gültig" / "Nicht gültig") with its result color. */
         private void UpdateValidationButton()
         {
-            FF_ShowValidationButton.Enabled = LastValidation != null;
-            FF_ShowValidationButton.BackColor = LastValidation == null
-                ? Color.SlateGray
-                : LastValidation.Valid ? Color.SeaGreen : Color.Firebrick;
+            if (LastValidation == null)
+            {
+                FF_ValidationStatusLabel.Visible = false;
+            }
+            else
+            {
+                FF_ValidationStatusLabel.Text = LastValidation.Valid
+                    ? Resources.vrValid
+                    : Resources.vrInvalid;
+                FF_ValidationStatusLabel.BackColor = LastValidation.Valid
+                    ? Color.FromArgb(74, 222, 128)
+                    : Color.FromArgb(220, 38, 38);
+                FF_ValidationStatusLabel.ForeColor = LastValidation.Valid
+                    ? Color.FromArgb(10, 46, 20)
+                    : Color.White;
+                FF_ValidationStatusLabel.Visible = true;
+            }
+
+            UpdateValidationTooltip();
+        }
+
+        private void UpdateValidationTooltip()
+        {
+            closeButtonTip.SetToolTip(FF_ShowValidationButton,
+                LastValidation == null ? Resources.PruefenOnlineTip : Resources.PruefergebnisTip);
+            closeButtonTip.SetToolTip(FF_ValidationStatusLabel,
+                LastValidation == null ? null : Resources.PruefergebnisTip);
         }
 
         private void UsageMonitor_Changed(object? sender, EventArgs e)

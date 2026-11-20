@@ -178,6 +178,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Kostenlosen API-Schlüssel abrufen.
+        /// </summary>
+        public static string ApiKeyGetKeyLink {
+            get {
+                return ResourceManager.GetString("ApiKeyGetKeyLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hinweis: Bei jeder Online-Prüfung sendet Pacioli die vollständige Rechnungsdatei an api.wsystem.dev..
         /// </summary>
         public static string ApiKeyPrivacy {
@@ -219,6 +228,15 @@ namespace Pacioli.Language.Resources {
         public static string ApiKeyTitle {
             get {
                 return ResourceManager.GetString("ApiKeyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to W System (wsystem.dev).
+        /// </summary>
+        public static string ApiKeyWebsiteLink {
+            get {
+                return ResourceManager.GetString("ApiKeyWebsiteLink", resourceCulture);
             }
         }
         
@@ -1448,15 +1466,6 @@ namespace Pacioli.Language.Resources {
         public static string PruefenOnlineTip {
             get {
                 return ResourceManager.GetString("PruefenOnlineTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Prüfergebnis.
-        /// </summary>
-        public static string Pruefergebnis {
-            get {
-                return ResourceManager.GetString("Pruefergebnis", resourceCulture);
             }
         }
         

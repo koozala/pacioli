@@ -878,9 +878,6 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="PruefenLaeuft" xml:space="preserve">
     <value>Prüfung läuft …</value>
   </data>
-  <data name="Pruefergebnis" xml:space="preserve">
-    <value>Prüfergebnis</value>
-  </data>
   <data name="PruefergebnisTip" xml:space="preserve">
     <value>Zeigt das Ergebnis der letzten Online-Prüfung dieses Dokuments.</value>
   </data>
@@ -901,6 +898,12 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   </data>
   <data name="ApiKeyPrompt" xml:space="preserve">
     <value>Geben Sie den API-Schlüssel für den Dienst W System ein. Pacioli speichert den Schlüssel verschlüsselt in der Datei pacioli.db.</value>
+  </data>
+  <data name="ApiKeyWebsiteLink" xml:space="preserve">
+    <value>W System (wsystem.dev)</value>
+  </data>
+  <data name="ApiKeyGetKeyLink" xml:space="preserve">
+    <value>Kostenlosen API-Schlüssel abrufen</value>
   </data>
   <data name="ApiKeyPrivacy" xml:space="preserve">
     <value>Hinweis: Bei jeder Online-Prüfung sendet Pacioli die vollständige Rechnungsdatei an api.wsystem.dev.</value>

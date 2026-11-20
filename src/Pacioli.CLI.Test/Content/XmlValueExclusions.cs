@@ -134,6 +134,16 @@ namespace Pacioli.CLI.Test.Content
                 "The text of a UBL payment term with a discount of XRechnung (#SKONTO#).",
                 value => value.Contains("#SKONTO#", StringComparison.Ordinal)),
 
+            /*
+             * A customs tariff number (scheme "HS") gets the fixed label "Zolltarifnr."
+             * in place of the class name from the XML, which is "Zolltarifnummer".
+             * Other classifications still show their class name.
+             */
+            new("/DesignatedProductClassification/ClassName", ExclusionKind.NotRendered,
+                "The class name of a customs tariff number (\"Zolltarifnummer\"). " +
+                "The page shows the fixed label \"Zolltarifnr.\" in its place.",
+                value => string.Equals(value, "Zolltarifnummer", StringComparison.OrdinalIgnoreCase)),
+
             /* ---------------------------------------------------------------
              * Kind 2: the renderer does not show these values yet.
              * Each entry is a task for the renderer.

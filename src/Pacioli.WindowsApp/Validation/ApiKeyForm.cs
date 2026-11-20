@@ -1,5 +1,7 @@
 using Pacioli.Config.Persistence;
 using Pacioli.Language.Resources;
+using System.ComponentModel;
+using System.Diagnostics;
 
 namespace Pacioli.WindowsApp.Validation
 {
@@ -11,11 +13,15 @@ namespace Pacioli.WindowsApp.Validation
      */
     public sealed class ApiKeyForm : Form
     {
+        const string WebsiteUrl = "https://wsystem.dev";
+        const string FreeKeyUrl = "https://api.wsystem.dev/account/free-key?ref=cold-de-pacioli";
+
         readonly TextBox keyBox = new TextBox();
         readonly CheckBox showKey = new CheckBox();
         readonly Button saveButton = new Button();
         readonly Button removeButton = new Button();
         readonly Button cancelButton = new Button();
+        readonly ToolTip linkTip = new ToolTip();
 
         readonly ConfigDb db;
 
@@ -59,8 +65,19 @@ namespace Pacioli.WindowsApp.Validation
                 AutoSize = true,
                 MaximumSize = new Size(textWidth, 0),
                 Text = Resources.ApiKeyPrompt,
+                Margin = new Padding(0, 0, 0, 6)
+            };
+
+            var links = new FlowLayoutPanel
+            {
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                MaximumSize = new Size(textWidth, 0),
                 Margin = new Padding(0, 0, 0, 8)
             };
+
+            links.Controls.Add(CreateLink(Resources.ApiKeyWebsiteLink, WebsiteUrl, new Padding(0, 0, 16, 0)));
+            links.Controls.Add(CreateLink(Resources.ApiKeyGetKeyLink, FreeKeyUrl, new Padding(0)));
 
             keyBox.Width = textWidth;
             keyBox.UseSystemPasswordChar = true;
@@ -109,6 +126,7 @@ namespace Pacioli.WindowsApp.Validation
             CancelButton = cancelButton;
 
             layout.Controls.Add(prompt);
+            layout.Controls.Add(links);
             layout.Controls.Add(keyBox);
             layout.Controls.Add(showKey);
             layout.Controls.Add(privacy);
@@ -116,6 +134,42 @@ namespace Pacioli.WindowsApp.Validation
             Controls.Add(layout);
 
             UpdateButtons();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                linkTip.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        LinkLabel CreateLink(string text, string url, Padding margin)
+        {
+            var link = new LinkLabel
+            {
+                AutoSize = true,
+                Text = text,
+                Margin = margin
+            };
+            linkTip.SetToolTip(link, url);
+            link.LinkClicked += (sender, e) => OpenUrl(url);
+            return link;
+        }
+
+        static void OpenUrl(string url)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            catch (Win32Exception)
+            {
+            }
+            catch (InvalidOperationException)
+            {
+            }
         }
 
         void UpdateButtons()

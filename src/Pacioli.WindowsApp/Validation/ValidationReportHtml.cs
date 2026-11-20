@@ -17,9 +17,9 @@ namespace Pacioli.WindowsApp.Validation
     {
         /* The style of this page. HtmlPage gives the style that all pages share. */
         const string Style = @"
-.badge { display: inline-block; padding: 4px 12px; border-radius: 4px; color: #ffffff; font-weight: 600; margin-right: 8px; }
-.badge.ok { background: var(--ok); }
-.badge.bad { background: var(--bad); }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: 600; margin-right: 8px; }
+.badge.ok { background: #4ade80; color: #0a2e14; }
+.badge.bad { background: #dc2626; color: #ffffff; }
 td.rule { white-space: nowrap; font-weight: 600; }
 td.rule .set { display: block; font-weight: normal; color: var(--muted); font-size: 12px; }
 .error td.rule { color: var(--bad); }

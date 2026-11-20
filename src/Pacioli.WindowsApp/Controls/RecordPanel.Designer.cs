@@ -36,8 +36,8 @@
             F_DragDropLabel = new Label();
             FF_ButtonPanel = new FlowLayoutPanel();
             FF_ShowXmlButton = new Button();
-            FF_ValidateButton = new Button();
             FF_ShowValidationButton = new Button();
+            FF_ValidationStatusLabel = new Label();
             FF_CloseButton = new Button();
             F_ButtonRow = new TableLayoutPanel();
             FF_UsageLabel = new Label();
@@ -161,8 +161,8 @@
             // FF_ButtonPanel
             // 
             FF_ButtonPanel.Controls.Add(FF_ShowXmlButton);
-            FF_ButtonPanel.Controls.Add(FF_ValidateButton);
             FF_ButtonPanel.Controls.Add(FF_ShowValidationButton);
+            FF_ButtonPanel.Controls.Add(FF_ValidationStatusLabel);
             FF_ButtonPanel.Controls.Add(FF_CloseButton);
             FF_ButtonPanel.Dock = DockStyle.Fill;
             FF_ButtonPanel.Location = new Point(3, 3);
@@ -182,34 +182,35 @@
             FF_ShowXmlButton.UseVisualStyleBackColor = false;
             FF_ShowXmlButton.Click += FF_ShowXmlButton_Click;
             // 
-            // FF_ValidateButton
-            // 
-            FF_ValidateButton.AutoSize = true;
-            FF_ValidateButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            FF_ValidateButton.BackColor = Color.Teal;
-            FF_ValidateButton.ForeColor = Color.White;
-            FF_ValidateButton.Location = new Point(121, 3);
-            FF_ValidateButton.MinimumSize = new Size(112, 46);
-            FF_ValidateButton.Name = "FF_ValidateButton";
-            FF_ValidateButton.Size = new Size(112, 46);
-            FF_ValidateButton.TabIndex = 1;
-            FF_ValidateButton.UseVisualStyleBackColor = false;
-            FF_ValidateButton.Click += FF_ValidateButton_Click;
-            // 
             // FF_ShowValidationButton
             // 
             FF_ShowValidationButton.AutoSize = true;
             FF_ShowValidationButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             FF_ShowValidationButton.BackColor = Color.SlateGray;
-            FF_ShowValidationButton.Enabled = false;
             FF_ShowValidationButton.ForeColor = Color.White;
-            FF_ShowValidationButton.Location = new Point(239, 3);
+            FF_ShowValidationButton.Location = new Point(121, 3);
             FF_ShowValidationButton.MinimumSize = new Size(112, 46);
             FF_ShowValidationButton.Name = "FF_ShowValidationButton";
             FF_ShowValidationButton.Size = new Size(112, 46);
-            FF_ShowValidationButton.TabIndex = 2;
+            FF_ShowValidationButton.TabIndex = 1;
             FF_ShowValidationButton.UseVisualStyleBackColor = false;
             FF_ShowValidationButton.Click += FF_ShowValidationButton_Click;
+            // 
+            // FF_ValidationStatusLabel
+            // 
+            FF_ValidationStatusLabel.AutoSize = true;
+            FF_ValidationStatusLabel.Cursor = Cursors.Hand;
+            FF_ValidationStatusLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            FF_ValidationStatusLabel.Location = new Point(239, 3);
+            FF_ValidationStatusLabel.Margin = new Padding(3);
+            FF_ValidationStatusLabel.MinimumSize = new Size(112, 46);
+            FF_ValidationStatusLabel.Name = "FF_ValidationStatusLabel";
+            FF_ValidationStatusLabel.Padding = new Padding(12, 0, 12, 0);
+            FF_ValidationStatusLabel.Size = new Size(112, 46);
+            FF_ValidationStatusLabel.TabIndex = 2;
+            FF_ValidationStatusLabel.TextAlign = ContentAlignment.MiddleCenter;
+            FF_ValidationStatusLabel.Visible = false;
+            FF_ValidationStatusLabel.Click += FF_ValidationStatusLabel_Click;
             // 
             // FF_CloseButton
             // 
@@ -257,8 +258,8 @@
         private FlowLayoutPanel FF_ButtonPanel;
         private Button FF_ShowXmlButton;
         private Button FF_CloseButton;
-        private Button FF_ValidateButton;
         private Button FF_ShowValidationButton;
+        private Label FF_ValidationStatusLabel;
         private TableLayoutPanel F_ButtonRow;
         private Label FF_UsageLabel;
     }
