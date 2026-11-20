@@ -430,6 +430,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Zolltarifnr..
+        /// </summary>
+        public static string customsTariffNumber {
+            get {
+                return ResourceManager.GetString("customsTariffNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Datei zum Anzeigen hier ablegen.
         /// </summary>
         public static string DateiHierAblegen {
