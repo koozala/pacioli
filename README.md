@@ -41,17 +41,34 @@ Liest eine Zugferd-Datei mit dem Namen "zugferdfile.pdf" ein und speichert die d
 
 `pacioli-cmd.exe -in zugferdfile.pdf -output-folder c:\tmp -xmlname erech.xml`
 
+#### Beispiel: E-Rechnung prüfen
+
+Prüft die Datei gegen XSD und Schematron (EN 16931, ZUGFeRD/Factur-X, XRechnung) und schreibt einen Prüfbericht im Format des Mustang-Validators. Der Exit-Code ist 0 (gültig), 1 (ungültig) oder 2 (Datei nicht lesbar).
+
+`pacioli-cmd.exe -in zugferdfile.pdf -validate -output-folder c:\tmp -report bericht.xml`
+
 #### Alle Optionen anzeigen
 
 ```
 pacioli-cmd.exe -?
 Usage:
-pacioli-cmd.exe -in <file> [-output-folder <folder>] [-genpdf [-pdfname <file>]] [-xmlname <file>]
+pacioli-cmd.exe -in <file> [-output-folder <folder>] [-genpdf [-pdfname <file>]] [-xmlname <file>] [-validate] [-report <file>] [-no-notices]
  -?                        Show usage
  -in <file>                Read input from file, could be a XML or a PDF file (Zugferd input)
  -genpdf                   Generate PDF rendering; if no pdfname is given, the filename will be generated
  -output-folder <folder>   Where to put output files
  -pdfname <file>           Name of the generated PDF file
  -xmlname <file>           If given, the XML file will be copied/extracted
+ -validate                 Validate the input file (XSD, Schematron of EN 16931, Factur-X/ZUGFeRD, XRechnung)
+ -report <file>            Write the validation report as XML (the form of the Mustang report); implies -validate
+ -no-notices               Do not report XRechnung findings of a BASIC or EN 16931 invoice as notices
+
+Exit code with -validate: 0 = valid, 1 = invalid, 2 = the file cannot be read.
 ```
+
+## Prüfung (Validierung)
+
+Pacioli prüft jede E-Rechnung beim Öffnen. Die Schaltfläche neben "XML" zeigt das Ergebnis (grün: gültig, orange: Warnungen, rot: ungültig) und öffnet die Liste der Meldungen. Die automatische Prüfung lässt sich in den Einstellungen abschalten; die Schaltfläche prüft dann auf Anforderung.
+
+Die Prüfung ist eine Portierung des Validators des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) und verwendet dessen Prüfregeln. Die PDF/A-Konformität selbst prüft Pacioli nicht (Mustang nutzt dafür veraPDF); geprüft werden die XMP-Metadaten und die PDF/A-Kennung. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
 

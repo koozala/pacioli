@@ -113,7 +113,7 @@ namespace Pacioli.Config.Persistence
                 var command = connection.CreateCommand();
                 command.CommandText =
                     @"
-SELECT User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData
+SELECT User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData, ValidateOnOpen
 FROM UserPreferences
 WHERE User = $user
 ";
@@ -135,6 +135,7 @@ WHERE User = $user
                         preferences.PerformUpdateCheck =
                             Bool(reader, "PerformUpdateCheck", preferences.PerformUpdateCheck);
                         preferences.SendRatingData = Bool(reader, "SendRatingData", preferences.SendRatingData);
+                        preferences.ValidateOnOpen = Bool(reader, "ValidateOnOpen", preferences.ValidateOnOpen);
                     }
                 }
                 return preferences;
@@ -151,7 +152,7 @@ WHERE User = $user
                 command.CommandText =
                     @"
 UPDATE UserPreferences
-SET Folder = $folder, AttachmentFolder = $attachFlr, Language = $lang, OpenAfterSave = $openAfterSave, PerformUpdateCheck = $performUpdateCheck, SendRatingData = $sendRatingData
+SET Folder = $folder, AttachmentFolder = $attachFlr, Language = $lang, OpenAfterSave = $openAfterSave, PerformUpdateCheck = $performUpdateCheck, SendRatingData = $sendRatingData, ValidateOnOpen = $validateOnOpen
 WHERE User = $user
 ";
                 AddParameters(command, pref);
@@ -161,8 +162,8 @@ WHERE User = $user
                     var command2 = connection.CreateCommand();
                     command2.CommandText =
                         @"
-INSERT INTO UserPreferences
-VALUES ($user, $folder, $attachFlr, $lang, $openAfterSave, $performUpdateCheck, $sendRatingData)
+INSERT INTO UserPreferences (User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData, ValidateOnOpen)
+VALUES ($user, $folder, $attachFlr, $lang, $openAfterSave, $performUpdateCheck, $sendRatingData, $validateOnOpen)
 ";
                     AddParameters(command2, pref);
                     r = command2.ExecuteNonQuery();
@@ -199,6 +200,7 @@ VALUES ($user, $folder, $attachFlr, $lang, $openAfterSave, $performUpdateCheck, 
             command.Parameters.AddWithValue("$openAfterSave", pref.OpenAfterSave);
             command.Parameters.AddWithValue("$performUpdateCheck", pref.PerformUpdateCheck);
             command.Parameters.AddWithValue("$sendRatingData", pref.SendRatingData);
+            command.Parameters.AddWithValue("$validateOnOpen", pref.ValidateOnOpen);
         }
 
         public void SaveProgramInfoVersionName(string versionName)
@@ -314,9 +316,31 @@ VALUES ($name)
                 var command = connection.CreateCommand();
                 command.CommandText =
                     @"
-CREATE TABLE IF NOT EXISTS UserPreferences (User TEXT, Folder TEXT, AttachmentFolder TEXT, Language TEXT, OpenAfterSave BOOLEAN, PerformUpdateCheck BOOLEAN, SendRatingData BOOLEAN)
+CREATE TABLE IF NOT EXISTS UserPreferences (User TEXT, Folder TEXT, AttachmentFolder TEXT, Language TEXT, OpenAfterSave BOOLEAN, PerformUpdateCheck BOOLEAN, SendRatingData BOOLEAN, ValidateOnOpen BOOLEAN)
 ";
                 command.ExecuteNonQuery();
+
+                AddColumnIfMissing(connection, "ValidateOnOpen", "BOOLEAN");
+            }
+        }
+
+        /*
+         * Adds a column that a newer version of Pacioli needs to a table of an older
+         * version. Without the column, the read gives "no such column", and
+         * RepairAnOldTable would then drop the table with the settings of the user.
+         * The new column holds no value; the read then gives the default.
+         */
+        static void AddColumnIfMissing(SqliteConnection connection, string column, string type)
+        {
+            var check = connection.CreateCommand();
+            check.CommandText = "SELECT COUNT(*) FROM pragma_table_info('UserPreferences') WHERE name = $column";
+            check.Parameters.AddWithValue("$column", column);
+
+            if (Convert.ToInt64(check.ExecuteScalar()) == 0)
+            {
+                var alter = connection.CreateCommand();
+                alter.CommandText = $"ALTER TABLE UserPreferences ADD COLUMN {column} {type}";
+                alter.ExecuteNonQuery();
             }
         }
 

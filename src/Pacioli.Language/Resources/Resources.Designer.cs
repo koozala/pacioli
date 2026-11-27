@@ -358,15 +358,6 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zolltarifnr..
-        /// </summary>
-        public static string customsTariffNumber {
-            get {
-                return ResourceManager.GetString("customsTariffNumber", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Alle Beträge in.
         /// </summary>
         public static string currencyNote {
@@ -381,6 +372,15 @@ namespace Pacioli.Language.Resources {
         public static string customerNo {
             get {
                 return ResourceManager.GetString("customerNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zolltarifnr..
+        /// </summary>
+        public static string customsTariffNumber {
+            get {
+                return ResourceManager.GetString("customsTariffNumber", resourceCulture);
             }
         }
         
@@ -1065,6 +1065,24 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Beim Öffnen automatisch prüfen.
+        /// </summary>
+        public static string settingValidateOnOpen {
+            get {
+                return ResourceManager.GetString("settingValidateOnOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-Rechnung prüfen.
+        /// </summary>
+        public static string settingValidationLabel {
+            get {
+                return ResourceManager.GetString("settingValidationLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lieferung durch.
         /// </summary>
         public static string shipFrom {
@@ -1079,15 +1097,6 @@ namespace Pacioli.Language.Resources {
         public static string shipTo {
             get {
                 return ResourceManager.GetString("shipTo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to bis.
-        /// </summary>
-        public static string until {
-            get {
-                return ResourceManager.GetString("until", resourceCulture);
             }
         }
         
@@ -2231,6 +2240,267 @@ namespace Pacioli.Language.Resources {
         public static string UnsereBestellnummer {
             get {
                 return ResourceManager.GetString("UnsereBestellnummer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to bis.
+        /// </summary>
+        public static string until {
+            get {
+                return ResourceManager.GetString("until", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prüfung.
+        /// </summary>
+        public static string validationButton {
+            get {
+                return ResourceManager.GetString("validationButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meldung.
+        /// </summary>
+        public static string validationColMessage {
+            get {
+                return ResourceManager.GetString("validationColMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teil.
+        /// </summary>
+        public static string validationColPart {
+            get {
+                return ResourceManager.GetString("validationColPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regel.
+        /// </summary>
+        public static string validationColRule {
+            get {
+                return ResourceManager.GetString("validationColRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Art.
+        /// </summary>
+        public static string validationColSeverity {
+            get {
+                return ResourceManager.GetString("validationColSeverity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kopieren.
+        /// </summary>
+        public static string validationCopy {
+            get {
+                return ResourceManager.GetString("validationCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fehler, {1} Warnungen, {2} Hinweise.
+        /// </summary>
+        public static string validationCounts {
+            get {
+                return ResourceManager.GetString("validationCounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Prüfung ist fehlgeschlagen: {0}.
+        /// </summary>
+        public static string validationFailed {
+            get {
+                return ResourceManager.GetString("validationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ungültig, {0} Fehler.
+        /// </summary>
+        public static string validationInvalid {
+            get {
+                return ResourceManager.GetString("validationInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Meldungen..
+        /// </summary>
+        public static string validationNoFindings {
+            get {
+                return ResourceManager.GetString("validationNoFindings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht geprüft.
+        /// </summary>
+        public static string validationNotRun {
+            get {
+                return ResourceManager.GetString("validationNotRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PDF.
+        /// </summary>
+        public static string validationPartPdf {
+            get {
+                return ResourceManager.GetString("validationPartPdf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to XML.
+        /// </summary>
+        public static string validationPartXml {
+            get {
+                return ResourceManager.GetString("validationPartXml", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PDF/A laut Metadaten: {0}. Die PDF/A-Konformität selbst wird nicht geprüft..
+        /// </summary>
+        public static string validationPdfA {
+            get {
+                return ResourceManager.GetString("validationPdfA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to keine Angabe.
+        /// </summary>
+        public static string validationPdfANone {
+            get {
+                return ResourceManager.GetString("validationPdfANone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profil: {0}.
+        /// </summary>
+        public static string validationProfile {
+            get {
+                return ResourceManager.GetString("validationProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Prüfregeln fehlen im Ordner „Validation“ des Programms..
+        /// </summary>
+        public static string validationResourcesMissing {
+            get {
+                return ResourceManager.GetString("validationResourcesMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prüfung läuft ….
+        /// </summary>
+        public static string validationRunning {
+            get {
+                return ResourceManager.GetString("validationRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fehler.
+        /// </summary>
+        public static string validationSeverityError {
+            get {
+                return ResourceManager.GetString("validationSeverityError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ausnahme.
+        /// </summary>
+        public static string validationSeverityException {
+            get {
+                return ResourceManager.GetString("validationSeverityException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schwerer Fehler.
+        /// </summary>
+        public static string validationSeverityFatal {
+            get {
+                return ResourceManager.GetString("validationSeverityFatal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweis.
+        /// </summary>
+        public static string validationSeverityNotice {
+            get {
+                return ResourceManager.GetString("validationSeverityNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warnung.
+        /// </summary>
+        public static string validationSeverityWarning {
+            get {
+                return ResourceManager.GetString("validationSeverityWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweise zeigen.
+        /// </summary>
+        public static string validationShowNotices {
+            get {
+                return ResourceManager.GetString("validationShowNotices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jetzt prüfen.
+        /// </summary>
+        public static string validationStart {
+            get {
+                return ResourceManager.GetString("validationStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prüfung.
+        /// </summary>
+        public static string validationTitle {
+            get {
+                return ResourceManager.GetString("validationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gültig.
+        /// </summary>
+        public static string validationValid {
+            get {
+                return ResourceManager.GetString("validationValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gültig, {0} Warnungen.
+        /// </summary>
+        public static string validationValidWithWarnings {
+            get {
+                return ResourceManager.GetString("validationValidWithWarnings", resourceCulture);
             }
         }
         

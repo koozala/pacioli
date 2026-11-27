@@ -18,6 +18,9 @@ namespace Pacioli.Config.Persistence
         public bool PerformUpdateCheck { get; set; }
         public bool SendRatingData { get; set; }
 
+        /* Validate each document when it opens. The user can switch it off in the settings. */
+        public bool ValidateOnOpen { get; set; }
+
         public static UserPreferences LoadPreferences()
         {
             ConfigDb cdb = new ConfigDb();
@@ -35,6 +38,7 @@ namespace Pacioli.Config.Persistence
             OpenAfterSave = true;
             PerformUpdateCheck = true;
             SendRatingData = true;
+            ValidateOnOpen = true;
         }
 
         /*

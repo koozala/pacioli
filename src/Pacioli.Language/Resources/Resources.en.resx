@@ -869,4 +869,94 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="buyerElectronicAddress" xml:space="preserve">
     <value>Buyer</value>
   </data>
+  <data name="validationTitle" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="validationButton" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="validationRunning" xml:space="preserve">
+    <value>Validating …</value>
+  </data>
+  <data name="validationNotRun" xml:space="preserve">
+    <value>Not validated</value>
+  </data>
+  <data name="validationValid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="validationValidWithWarnings" xml:space="preserve">
+    <value>Valid, {0} warnings</value>
+  </data>
+  <data name="validationInvalid" xml:space="preserve">
+    <value>Invalid, {0} errors</value>
+  </data>
+  <data name="validationCounts" xml:space="preserve">
+    <value>{0} errors, {1} warnings, {2} notices</value>
+  </data>
+  <data name="validationProfile" xml:space="preserve">
+    <value>Profile: {0}</value>
+  </data>
+  <data name="validationPdfA" xml:space="preserve">
+    <value>PDF/A according to the metadata: {0}. The PDF/A conformance itself is not checked.</value>
+  </data>
+  <data name="validationPdfANone" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="validationStart" xml:space="preserve">
+    <value>Validate now</value>
+  </data>
+  <data name="validationFailed" xml:space="preserve">
+    <value>The validation failed: {0}</value>
+  </data>
+  <data name="validationResourcesMissing" xml:space="preserve">
+    <value>The validation rules are missing in the folder "Validation" of the program.</value>
+  </data>
+  <data name="validationColSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="validationColRule" xml:space="preserve">
+    <value>Rule</value>
+  </data>
+  <data name="validationColMessage" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="validationColPart" xml:space="preserve">
+    <value>Part</value>
+  </data>
+  <data name="validationSeverityError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="validationSeverityWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="validationSeverityNotice" xml:space="preserve">
+    <value>Notice</value>
+  </data>
+  <data name="validationSeverityFatal" xml:space="preserve">
+    <value>Fatal error</value>
+  </data>
+  <data name="validationSeverityException" xml:space="preserve">
+    <value>Exception</value>
+  </data>
+  <data name="validationShowNotices" xml:space="preserve">
+    <value>Show notices</value>
+  </data>
+  <data name="validationCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="validationNoFindings" xml:space="preserve">
+    <value>No findings.</value>
+  </data>
+  <data name="validationPartPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="validationPartXml" xml:space="preserve">
+    <value>XML</value>
+  </data>
+  <data name="settingValidationLabel" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="settingValidateOnOpen" xml:space="preserve">
+    <value>Validate automatically when opening</value>
+  </data>
 </root>

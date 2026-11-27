@@ -16,6 +16,15 @@ namespace Pacioli.CLI.Headless
         public string? PdfName { get; set; } = null;
         public string? XmlName { get; set; } = null;
 
+        /* Validate the input file. See Pacioli.Validation. */
+        public bool Validate { get; set; } = false;
+
+        /* The file for the validation report in XML (the form of the Mustang report). */
+        public string? ReportName { get; set; } = null;
+
+        /* Do not report the XRechnung findings of a BASIC or EN 16931 invoice as notices. */
+        public bool NoNotices { get; set; } = false;
+
         public Arguments(string[] args)
         {
             int i = 0;
@@ -51,6 +60,23 @@ namespace Pacioli.CLI.Headless
                 {
                     XmlName = args[i + 1];
                     i += 2;
+                }
+                else if (args[i] == "-validate")
+                {
+                    Validate = true;
+                    i++;
+                }
+                else if (args[i] == "-report")
+                {
+                    /* A report needs a validation. */
+                    Validate = true;
+                    ReportName = args[i + 1];
+                    i += 2;
+                }
+                else if (args[i] == "-no-notices")
+                {
+                    NoNotices = true;
+                    i++;
                 }
                 else
                 {

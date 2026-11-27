@@ -869,4 +869,94 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="buyerElectronicAddress" xml:space="preserve">
     <value>Käufer</value>
   </data>
+  <data name="validationTitle" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="validationButton" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="validationRunning" xml:space="preserve">
+    <value>Prüfung läuft …</value>
+  </data>
+  <data name="validationNotRun" xml:space="preserve">
+    <value>Nicht geprüft</value>
+  </data>
+  <data name="validationValid" xml:space="preserve">
+    <value>Gültig</value>
+  </data>
+  <data name="validationValidWithWarnings" xml:space="preserve">
+    <value>Gültig, {0} Warnungen</value>
+  </data>
+  <data name="validationInvalid" xml:space="preserve">
+    <value>Ungültig, {0} Fehler</value>
+  </data>
+  <data name="validationCounts" xml:space="preserve">
+    <value>{0} Fehler, {1} Warnungen, {2} Hinweise</value>
+  </data>
+  <data name="validationProfile" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="validationPdfA" xml:space="preserve">
+    <value>PDF/A laut Metadaten: {0}. Die PDF/A-Konformität selbst wird nicht geprüft.</value>
+  </data>
+  <data name="validationPdfANone" xml:space="preserve">
+    <value>keine Angabe</value>
+  </data>
+  <data name="validationStart" xml:space="preserve">
+    <value>Jetzt prüfen</value>
+  </data>
+  <data name="validationFailed" xml:space="preserve">
+    <value>Die Prüfung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="validationResourcesMissing" xml:space="preserve">
+    <value>Die Prüfregeln fehlen im Ordner „Validation“ des Programms.</value>
+  </data>
+  <data name="validationColSeverity" xml:space="preserve">
+    <value>Art</value>
+  </data>
+  <data name="validationColRule" xml:space="preserve">
+    <value>Regel</value>
+  </data>
+  <data name="validationColMessage" xml:space="preserve">
+    <value>Meldung</value>
+  </data>
+  <data name="validationColPart" xml:space="preserve">
+    <value>Teil</value>
+  </data>
+  <data name="validationSeverityError" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="validationSeverityWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="validationSeverityNotice" xml:space="preserve">
+    <value>Hinweis</value>
+  </data>
+  <data name="validationSeverityFatal" xml:space="preserve">
+    <value>Schwerer Fehler</value>
+  </data>
+  <data name="validationSeverityException" xml:space="preserve">
+    <value>Ausnahme</value>
+  </data>
+  <data name="validationShowNotices" xml:space="preserve">
+    <value>Hinweise zeigen</value>
+  </data>
+  <data name="validationCopy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="validationNoFindings" xml:space="preserve">
+    <value>Keine Meldungen.</value>
+  </data>
+  <data name="validationPartPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="validationPartXml" xml:space="preserve">
+    <value>XML</value>
+  </data>
+  <data name="settingValidationLabel" xml:space="preserve">
+    <value>E-Rechnung prüfen</value>
+  </data>
+  <data name="settingValidateOnOpen" xml:space="preserve">
+    <value>Beim Öffnen automatisch prüfen</value>
+  </data>
 </root>

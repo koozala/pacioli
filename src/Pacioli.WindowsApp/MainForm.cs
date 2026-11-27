@@ -75,6 +75,7 @@ namespace Pacioli.WindowsApp
 
             F_TabControl.Controls.Clear();
             F_TabControl.AllowDrop = true;
+            F_TabControl.ShowToolTips = true;
             F_TabControl.DragEnter += MainForm_DragEnter;
             F_TabControl.DragDrop += MainForm_DragDrop;
 
@@ -83,6 +84,51 @@ namespace Pacioli.WindowsApp
             closeIcons.CloseRequested += (sender, page) => CloseDocument(page);
 
             InitializeStartScreen();
+            PrepareValidation();
+        }
+
+        /*
+         * Compiles the stylesheets of the usual invoices in the background. The
+         * compilation takes some seconds; without this step the first document would
+         * wait for it. The step runs only if the user wants the automatic validation.
+         */
+        private void PrepareValidation()
+        {
+            if (!preferences.ValidateOnOpen)
+            {
+                return;
+            }
+
+            Task.Run(() => Pacioli.Validation.InvoiceValidator.Prepare());
+        }
+
+        /*
+         * The name of the tab shows the state of the validation with a sign before the
+         * name of the file: a check mark, a warning sign, or a cross.
+         */
+        private static void UpdateTabState(TabPage page, RecordPanel rp, string fileName)
+        {
+            string name = Path.GetFileName(fileName);
+            var result = rp.ValidationResult;
+
+            if (rp.IsValidating || result == null)
+            {
+                page.Text = name;
+            }
+            else if (!result.IsValid)
+            {
+                page.Text = "✖ " + name;
+            }
+            else if (result.WarningCount > 0)
+            {
+                page.Text = "⚠ " + name;
+            }
+            else
+            {
+                page.Text = "✔ " + name;
+            }
+
+            page.ToolTipText = result == null ? fileName : $"{fileName}{Environment.NewLine}{ValidationPanel.StateText(result)}";
         }
 
         /*
@@ -180,6 +226,17 @@ namespace Pacioli.WindowsApp
                 F_TabControl.SelectedTab = page;
 
                 rp.CloseRequested += (sender, args) => CloseDocument(page);
+
+                /*
+                 * The validation runs after the document is on the screen. The setting
+                 * comes from the database each time, thus a change in the settings
+                 * applies to the next document at once.
+                 */
+                rp.ValidationStateChanged += (sender, args) => UpdateTabState(page, rp, fileName);
+                if (cdb.ReadPreferences().ValidateOnOpen)
+                {
+                    rp.StartValidation();
+                }
 
                 rp.AllowDrop = true;
                 rp.DragEnter += MainForm_DragEnter;

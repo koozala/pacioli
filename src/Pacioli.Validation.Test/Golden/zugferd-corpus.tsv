@@ -1,0 +1,240 @@
+# Generated from the reports of Mustang 2.26.1-SNAPSHOT (commit b04466af). Columns: file, XML status, XML findings, PDF findings, file findings. A finding is severity|section|rule ID.
+PEPPOL/Valid/Qvalia/Large_Invoice_sample1.xml	valid			
+PEPPOL/Valid/Qvalia/Large_Invoice_sample2.xml	valid			
+XML-Rechnung/CII/EN16931_1_Teilrechnung.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/CII/EN16931_2_Teilrechnung.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/CII/EN16931_AbweichenderZahlungsempf.cii.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Betriebskostenabrechnung.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/CII/EN16931_Einfach.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Einfach_DueDate.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Einfach_negativePaymentDue.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Elektron.cii.xml	valid	notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_ElektronischeAdresse.cii.xml	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+XML-Rechnung/CII/EN16931_Gutschrift.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Haftpflichtversicherung_Versicherungssteuer.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Innergemeinschaftliche_Lieferungen.cii.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+XML-Rechnung/CII/EN16931_Kraftfahrversicherung_Bruttopreise.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+XML-Rechnung/CII/EN16931_Miete.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_OEPNV.cii.xml	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/CII/EN16931_Physiotherapeut.cii.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/CII/EN16931_Rabatte.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/CII/EN16931_RechnungsUebertragung.cii.xml	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+XML-Rechnung/CII/EN16931_Rechnungskorrektur.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Reisekostenabrechnung.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+XML-Rechnung/CII/EN16931_SEPA_Prenotification.cii.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/CII/EN16931_Sachversicherung_berechneter_Steuersatz.cii.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+XML-Rechnung/CII/XRECHNUNG_Betriebskostenabrechnung.cii.xml	valid	warning|24|CII-SR-465		
+XML-Rechnung/CII/XRECHNUNG_Einfach.cii.xml	valid	warning|24|CII-SR-465		
+XML-Rechnung/CII/XRECHNUNG_Elektron.cii.xml	valid	warning|24|CII-SR-465		
+XML-Rechnung/CII/XRECHNUNG_Reisekostenabrechnung.cii.xml	valid	warning|24|CII-SR-465		
+XML-Rechnung/CII/not_validating_full_invoice_based_onTest_EeISI_300_CENfullmodel.cii.xml	valid	notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R040		
+XML-Rechnung/FX/EN16931_1_Teilrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/FX/EN16931_2_Teilrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/FX/EN16931_AbweichenderZahlungsempf.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Betriebskostenabrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/FX/EN16931_Einfach.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Einfach_DueDate.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Einfach_negativePaymentDue.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Elektron.pdf	valid	notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_ElektronischeAdresse.pdf	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+XML-Rechnung/FX/EN16931_Gutschrift.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Haftpflichtversicherung_Versicherungssteuer.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Innergemeinschaftliche_Lieferungen.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+XML-Rechnung/FX/EN16931_Kraftfahrversicherung_Bruttopreise.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+XML-Rechnung/FX/EN16931_Miete.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_OEPNV.pdf	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/FX/EN16931_Physiotherapeut.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/FX/EN16931_Rabatte.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;warning|4|PEPPOL-EN16931-R008		
+XML-Rechnung/FX/EN16931_RechnungsUebertragung.pdf	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+XML-Rechnung/FX/EN16931_Rechnungskorrektur.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Reisekostenabrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+XML-Rechnung/FX/EN16931_SEPA_Prenotification.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+XML-Rechnung/FX/EN16931_Sachversicherung_berechneter_Steuersatz.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+XML-Rechnung/FX/XRECHNUNG_Betriebskostenabrechnung.pdf	valid	warning|24|CII-SR-465		
+XML-Rechnung/FX/XRECHNUNG_Einfach.pdf	valid	warning|24|CII-SR-465		
+XML-Rechnung/FX/XRECHNUNG_Elektron.pdf	valid	warning|24|CII-SR-465		
+XML-Rechnung/FX/XRECHNUNG_Reisekostenabrechnung.pdf	valid	warning|24|CII-SR-465		
+XML-Rechnung/UBL/EN16931_1_Teilrechnung.ubl.xml	valid	warning|10|		
+XML-Rechnung/UBL/EN16931_2_Teilrechnung.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_AbweichenderZahlungsempf.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Betriebskostenabrechnung.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Einfach.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Einfach_DueDate.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Einfach_negativePaymentDue.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Elektron.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_ElektronischeAdresse.ubl.xml	invalid	error|24|BR-CL-25		
+XML-Rechnung/UBL/EN16931_Gutschrift.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Haftpflichtversicherung_Versicherungssteuer.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Innergemeinschaftliche_Lieferungen.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Kraftfahrversicherung_Bruttopreise.ubl.xml	valid	warning|10|		
+XML-Rechnung/UBL/EN16931_Miete.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_OEPNV.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Physiotherapeut.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Rabatte.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_RechnungsUebertragung.ubl.xml	invalid	error|24|BR-CL-25		
+XML-Rechnung/UBL/EN16931_Rechnungskorrektur.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Reisekostenabrechnung.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_SEPA_Prenotification.ubl.xml	valid			
+XML-Rechnung/UBL/EN16931_Sachversicherung_berechneter_Steuersatz.ubl.xml	valid	warning|10|		
+XML-Rechnung/UBL/XRECHNUNG_Betriebskostenabrechnung.ubl.xml	valid			
+XML-Rechnung/UBL/XRECHNUNG_Einfach.ubl.xml	valid			
+XML-Rechnung/UBL/XRECHNUNG_Elektron.ubl.xml	valid			
+XML-Rechnung/UBL/XRECHNUNG_Reisekostenabrechnung.ubl.xml	valid			
+XML-Rechnung/UBL/not_validating_full_invoice_based_onTest_EeISI_300_CENfullmodel.ubl.xml	invalid	error|24|BR-CO-10;error|24|BR-CO-15		
+XML-Rechnung/UBL/ubl-tc434-creditnote1.xml	valid			
+ZUGFeRDv1/correct/4s4u/additional-data-sample-1.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_BASIC_Einfach.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_BASIC_Rechnungskorrektur.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_Einfach.pdf	valid			
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_Haftpflichtversicherung_Versicherungssteuer.pdf	valid			
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_Kraftfahrversicherung_Bruttopreise.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_Rabatte.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_Rechnungskorrektur.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_SEPA_Prenotification.pdf	valid			
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_COMFORT_Sachversicherung_berechneter_Steuersatz.pdf	valid			
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_EXTENDED_Kostenrechnung.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_EXTENDED_Rechnungskorrektur.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Intarsys/ZUGFeRD_1p0_EXTENDED_Warenrechnung.pdf	valid	warning|10|		
+ZUGFeRDv1/correct/Konik/acme_invoice-42_ZUGFeRD.pdf	invalid	error|4|;warning|10|		
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20140519_499.pdf	invalid	error|17|;error|18|	error|16|	
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20140522_501.pdf	invalid	error|17|;error|18|	error|16|	
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20140703_502.pdf	invalid	error|25|;error|4|	error|16|	
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20150613_503.pdf	valid			
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20151008_504.pdf	invalid	error|4|		
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20151008_504new.pdf	valid			
+ZUGFeRDv1/correct/Mustangproject/MustangGnuaccountingBeispielRE-20170509_505.pdf	valid		error|11|;error|12|	
+ZUGFeRDv1/fail/Mustangproject/fail1.pdf	invalid	error|18|;error|25|;error|4|;warning|10|		
+ZUGFeRDv1/fail/Mustangproject/fail2.pdf	invalid	error|18|		
+ZUGFeRDv1/fail/Mustangproject/fail3.pdf	invalid	error|25|;error|4|	error|11|;error|12|	
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Avoir_FR_type381_BASIC.pdf	invalid	error|24|CII-DT-031;error|25|;error|4|FX-SCH-A-000493;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Facture_DOM_BASICWL.pdf	valid			
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Facture_DOM_MINIMUM.pdf	valid			
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Facture_FR_BASICWL.pdf	valid			
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Facture_FR_MINIMUM.pdf	valid			
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Facture_UE_BASICWL.pdf	invalid	error|4|BR-IC-11;error|4|BR-IC-12		
+ZUGFeRDv2/correct/FNFE-factur-x-examples/Facture_UE_MINIMUM.pdf	valid			
+ZUGFeRDv2/correct/Mustangproject/MustangGnuaccountingBeispielRE-20190610_507.pdf	invalid	error|18|;error|24|BR-CL-11;error|4|FX-SCH-A-000581;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/MustangGnuaccountingBeispielRE-20201121_508.pdf	valid	notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/MustangGnuaccountingBeispielRE-20201121_508_withBOM.pdf	valid	notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/hate1.xml	valid	notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/Mustangproject/testout-XR-Edge.xml	valid			
+ZUGFeRDv2/correct/Mustangproject/testout-XR.xml	valid			
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushAllowances.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushChargesAllowances.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushCorrection.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushCreditNote.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushEdge.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R110;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushItemChargesAllowances.xml	valid	warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushRelativeChargesAllowances.xml	valid	warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/Mustangproject/testout-ZF2PushReverseCharge.xml	valid	warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/PHP_@gpFacturX/sample_inofficial_20190125_atgp_factur-x_v_1_0.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|		
+ZUGFeRDv2/correct/intarsys/BASIC/zugferd_2p0_BASIC_Einfach.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/intarsys/BASIC/zugferd_2p0_BASIC_Rechnungskorrektur.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/intarsys/BASIC/zugferd_2p0_BASIC_Taxifahrt.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_1_Teilrechnung.pdf	invalid	error|18|;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;notice|27|PEPPOL-EN16931-R043-2;notice|27|PEPPOL-EN16931-R044;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|24|CII-SR-119;warning|24|CII-SR-128;warning|24|CII-SR-450;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_2_Teilrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_AbweichenderZahlungsempf.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Betriebskostenabrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Einfach.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Elektron.pdf	valid	notice|27|BR-DE-17;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_ElektronischeAdresse.pdf	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Gutschrift.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Haftpflichtversicherung_Versicherungssteuer.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Innergemeinschaftliche_Lieferungen.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Kraftfahrversicherung_Bruttopreise.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Miete.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_OEPNV.pdf	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Physiotherapeut.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Rabatte.pdf	invalid	error|18|;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;notice|27|PEPPOL-EN16931-R043-2;notice|27|PEPPOL-EN16931-R044;warning|24|CII-SR-119;warning|24|CII-SR-128;warning|24|CII-SR-450;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_RechnungsUebertragung.pdf	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Rechnungskorrektur.pdf	invalid	error|18|;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R043-2;notice|27|PEPPOL-EN16931-R044;warning|24|CII-SR-119;warning|24|CII-SR-128;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Reisekostenabrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_SEPA_Prenotification.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+ZUGFeRDv2/correct/intarsys/EN16931/zugferd_2p0_EN16931_Sachversicherung_berechneter_Steuersatz.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+ZUGFeRDv2/correct/intarsys/EXTENDED/zugferd_2p0_EXTENDED_Fremdwaehrung.pdf	invalid	error|4|FX-SCH-A-000704;error|4|FX-SCH-A-000973;error|4|FX-SCH-A-001137		
+ZUGFeRDv2/correct/intarsys/EXTENDED/zugferd_2p0_EXTENDED_InnergemeinschLieferungMehrereBestellungen.pdf	invalid	error|4|FX-SCH-A-000704		
+ZUGFeRDv2/correct/intarsys/EXTENDED/zugferd_2p0_EXTENDED_Kostenrechnung.pdf	valid	warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/EXTENDED/zugferd_2p0_EXTENDED_Rechnungskorrektur.pdf	invalid	error|4|FX-SCH-A-001084		
+ZUGFeRDv2/correct/intarsys/EXTENDED/zugferd_2p0_EXTENDED_Warenrechnung.pdf	invalid	error|4|FX-SCH-A-001084;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/intarsys/MINIMUM/zugferd_2p0_MINIMUM.pdf	invalid	error|18|		
+ZUGFeRDv2/correct/symtrax/Beispiele/BASIC WL/zugferd_2p1_BASIC-WL_Buchungshilfe.pdf	valid			
+ZUGFeRDv2/correct/symtrax/Beispiele/BASIC WL/zugferd_2p1_BASIC-WL_Einfach.pdf	valid			
+ZUGFeRDv2/correct/symtrax/Beispiele/BASIC/zugferd_2p1_BASIC_Einfach.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/BASIC/zugferd_2p1_BASIC_Rechnungskorrektur.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/BASIC/zugferd_2p1_BASIC_Taxifahrt.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_1_Teilrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_2_Teilrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_AbweichenderZahlungsempf.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Betriebskostenabrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Betriebskostenabrechnung_XRechnung_embedded.pdf	valid	warning|24|CII-SR-465		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Einfach.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Einfach_DueDate.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Einfach_negativePaymentDue.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Elektron.pdf	valid	notice|27|BR-DE-17;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Elektron_XRechnung.pdf	valid	warning|24|CII-SR-465;warning|27|BR-DE-17;warning|27|BR-DE-19		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Elektron_embedded.pdf	invalid	error|4|CII-SR-465;notice|27|BR-DE-17;notice|27|BR-DE-19;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-465;warning|4|CII-SR-475;warning|4|CII-SR-476		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_ElektronischeAdresse.pdf	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Gutschrift.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Haftpflichtversicherung_Versicherungssteuer.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Innergemeinschaftliche_Lieferungen.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-19;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Kraftfahrversicherung_Bruttopreise.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Miete.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_OEPNV.pdf	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Physiotherapeut.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Rabatte.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_RechnungsUebertragung.pdf	invalid	error|24|BR-CL-25;error|4|FX-SCH-A-000571;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Rechnungskorrektur.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Reisekostenabrechnung.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-TMP-2;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Reisekostenabrechnung_XRechnung_embedded.pdf	valid	warning|24|CII-SR-465		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_SEPA_Prenotification.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+ZUGFeRDv2/correct/symtrax/Beispiele/EN16931/zugferd_2p1_EN16931_Sachversicherung_berechneter_Steuersatz.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+ZUGFeRDv2/correct/symtrax/Beispiele/EXTENDED/zugferd_2p1_EXTENDED_Fremdwaehrung.pdf	invalid	error|4|FX-SCH-A-000704;error|4|FX-SCH-A-000973;error|4|FX-SCH-A-001137		
+ZUGFeRDv2/correct/symtrax/Beispiele/EXTENDED/zugferd_2p1_EXTENDED_InnergemeinschLieferungMehrereBestellungen.pdf	invalid	error|4|FX-SCH-A-000704		
+ZUGFeRDv2/correct/symtrax/Beispiele/EXTENDED/zugferd_2p1_EXTENDED_Kostenrechnung.pdf	valid	warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/EXTENDED/zugferd_2p1_EXTENDED_Rechnungskorrektur.pdf	valid			
+ZUGFeRDv2/correct/symtrax/Beispiele/EXTENDED/zugferd_2p1_EXTENDED_Warenrechnung.pdf	valid	warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/symtrax/Beispiele/MINIMUM/zugferd_2p1_MINIMUM_Buchungshilfe.pdf	invalid	error|18|		
+ZUGFeRDv2/correct/symtrax/Beispiele/MINIMUM/zugferd_2p1_MINIMUM_Rechnung.pdf	invalid	error|18|		
+ZUGFeRDv2/correct/xml/ZUGFeRD-invoice_rabatte_3_abschlag_duepayableamount.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-8;notice|27|BR-DE-9;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/correct/xml/ZUGFeRD-invoice_rabatte_4_abschlag_taxbasistotalamount.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-8;notice|27|BR-DE-9;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Avoir_FR_type380_BASIC.pdf	invalid	error|24|CII-DT-031;error|25|;error|4|FX-SCH-A-000493;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Avoir_FR_type380_EN16931.pdf	invalid	error|24|CII-DT-031;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;warning|10|;warning|24|CII-SR-122;warning|24|CII-SR-123		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Avoir_FR_type380_MINIMUM.pdf	invalid	error|18|		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Avoir_FR_type381_BASICWL.pdf	valid			
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Avoir_FR_type381_EN16931.pdf	invalid	error|24|CII-DT-031;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|10|;warning|24|CII-SR-122;warning|24|CII-SR-123		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Avoir_FR_type381_MINIMUM.pdf	invalid	error|18|		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Facture_DOM_BASIC.pdf	invalid	error|24|CII-DT-031;error|25|;error|4|FX-SCH-A-000493;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Facture_DOM_EN16931.pdf	invalid	error|24|CII-DT-031;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|24|CII-SR-122;warning|24|CII-SR-123		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Facture_FR_BASIC.pdf	invalid	error|24|CII-DT-031;error|25|;error|4|FX-SCH-A-000493;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Facture_FR_EN16931.pdf	invalid	error|24|CII-DT-031;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|24|CII-SR-122;warning|24|CII-SR-123		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Facture_UE_BASIC.pdf	invalid	error|24|BR-IC-11;error|24|BR-IC-12;error|24|CII-DT-031;error|25|;error|4|BR-IC-11;error|4|BR-IC-12;error|4|FX-SCH-A-000493;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/FNFE-factur-x-examples/Facture_UE_EN16931.pdf	invalid	error|24|BR-IC-11;error|24|CII-DT-031;error|4|BR-IC-11;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|;warning|24|CII-SR-122;warning|24|CII-SR-123		
+ZUGFeRDv2/fail/FX-With-UBL-REC50304330.pdf	invalid	error|17|		
+ZUGFeRDv2/fail/MustangRE-20171118_506_ZUGFeRD1and2.pdf	invalid	error|18|;error|25|;error|4|FX-SCH-A-000636;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/Mustangproject/MustangGnuaccountingBeispielRE-20171118_506.pdf	invalid	error|18|;error|25|;error|4|FX-SCH-A-000636;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/Mustangproject/MustangGnuaccountingBeispielRE-20190610_507a.pdf	invalid	error|18|;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/Mustangproject/MustangGnuaccountingBeispielRE-20190610_507b.pdf	invalid	error|18|;error|24|BR-CL-11;error|4|FX-SCH-A-000581;notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/Mustangproject/factur-x-invalid-xml-encoding-attribute.pdf	invalid	error|18|;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/Mustangproject/noNetPriceValidation.xml	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R120;warning|10|		
+ZUGFeRDv2/fail/Mustangproject/wrongFilename.pdf	invalid		error|19|;notice|17|	exception|17|
+ZUGFeRDv2/fail/ZUGFeRD_2.0_fully_compliant_complete.pdf	invalid	error|24|BR-CL-23;error|24|BR-S-02;error|4|BR-S-02;error|4|FX-SCH-A-000612;error|4|FX-SCH-A-000613;notice|27|BR-DE-15;notice|27|BR-DE-16;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/ZUGFeRD_2_fully_compliant_complete.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+ZUGFeRDv2/fail/python-factur-x/python-factur-x.pdf	invalid	error|18|;error|24|CII-DT-031;error|25|;error|4|FX-SCH-A-000493;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+fatturaPA/eigor/valid/A10-Licenses-CreditNote.xml	invalid	error|3|		
+fatturaPA/eigor/valid/A10-Licenses.xml	invalid	error|3|		
+fatturaPA/eigor/valid/A4-Subscription.xml	invalid	error|3|		
+fatturaPA/eigor/valid/IT01234567890_FPA01.xml	invalid	error|3|		
+fatturaPA/eigor/valid/IT01234567890_FPA02.xml	invalid	error|3|		
+fatturaPA/eigor/valid/con-bollo.xml	invalid	error|3|		
+fatturaPA/eigor/valid/con-ritenuta-acconto-e-cassa-previdenziale.xml	invalid			exception|8|
+fatturaPA/eigor/valid/fatt-pa-plain-vanilla.xml	invalid	error|3|		
+fatturaPA/eigor/valid/fattpa-creditnote.to-ublcn-working-example.xml	invalid	error|3|		
+fatturaPA/official/valid/IT01234567890_FPA01.xml	invalid	error|3|		
+fatturaPA/official/valid/IT01234567890_FPA02.xml	invalid	error|3|		
+fatturaPA/official/valid/IT01234567890_FPA03.xml	invalid	error|3|		
+fatturaPA/official/valid/IT01234567890_FPR01.xml	invalid	error|3|		
+fatturaPA/official/valid/IT01234567890_FPR02.xml	invalid	error|3|		
+fatturaPA/official/valid/IT01234567890_FPR03.xml	invalid	error|3|		
+other/eicar.cii.xml	invalid	error|24|BR-09;error|24|BR-11;error|24|BR-CL-14;error|24|BR-CL-24;error|27|PEPPOL-EN16931-R008		
+other/eicar.ubl.xml	invalid	error|24|BR-09;error|24|BR-11;error|24|BR-CL-24		
+unstructured/RE-E-974-Hetzner_2016-01-19_R0005532486.pdf	invalid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;error|23|	exception|17|

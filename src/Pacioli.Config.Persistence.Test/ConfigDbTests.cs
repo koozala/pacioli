@@ -189,6 +189,41 @@ namespace Pacioli.Config.Persistence.Test
             Assert.That(db.TrySavePreferences(preferences), Is.True);
         }
 
+        /*
+         * The table of version 1.36 has no column ValidateOnOpen. The settings of the
+         * user must stay, and the new setting takes its default (on).
+         */
+        [Test]
+        public void ATableWithoutTheValidationColumnKeepsTheSettings()
+        {
+            Execute(databasePath,
+                "CREATE TABLE UserPreferences (User TEXT, Folder TEXT, AttachmentFolder TEXT, Language TEXT, OpenAfterSave BOOLEAN, PerformUpdateCheck BOOLEAN, SendRatingData BOOLEAN)");
+            Execute(databasePath,
+                $"INSERT INTO UserPreferences VALUES ('{Environment.UserName}', 'C:\\old', '{folder}', 'en', 0, 0, 0)");
+
+            var db = new ConfigDb(databasePath);
+            var preferences = db.ReadPreferences();
+
+            Assert.That(db.UsedDefaults, Is.False);
+            Assert.That(preferences.DefaultFolder, Is.EqualTo("C:\\old"), "The settings of the user stay.");
+            Assert.That(preferences.LanguageCode, Is.EqualTo("en"));
+            Assert.That(preferences.OpenAfterSave, Is.False);
+            Assert.That(preferences.ValidateOnOpen, Is.True, "The new column takes its default.");
+        }
+
+        [Test]
+        public void TheValidationSettingComesBackAfterASave()
+        {
+            var db = new ConfigDb(databasePath);
+            var preferences = db.ReadPreferences();
+            Assert.That(preferences.ValidateOnOpen, Is.True, "The default is on.");
+
+            preferences.ValidateOnOpen = false;
+            db.SavePreferences(preferences);
+
+            Assert.That(new ConfigDb(databasePath).ReadPreferences().ValidateOnOpen, Is.False);
+        }
+
         static void Execute(string databasePath, string sql)
         {
             using var connection = new SqliteConnection($"Data Source={databasePath}");

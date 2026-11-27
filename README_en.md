@@ -26,6 +26,17 @@ Liest eine Zugferd-Datei mit dem Namen "zugferdfile.pdf" ein und speichert die d
 
 `pacioli-cmd.exe -in zugferdfile.pdf -output-folder c:\tmp -xmlname erech.xml`
 
+#### Example: validate an electronic invoice
+
+Validates the file against the XSD and the Schematron rules (EN 16931, ZUGFeRD/Factur-X, XRechnung) and writes a report in the format of the Mustang validator. The exit code is 0 (valid), 1 (invalid) or 2 (the file cannot be read).
+
+`pacioli-cmd.exe -in zugferdfile.pdf -validate -output-folder c:\tmp -report report.xml`
+
+## Validation
+
+Pacioli validates each invoice when it opens. The button beside "XML" shows the result (green: valid, orange: warnings, red: invalid) and opens the list of findings. The automatic validation can be switched off in the settings; the button then validates on request.
+
+The validation is a port of the validator of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) and uses its rules. Pacioli does not check the PDF/A conformance itself (Mustang uses veraPDF for this); it checks the XMP metadata and the PDF/A identification. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
 
 
 
@@ -36,6 +47,7 @@ This program is intended for use on Windows. It's based on .NET 8 and the GUI is
 * Pacioli uses the [ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) library for reading electronic invoice files
 * [iText](https://itextpdf.com/) is used for generating PDF files
 * The preview function is supported by [PDFtoimage](https://github.com/sungaila/PDFtoImage) 
+* The validation applies the Schematron stylesheets of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) (Apache 2.0) with [SaxonCS-HE](https://www.saxonica.com/) (MPL 2.0). See `src/Pacioli.Validation/Resources/SOURCES.md`.
 
 # Multi-language support
 

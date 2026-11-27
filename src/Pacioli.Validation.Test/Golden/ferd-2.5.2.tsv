@@ -1,0 +1,132 @@
+# Generated from the reports of Mustang 2.26.1-SNAPSHOT (commit b04466af). Columns: file, XML status, XML findings, PDF findings, file findings. A finding is severity|section|rule ID.
+0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe.xml	valid			
+0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf	valid			
+0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung.xml	valid			
+0. MINIMUM/MINIMUM_Rechnung/MINIMUM_Rechnung_fx.pdf	valid			
+1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe.xml	valid			
+1. BASIC WL/BASIC-WL_Buchungshilfe/BASIC-WL_Buchungshilfe_fx.pdf	valid			
+1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach.xml	valid			
+1. BASIC WL/BASIC-WL_Einfach/BASIC-WL_Einfach_fx.pdf	valid			
+2. BASIC/B01_Einfach/B01_01_Einfach.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+2. BASIC/B01_Einfach/B01_01_Einfach_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+2. BASIC/B02_Rechnungskorrektur/B02_01_Rechnungskorrektur.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450		
+2. BASIC/B02_Rechnungskorrektur/B02_01_Rechnungskorrektur_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|24|CII-SR-450	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+2. BASIC/B03_Taxifahrt/B03_01_Taxifahrt.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+2. BASIC/B03_Taxifahrt/B03_01_Taxifahrt_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E01_1_Teilrechnung/E01_01_1_Teilrechnung.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042		
+3. EN16931/E01_1_Teilrechnung/E01_01_1_Teilrechnung_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E02_2_Teilrechnung/E02_01_2_Teilrechnung.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E02_2_Teilrechnung/E02_01_2_Teilrechnung_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E03_AbweichenderZahlungsempf/E03_01_AbweichenderZahlungsempf.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E03_AbweichenderZahlungsempf/E03_01_AbweichenderZahlungsempf_fx.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E04_Betriebskostenabrechnung_NEU/E04_01_Betriebskostenabrechnung_NEU.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E04_Betriebskostenabrechnung_NEU/E04_01_Betriebskostenabrechnung_NEU_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|12|	
+3. EN16931/E05_Einfach/E05_01_Einfach.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E05_Einfach/E05_01_Einfach_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E06_Einfach_DueDate/E06_01_Einfach_DueDate.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E06_Einfach_DueDate/E06_01_Einfach_DueDate_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E07_Einfach_negativePaymentDue/E07_01_Einfach_negativePaymentDue.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E07_Einfach_negativePaymentDue/E07_01_Einfach_negativePaymentDue_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E08_Elektron_Anlage_XML/E08_01_Elektron_Anlage_XML.xml	valid	notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E08_Elektron_Anlage_XML/E08_01_Elektron_Anlage_XML_fx.pdf	valid	notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E08_Elektron_Anlage_XML/attachments/Aufmass.pdf	invalid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;error|23|	exception|17|
+3. EN16931/E09_ElektronischeAdresse/E09_01_ElektronischeAdresse.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+3. EN16931/E09_ElektronischeAdresse/E09_01_ElektronischeAdresse_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E10_Gutschrift/E10_01_Gutschrift.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E10_Gutschrift/E10_01_Gutschrift_fx.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E11_Haftpflichtversicherung_Versicherungssteuer/E11_01_Haftpflichtversicherung_Versicherungssteuer.xml	valid	notice|27|BR-DE-10;notice|27|BR-DE-11;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-21;notice|27|BR-DE-28;notice|27|BR-DE-7;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E11_Haftpflichtversicherung_Versicherungssteuer/E11_01_Haftpflichtversicherung_Versicherungssteuer_fx.pdf	valid	notice|27|BR-DE-10;notice|27|BR-DE-11;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-21;notice|27|BR-DE-28;notice|27|BR-DE-7;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E12_Innergemeinschaftliche_Lieferungen/E12_01_Innergemeinschaftliche_Lieferungen.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046		
+3. EN16931/E12_Innergemeinschaftliche_Lieferungen/E12_01_Innergemeinschaftliche_Lieferungen_fx.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E13_Kleinunternehmer_ohneUStId/E13_01_Kleinunternehmer_ohneUStId.xml	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+3. EN16931/E13_Kleinunternehmer_ohneUStId/E13_01_Kleinunternehmer_ohneUStId_fx.pdf	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E14_Kraftfahrversicherung/E14_01_Kraftfahrversicherung.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E14_Kraftfahrversicherung/E14_01_Kraftfahrversicherung_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|12|	
+3. EN16931/E15_Miete/E15_01_Miete.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E15_Miete/E15_01_Miete_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E16_OEPNV/E16_01_OEPNV.xml	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E16_OEPNV/E16_01_OEPNV_fx.pdf	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E17_Photovoltaik/E17_01_Photovoltaik.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E17_Photovoltaik/E17_01_Photovoltaik_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E18_Physiotherapeut/E18_01_Physiotherapeut.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E18_Physiotherapeut/E18_01_Physiotherapeut_fx.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E19_Rabatte/E19_01_Rabatte.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042		
+3. EN16931/E19_Rabatte/E19_01_Rabatte_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R042	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E20_Rechnungskorrektur/E20_01_Rechnungskorrektur.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E20_Rechnungskorrektur/E20_01_Rechnungskorrektur_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-26;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E21_RechnungsUebertragung/E22_01_RechnungsUebertragung.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001		
+3. EN16931/E21_RechnungsUebertragung/E22_01_RechnungsUebertragung_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E22_Reisekosten/E22_01_Reisekosten.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E22_Reisekosten/E22_01_Reisekosten_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E23_Sachversicherung_berechneter_Steuersatz/E23_01_Sachversicherung_berechneter_Steuersatz.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|		
+3. EN16931/E23_Sachversicherung_berechneter_Steuersatz/E23_01_Sachversicherung_berechneter_Steuersatz_fx.pdf	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-17;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|27|PEPPOL-EN16931-R046;notice|27|PEPPOL-EN16931-R120;warning|10|	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E24_SEPA_Prenotification/E24_01_SEPA_Prenotification.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
+3. EN16931/E24_SEPA_Prenotification/E24_01_SEPA_Prenotification_fx.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+3. EN16931/E25_steuerbefreite_Auslandslieferung/E25_01_steuerbefreite_Auslandslieferung.xml	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010		
+3. EN16931/E25_steuerbefreite_Auslandslieferung/E25_01_steuerbefreite_Auslandslieferung_fx.pdf	valid	notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_01_600700800900_Dauermietrechnung_unbefristet_.xml	valid			
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_01_600700800900_Dauermietrechnung_unbefristet__fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_02_600700801000_NK_Abrechnung_zur_Dauermietrechnung.xml	valid			
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_02_600700801000_NK_Abrechnung_zur_Dauermietrechnung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_03_7600700800900_Dauermietrechnung_KorrekturRE_.xml	valid			
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/X01_03_7600700800900_Dauermietrechnung_KorrekturRE__fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/attachments/Mietvertrag.pdf	invalid		error|17|;error|23|	exception|17|
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/attachments/NKD_2026.pdf	invalid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;error|23|	exception|17|
+4. EXTENDED/X01_Dauermietrechnung_u_Nebenkostenabrechnung/attachments/VIP_2026.pdf	invalid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;error|23|	exception|17|
+4. EXTENDED/X02_SubInvoiceLines_Buero_Material_Bsp3/X02_01_SubInvoiceLines_Buero_Material_Bsp3__.xml	valid			
+4. EXTENDED/X02_SubInvoiceLines_Buero_Material_Bsp3/X02_01_SubInvoiceLines_Buero_Material_Bsp3___fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X03_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr/X03_01_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr.xml	valid			
+4. EXTENDED/X03_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr/X03_01_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X04_Sammelrechnung_3_Bestellungen/X04_01_Sammelrechnung_3_Bestellungen.xml	valid			
+4. EXTENDED/X04_Sammelrechnung_3_Bestellungen/X04_01_Sammelrechnung_3_Bestellungen_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_01_einfach_Bau__1_Abschlagsrechnung.xml	valid			
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_01_einfach_Bau__1_Abschlagsrechnung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_02_einfach_Bau__2_Abschlagsrechnung.xml	valid			
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_02_einfach_Bau__2_Abschlagsrechnung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_03_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung.xml	valid			
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/X05_03_einfach_Bau_Schlussrechnung_mit_Steuer_Zusammenstellung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X05_Bau_Rechnungen Abschlag_SchlussRechnung/attachments/Zahlungsaufstellung.pdf	invalid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;error|23|	exception|17|
+4. EXTENDED/X06_Fallschutz-Set_SubInvoiceLine_Bsp5/X06_01_Fallschutz-Set_SubInvoiceLine_Bsp5.xml	valid			
+4. EXTENDED/X06_Fallschutz-Set_SubInvoiceLine_Bsp5/X06_01_Fallschutz-Set_SubInvoiceLine_Bsp5_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X07_Fremdwaehrung/X07_01_Fremdwaehrung.xml	valid			
+4. EXTENDED/X07_Fremdwaehrung/X07_01_Fremdwaehrung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X08_Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ/X08_01_Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ.xml	valid			
+4. EXTENDED/X08_Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ/X08_01_Herkunftsland_Zolltarif-Nummer__HS___UNSPSC__TST___eCl_ss__STQ_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X09_InnergemeinschLieferungMehrereBestellungen/X09_01_InnergemeinschLieferungMehrereBestellungen.xml	valid			
+4. EXTENDED/X09_InnergemeinschLieferungMehrereBestellungen/X09_01_InnergemeinschLieferungMehrereBestellungen_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X10_Kleinunternehmer_ohneUStId/X10_01_Kleinunternehmer_ohneUStId.xml	valid	warning|4|BR-FXEXT-E-08rev		
+4. EXTENDED/X10_Kleinunternehmer_ohneUStId/X10_01_Kleinunternehmer_ohneUStId_fx.pdf	valid	warning|4|BR-FXEXT-E-08rev	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X11_Kostenrechnung/X11_01_Kostenrechnung.xml	valid			
+4. EXTENDED/X11_Kostenrechnung/X11_01_Kostenrechnung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X12_Maschinen-Serial_NR__BT-X-307/X12_01_Maschinen-Serial_NR__BT-X-307.xml	valid			
+4. EXTENDED/X12_Maschinen-Serial_NR__BT-X-307/X12_01_Maschinen-Serial_NR__BT-X-307_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X13_Projektabschlussrechnung/X13_01_Projektabschlussrechnung.xml	valid			
+4. EXTENDED/X13_Projektabschlussrechnung/X13_01_Projektabschlussrechnung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X14_Rechnungskorrektur/X14_01_Rechnungskorrektur.xml	valid			
+4. EXTENDED/X14_Rechnungskorrektur/X14_01_Rechnungskorrektur_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X15_steuerfreie_Innergemeinschaftliche_Lieferung/X15_01_steuerfreie_Innergemeinschaftliche_Lieferung.xml	valid	warning|4|BR-FXEXT-E-08rev		
+4. EXTENDED/X15_steuerfreie_Innergemeinschaftliche_Lieferung/X15_01_steuerfreie_Innergemeinschaftliche_Lieferung_fx.pdf	valid	warning|4|BR-FXEXT-E-08rev	error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X16_Stornogutschrift_zur_Rechnung/X16_01_Stornogutschrift_zu_RE.xml	valid			
+4. EXTENDED/X16_Stornogutschrift_zur_Rechnung/X16_01_Stornogutschrift_zu_RE_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X16_Stornogutschrift_zur_Rechnung/X16_02_Rechnung_für_Storno_Gutschrift_.xml	valid			
+4. EXTENDED/X16_Stornogutschrift_zur_Rechnung/X16_02_Rechnung_für_Storno_Gutschrift__fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X17_SubInvoiceLines_Hardware_Bsp2/X17_01_SubInvoiceLines_Hardware_Bsp2.xml	valid			
+4. EXTENDED/X17_SubInvoiceLines_Hardware_Bsp2/X17_01_SubInvoiceLines_Hardware_Bsp2_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X18_Subinvoiceline Kaffee Bundle Set Bsp 4/X18_01_SubInvoiceLines_Kaffee_Bundle_Set_Bsp4___.xml	valid			
+4. EXTENDED/X18_Subinvoiceline Kaffee Bundle Set Bsp 4/X18_01_SubInvoiceLines_Kaffee_Bundle_Set_Bsp4____fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X19_Warenrechnung/X19_01_Warenrechnung.xml	valid			
+4. EXTENDED/X19_Warenrechnung/X19_01_Warenrechnung_fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+4. EXTENDED/X20_SubInvoiceLines_Buero_Material_Bsp3__/X20_01_SubInvoiceLines_Buero_Material_Bsp3__.xml	valid			
+4. EXTENDED/X20_SubInvoiceLines_Buero_Material_Bsp3__/X20_01_SubInvoiceLines_Buero_Material_Bsp3___fx.pdf	valid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;notice|17|	
+5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung.xml	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/XRECHNUNG_Betriebskostenabrechnung_fx.pdf	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Betriebskostenabrechnung/attachments/Betriebskostenabrechnung.pdf	invalid		error|17|;error|23|	exception|17|
+5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach.xml	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Einfach/XRECHNUNG_Einfach_fx.pdf	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron.xml	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Elektron/XRECHNUNG_Elektron_fx.pdf	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Elektron/attachments/ElektronRapport.pdf	invalid		error|11|;error|12|;error|13|;error|14|;error|15|;error|16|;error|19|;error|21|;error|23|	exception|17|
+5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung.xml	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/XRECHNUNG_Reisekostenabrechnung_fx.pdf	valid	warning|24|CII-SR-465		
+5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/attachments/Hotelrechnung-Immo.pdf	invalid		error|17|;error|23|	exception|17|
+5. XRECHNUNG/XRECHNUNG_Reisekostenabrechnung/attachments/Taxi-Nue-und-Berlin.pdf	invalid		error|17|;error|23|	exception|17|

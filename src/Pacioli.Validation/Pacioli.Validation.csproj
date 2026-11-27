@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net10.0 comes from SaxonCS-HE. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Pacioli.Validation</RootNamespace>
+    <AssemblyName>Pacioli.Validation</AssemblyName>
+    <Description>Validates electronic invoices (ZUGFeRD, Factur-X, XRechnung, EN 16931, Order-X). A port of the validator of the Mustang project.</Description>
+  </PropertyGroup>
+
+  <!--
+    SaxonCS-HE applies the Schematron stylesheets. All stylesheets of the Mustang
+    project are XSLT 2.0, and the XSLT processor of .NET supports XSLT 1.0 only.
+    SaxonCS-HE is the open-source edition of Saxon for .NET (MPL 2.0).
+
+    iText reads the PDF part. The version must stay equal to the version in
+    Pacioli.Pdf.
+  -->
+  <ItemGroup>
+    <PackageReference Include="SaxonCS-HE" Version="13.1.0" />
+    <PackageReference Include="itext" Version="9.7.0" />
+    <PackageReference Include="itext.bouncy-castle-adapter" Version="9.7.0" />
+  </ItemGroup>
+
+  <!--
+    The stylesheets and the XSD files go into the folder "Validation" beside the program,
+    and not into the assembly. The Factur-X stylesheets open their code lists
+    (*_codedb.xml) with document(), and the XSD files include each other. Both work
+    only with files on the disk. A project that references this project gets the folder
+    too. See Resources/SOURCES.md.
+  -->
+  <ItemGroup>
+    <Content Include="Resources\**\*" Exclude="Resources\*.md" Link="Validation\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Resources\*.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Pacioli.Validation.Test" />
+  </ItemGroup>
+
+</Project>

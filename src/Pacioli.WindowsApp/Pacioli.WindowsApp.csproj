@@ -71,6 +71,8 @@
 		<ProjectReference Include="..\Pacioli.Pdf\Pacioli.Pdf.csproj" />
 		<ProjectReference Include="..\Pacioli.Preview\Pacioli.Preview.csproj" />
 		<ProjectReference Include="..\Pacioli.Updater\Pacioli.Updater.csproj" />
+		<!-- The validation, and the folder "Validation" with the stylesheets. -->
+		<ProjectReference Include="..\Pacioli.Validation\Pacioli.Validation.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

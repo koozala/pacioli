@@ -31,3 +31,62 @@ Status of 2026-10-31.
 5. **Penalty of XRechnung.** XRechnung specifies no text form for a penalty
    (Verzugszinsen). If a sender writes one, for example `#VERZUG#...`, the PDF shows it
    as text.
+
+## Validation (port of the Mustang validator)
+
+Status of 2026-11-20. Done. See `doc/Validation-Migration.md`.
+
+### Findings
+
+1. **XSLT 2.0.** All Schematron stylesheets of Mustang are XSLT 2.0. The .NET class
+   `XslCompiledTransform` supports XSLT 1.0 only. Pacioli uses SaxonCS-HE 13.1.0
+   (open source, MPL 2.0, native .NET). The plan named Saxon through IKVM; that was not
+   necessary.
+2. **Global context item.** With the XSLT 3.0 API of Saxon, the compiled Schematron of
+   XRechnung 3 fails ("XPDY0002 the context item is absent") if
+   `Xslt30Transformer.GlobalContextItem` is not set. `SchematronRunner` sets it.
+3. **Arithmetic check.** The plan was wrong: Mustang does not only check the sub-invoice
+   lines. Its importer also calculates the payable amount again and gives the warning
+   "Arithmetical issue" (section 10). It does this only for an invoice with lines, and it
+   reads the allowances of the document only from the ZUGFeRD 2 and UBL elements.
+   `ArithmeticCheck` does the same calculation on the XML.
+4. **Encoding.** Mustang reads the XML as UTF-8 text and ignores the attribute
+   `encoding` for the Schematron checks; only the XSD check reads the bytes. Pacioli does
+   the same, else a wrong attribute stops all checks.
+5. **XSD in .NET.** The XSD processor of .NET reports content without a declaration under
+   `processContents="lax"` as a warning, and a root element without a declaration not at
+   all. `XsdValidator` checks the root element itself (as `cvc-elt.1` of Java) and ignores
+   the warnings.
+6. **Result.** 420 of 422 samples (Mustang tests, FeRD 2.5.2 examples, ZUGFeRD corpus)
+   give the same findings as Mustang 2.26.1-SNAPSHOT.
+
+### Known differences to Mustang
+
+1. **No veraPDF.** The PDF/A conformance is not checked. Pacioli reads the PDF/A
+   identification of the XMP metadata only. The UI and the command line say this.
+2. **Damaged PDF.** iText repairs a damaged cross-reference table, veraPDF does not
+   (sample `corruptedV2PDF.pdf`).
+3. **Wrong attachment name.** Pacioli validates the XML of an attachment with a wrong
+   name and gives an error for the name. Mustang stops (sample `wrongFilename.pdf`).
+4. **XSD.** Mustang reports the first XSD error, Pacioli up to 20.
+
+### Open
+
+1. **Setup.** The setup program (`paciolisetup.exe`) is not in this repository. It must
+   include the folder `Validation` (25 MB) beside `Pacioli.exe` and `pacioli-cmd.exe`.
+   Without it, the validation view says "Die Prüfregeln fehlen …".
+2. **Memory.** The compiled stylesheets stay in memory until the program ends. A
+   ZUGFeRD 1.0 invoice needs approximately 360 MB for its stylesheet (6 MB XSLT).
+3. **Order-X.** The validation accepts Order-X (as Mustang). The renderer of Pacioli
+   reads invoices only; for an Order-X file the document does not open, thus the app shows
+   no validation for it. The command line validates it.
+4. **Location of a finding.** A finding has the XPath of the node. The XML view could
+   select the node on a double click. Not done.
+5. **Older Pacioli version.** After a downgrade, an older version writes a row without
+   the new column. This fails only if the table has no row for the user. The new version
+   uses a column list in its INSERT.
+6. **Update of the rules.** The stylesheets are a copy of Mustang commit `b04466af`. See
+   `src/Pacioli.Validation/Resources/SOURCES.md` for the update steps.
+7. **Not related to the validation:** the build reports NU1903, a known high-severity
+   vulnerability in `SQLitePCLRaw.lib.e_sqlite3` 2.1.11 (dependency of
+   `Microsoft.Data.Sqlite`). Update the package.
