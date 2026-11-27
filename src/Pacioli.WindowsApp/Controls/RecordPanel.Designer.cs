@@ -34,18 +34,18 @@
             attachmentInfoLbl = new Label();
             F_DragDropPanel = new Panel();
             F_DragDropLabel = new Label();
+            F_ButtonRow = new TableLayoutPanel();
             FF_ButtonPanel = new FlowLayoutPanel();
             FF_ShowXmlButton = new Button();
             FF_ShowValidationButton = new Button();
             FF_ValidationStatusLabel = new Label();
             FF_CloseButton = new Button();
-            F_ButtonRow = new TableLayoutPanel();
             FF_UsageLabel = new Label();
             F_TablePanel.SuspendLayout();
             F_AttachmentsPanel.SuspendLayout();
             F_DragDropPanel.SuspendLayout();
-            FF_ButtonPanel.SuspendLayout();
             F_ButtonRow.SuspendLayout();
+            FF_ButtonPanel.SuspendLayout();
             SuspendLayout();
             // 
             // F_TablePanel
@@ -133,30 +133,19 @@
             // F_ButtonRow
             // 
             F_ButtonRow.ColumnCount = 2;
+            F_TablePanel.SetColumnSpan(F_ButtonRow, 4);
             F_ButtonRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            F_ButtonRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            F_ButtonRow.ColumnStyles.Add(new ColumnStyle());
             F_ButtonRow.Controls.Add(FF_ButtonPanel, 0, 0);
             F_ButtonRow.Controls.Add(FF_UsageLabel, 1, 0);
-            F_TablePanel.SetColumnSpan(F_ButtonRow, 4);
             F_ButtonRow.Dock = DockStyle.Fill;
-            F_ButtonRow.Location = new Point(47, 3);
+            F_ButtonRow.Location = new Point(44, 0);
             F_ButtonRow.Margin = new Padding(0);
             F_ButtonRow.Name = "F_ButtonRow";
             F_ButtonRow.RowCount = 1;
             F_ButtonRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            F_ButtonRow.Size = new Size(1611, 55);
+            F_ButtonRow.Size = new Size(1617, 55);
             F_ButtonRow.TabIndex = 10;
-            // 
-            // FF_UsageLabel
-            // 
-            FF_UsageLabel.Anchor = AnchorStyles.Right;
-            FF_UsageLabel.AutoSize = true;
-            FF_UsageLabel.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            FF_UsageLabel.ForeColor = SystemColors.GrayText;
-            FF_UsageLabel.Location = new Point(1608, 15);
-            FF_UsageLabel.Name = "FF_UsageLabel";
-            FF_UsageLabel.Size = new Size(0, 25);
-            FF_UsageLabel.TabIndex = 1;
             // 
             // FF_ButtonPanel
             // 
@@ -167,7 +156,7 @@
             FF_ButtonPanel.Dock = DockStyle.Fill;
             FF_ButtonPanel.Location = new Point(3, 3);
             FF_ButtonPanel.Name = "FF_ButtonPanel";
-            FF_ButtonPanel.Size = new Size(1600, 49);
+            FF_ButtonPanel.Size = new Size(1605, 49);
             FF_ButtonPanel.TabIndex = 10;
             // 
             // FF_ShowXmlButton
@@ -226,6 +215,17 @@
             FF_CloseButton.UseVisualStyleBackColor = false;
             FF_CloseButton.Click += FF_CloseButton_Click;
             // 
+            // FF_UsageLabel
+            // 
+            FF_UsageLabel.Anchor = AnchorStyles.Right;
+            FF_UsageLabel.AutoSize = true;
+            FF_UsageLabel.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            FF_UsageLabel.ForeColor = SystemColors.GrayText;
+            FF_UsageLabel.Location = new Point(1615, 12);
+            FF_UsageLabel.Name = "FF_UsageLabel";
+            FF_UsageLabel.Size = new Size(0, 30);
+            FF_UsageLabel.TabIndex = 1;
+            // 
             // RecordPanel
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -239,10 +239,10 @@
             F_AttachmentsPanel.PerformLayout();
             F_DragDropPanel.ResumeLayout(false);
             F_DragDropPanel.PerformLayout();
-            FF_ButtonPanel.ResumeLayout(false);
-            FF_ButtonPanel.PerformLayout();
             F_ButtonRow.ResumeLayout(false);
             F_ButtonRow.PerformLayout();
+            FF_ButtonPanel.ResumeLayout(false);
+            FF_ButtonPanel.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
