@@ -1007,4 +1007,7 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="settingValidateOnOpen" xml:space="preserve">
     <value>Validate automatically when opening</value>
   </data>
+  <data name="disclaimer" xml:space="preserve">
+    <value>All information without guarantee</value>
+  </data>
 </root>
