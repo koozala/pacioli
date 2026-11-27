@@ -70,5 +70,7 @@ Exit code with -validate: 0 = valid, 1 = invalid, 2 = the file cannot be read.
 
 Pacioli prüft jede E-Rechnung beim Öffnen. Die Schaltfläche neben "XML" zeigt das Ergebnis (grün: gültig, orange: Warnungen, rot: ungültig) und öffnet die Liste der Meldungen. Die automatische Prüfung lässt sich in den Einstellungen abschalten; die Schaltfläche prüft dann auf Anforderung.
 
+Die Schaltfläche „Bericht kopieren“ kopiert das Ergebnis als gegliederten Text in die Zwischenablage, zum Beispiel für einen Texteditor oder eine E-Mail. Der Bericht enthält die Hinweise nur, wenn „Hinweise zeigen“ gewählt ist. Strg+C kopiert die gewählten Meldungen; ohne Auswahl kopiert Strg+C den ganzen Bericht.
+
 Die Prüfung ist eine Portierung des Validators des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) und verwendet dessen Prüfregeln. Die PDF/A-Konformität selbst prüft Pacioli nicht (Mustang nutzt dafür veraPDF); geprüft werden die XMP-Metadaten und die PDF/A-Kennung. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
 

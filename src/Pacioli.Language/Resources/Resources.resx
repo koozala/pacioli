@@ -953,6 +953,54 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="validationPartXml" xml:space="preserve">
     <value>XML</value>
   </data>
+  <data name="validationCopyReport" xml:space="preserve">
+    <value>Bericht kopieren</value>
+  </data>
+  <data name="validationReportTitle" xml:space="preserve">
+    <value>Pacioli – Prüfbericht</value>
+  </data>
+  <data name="validationReportFile" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="validationReportDate" xml:space="preserve">
+    <value>Geprüft am</value>
+  </data>
+  <data name="validationReportResult" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="validationReportFindings" xml:space="preserve">
+    <value>Meldungen</value>
+  </data>
+  <data name="validationReportFormat" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="validationReportProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="validationReportPdfA" xml:space="preserve">
+    <value>PDF/A laut Metadaten</value>
+  </data>
+  <data name="validationReportAttachment" xml:space="preserve">
+    <value>Rechnungsanhang</value>
+  </data>
+  <data name="validationReportProgram" xml:space="preserve">
+    <value>Programm</value>
+  </data>
+  <data name="validationReportPdfANote" xml:space="preserve">
+    <value>Hinweis: Die PDF/A-Konformität selbst wird nicht geprüft.</value>
+  </data>
+  <data name="validationReportFindingsTitle" xml:space="preserve">
+    <value>Meldungen ({0})</value>
+  </data>
+  <data name="validationReportLocation" xml:space="preserve">
+    <value>Ort</value>
+  </data>
+  <data name="validationReportSource" xml:space="preserve">
+    <value>Regelwerk</value>
+  </data>
+  <data name="validationReportNoticesHidden" xml:space="preserve">
+    <value>{0} Hinweise sind nicht aufgeführt. Wählen Sie „Hinweise zeigen“, um sie in den Bericht aufzunehmen.</value>
+  </data>
   <data name="settingValidationLabel" xml:space="preserve">
     <value>E-Rechnung prüfen</value>
   </data>

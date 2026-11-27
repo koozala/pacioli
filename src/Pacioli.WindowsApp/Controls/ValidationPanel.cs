@@ -28,6 +28,7 @@ namespace Pacioli.WindowsApp.Controls
         private readonly Label titleLabel = new();
         private readonly Label summaryLabel = new();
         private readonly Button startButton = new();
+        private readonly Button copyReportButton = new();
         private readonly CheckBox showNoticesBox = new();
         private readonly ListView findingsList = new();
         private readonly ContextMenuStrip listMenu = new();
@@ -75,12 +76,17 @@ namespace Pacioli.WindowsApp.Controls
             startButton.Text = Resources.validationStart;
             startButton.Click += (sender, e) => StartRequested?.Invoke(this, EventArgs.Empty);
 
+            copyReportButton.AutoSize = true;
+            copyReportButton.Text = Resources.validationCopyReport;
+            copyReportButton.Click += (sender, e) => CopyReport();
+
             showNoticesBox.AutoSize = true;
             showNoticesBox.Text = Resources.validationShowNotices;
             showNoticesBox.Margin = new Padding(12, 8, 3, 3);
             showNoticesBox.CheckedChanged += (sender, e) => FillList();
 
             tools.Controls.Add(startButton);
+            tools.Controls.Add(copyReportButton);
             tools.Controls.Add(showNoticesBox);
 
             findingsList.Dock = DockStyle.Fill;
@@ -97,7 +103,13 @@ namespace Pacioli.WindowsApp.Controls
             findingsList.KeyDown += FindingsList_KeyDown;
             findingsList.ClientSizeChanged += (sender, e) => FitColumns();
 
-            listMenu.Items.Add(Resources.validationCopy, null, (sender, e) => CopySelection());
+            var copySelectionItem = listMenu.Items.Add(Resources.validationCopy, null, (sender, e) => CopySelection());
+            var copyReportItem = listMenu.Items.Add(Resources.validationCopyReport, null, (sender, e) => CopyReport());
+            listMenu.Opening += (sender, e) =>
+            {
+                copySelectionItem.Enabled = findingsList.SelectedItems.Count > 0;
+                copyReportItem.Enabled = result != null;
+            };
             findingsList.ContextMenuStrip = listMenu;
 
             layout.Controls.Add(titleLabel, 0, 0);
@@ -115,6 +127,7 @@ namespace Pacioli.WindowsApp.Controls
             result = null;
             ShowSummary(Resources.validationNotRun, NeutralColor);
             startButton.Enabled = true;
+            copyReportButton.Enabled = false;
             findingsList.Items.Clear();
         }
 
@@ -123,6 +136,7 @@ namespace Pacioli.WindowsApp.Controls
             result = null;
             ShowSummary(Resources.validationRunning, NeutralColor);
             startButton.Enabled = false;
+            copyReportButton.Enabled = false;
             findingsList.Items.Clear();
         }
 
@@ -131,6 +145,7 @@ namespace Pacioli.WindowsApp.Controls
             result = null;
             ShowSummary(string.Format(Resources.validationFailed, error.Message), InvalidColor);
             startButton.Enabled = true;
+            copyReportButton.Enabled = false;
             findingsList.Items.Clear();
         }
 
@@ -138,6 +153,7 @@ namespace Pacioli.WindowsApp.Controls
         {
             result = validationResult;
             startButton.Enabled = true;
+            copyReportButton.Enabled = true;
 
             var text = new StringBuilder();
             text.AppendLine(StateText(validationResult));
@@ -242,7 +258,7 @@ namespace Pacioli.WindowsApp.Controls
         }
 
         /* The findings, the most serious first; inside a severity, the order of the check. */
-        private static IEnumerable<(ValidationFinding Finding, string Part)> Findings(ValidationResult validationResult)
+        internal static IEnumerable<(ValidationFinding Finding, string Part)> Findings(ValidationResult validationResult)
         {
             var all = validationResult.FileFindings.Select(f => (f, string.Empty))
                 .Concat((validationResult.Pdf?.Findings ?? Array.Empty<ValidationFinding>()).Select(f => (f, Resources.validationPartPdf)))
@@ -268,7 +284,7 @@ namespace Pacioli.WindowsApp.Controls
             return text.ToString();
         }
 
-        private static string SeverityText(Severity severity) => severity switch
+        internal static string SeverityText(Severity severity) => severity switch
         {
             Severity.Notice => Resources.validationSeverityNotice,
             Severity.Warning => Resources.validationSeverityWarning,
@@ -288,8 +304,30 @@ namespace Pacioli.WindowsApp.Controls
         {
             if (e.Control && e.KeyCode == Keys.C)
             {
-                CopySelection();
+                /* Without a selection, Ctrl+C copies the full report. */
+                if (findingsList.SelectedItems.Count > 0)
+                {
+                    CopySelection();
+                }
+                else
+                {
+                    CopyReport();
+                }
+
                 e.Handled = true;
+            }
+        }
+
+        /*
+         * Copies the full result as a structured text report, for example to paste it into
+         * a text editor or an e-mail. The report contains the notices only if the list
+         * shows them.
+         */
+        private void CopyReport()
+        {
+            if (result != null)
+            {
+                Clipboard.SetText(ValidationTextReport.Create(result, showNoticesBox.Checked));
             }
         }
 

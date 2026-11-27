@@ -2307,6 +2307,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bericht kopieren.
+        /// </summary>
+        public static string validationCopyReport {
+            get {
+                return ResourceManager.GetString("validationCopyReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} Fehler, {1} Warnungen, {2} Hinweise.
         /// </summary>
         public static string validationCounts {
@@ -2393,6 +2402,141 @@ namespace Pacioli.Language.Resources {
         public static string validationProfile {
             get {
                 return ResourceManager.GetString("validationProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rechnungsanhang.
+        /// </summary>
+        public static string validationReportAttachment {
+            get {
+                return ResourceManager.GetString("validationReportAttachment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geprüft am.
+        /// </summary>
+        public static string validationReportDate {
+            get {
+                return ResourceManager.GetString("validationReportDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datei.
+        /// </summary>
+        public static string validationReportFile {
+            get {
+                return ResourceManager.GetString("validationReportFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meldungen.
+        /// </summary>
+        public static string validationReportFindings {
+            get {
+                return ResourceManager.GetString("validationReportFindings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meldungen ({0}).
+        /// </summary>
+        public static string validationReportFindingsTitle {
+            get {
+                return ResourceManager.GetString("validationReportFindingsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format.
+        /// </summary>
+        public static string validationReportFormat {
+            get {
+                return ResourceManager.GetString("validationReportFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ort.
+        /// </summary>
+        public static string validationReportLocation {
+            get {
+                return ResourceManager.GetString("validationReportLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Hinweise sind nicht aufgeführt. Wählen Sie „Hinweise zeigen“, um sie in den Bericht aufzunehmen..
+        /// </summary>
+        public static string validationReportNoticesHidden {
+            get {
+                return ResourceManager.GetString("validationReportNoticesHidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PDF/A laut Metadaten.
+        /// </summary>
+        public static string validationReportPdfA {
+            get {
+                return ResourceManager.GetString("validationReportPdfA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweis: Die PDF/A-Konformität selbst wird nicht geprüft..
+        /// </summary>
+        public static string validationReportPdfANote {
+            get {
+                return ResourceManager.GetString("validationReportPdfANote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profil.
+        /// </summary>
+        public static string validationReportProfile {
+            get {
+                return ResourceManager.GetString("validationReportProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Programm.
+        /// </summary>
+        public static string validationReportProgram {
+            get {
+                return ResourceManager.GetString("validationReportProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ergebnis.
+        /// </summary>
+        public static string validationReportResult {
+            get {
+                return ResourceManager.GetString("validationReportResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regelwerk.
+        /// </summary>
+        public static string validationReportSource {
+            get {
+                return ResourceManager.GetString("validationReportSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pacioli – Prüfbericht.
+        /// </summary>
+        public static string validationReportTitle {
+            get {
+                return ResourceManager.GetString("validationReportTitle", resourceCulture);
             }
         }
         

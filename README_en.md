@@ -36,6 +36,8 @@ Validates the file against the XSD and the Schematron rules (EN 16931, ZUGFeRD/F
 
 Pacioli validates each invoice when it opens. The button beside "XML" shows the result (green: valid, orange: warnings, red: invalid) and opens the list of findings. The automatic validation can be switched off in the settings; the button then validates on request.
 
+The button "Copy report" copies the result as structured text to the clipboard, for example for a text editor or an e-mail. The report contains the notices only if "Show notices" is selected. Ctrl+C copies the selected findings; without a selection, Ctrl+C copies the full report.
+
 The validation is a port of the validator of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) and uses its rules. Pacioli does not check the PDF/A conformance itself (Mustang uses veraPDF for this); it checks the XMP metadata and the PDF/A identification. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
 
 
