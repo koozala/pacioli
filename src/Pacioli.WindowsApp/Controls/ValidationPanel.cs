@@ -25,6 +25,9 @@ namespace Pacioli.WindowsApp.Controls
      * one, and the list groups the findings by the part of the invoice. The search box
      * filters the list only; the summary and the state of the tab always count all
      * findings of the result.
+     *
+     * Below the list, a box shows the full text of the selected finding. A splitter is
+     * between the list and the box, thus the user can make the box higher.
      */
     public sealed class ValidationPanel : UserControl
     {
@@ -45,6 +48,18 @@ namespace Pacioli.WindowsApp.Controls
         private readonly ContextMenuStrip listMenu = new();
         private readonly TextBox detailBox = new();
         private readonly LinkLabel detailLink = new();
+
+        /*
+         * The list is above the detail. The user drags the splitter between them to give
+         * the detail more height. The detail keeps its height if the panel changes its size.
+         */
+        private readonly SplitContainer listAndDetail = new();
+        private bool splitterSet;
+
+        /* The heights in logical units; SetSplitter scales them with the DPI. */
+        private const int DetailHeight = 130;
+        private const int MinListHeight = 80;
+        private const int MinDetailHeight = 50;
 
         private ValidationResult? result;
 
@@ -67,7 +82,7 @@ namespace Pacioli.WindowsApp.Controls
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
-                RowCount = 6
+                RowCount = 5
             };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
@@ -75,7 +90,6 @@ namespace Pacioli.WindowsApp.Controls
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 130F));
 
             titleLabel.Dock = DockStyle.Fill;
             titleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -207,8 +221,17 @@ namespace Pacioli.WindowsApp.Controls
             layout.Controls.Add(summaryLabel, 0, 1);
             layout.Controls.Add(tools, 0, 2);
             layout.Controls.Add(search, 0, 3);
-            layout.Controls.Add(findingsList, 0, 4);
-            layout.Controls.Add(detail, 0, 5);
+            listAndDetail.Dock = DockStyle.Fill;
+            listAndDetail.Orientation = Orientation.Horizontal;
+            listAndDetail.FixedPanel = FixedPanel.Panel2;
+            listAndDetail.SplitterWidth = 6;
+            listAndDetail.TabStop = false;
+            listAndDetail.Margin = new Padding(3);
+            listAndDetail.Panel1.Controls.Add(findingsList);
+            listAndDetail.Panel2.Controls.Add(detail);
+            listAndDetail.SizeChanged += (sender, e) => SetSplitter();
+
+            layout.Controls.Add(listAndDetail, 0, 4);
 
             Controls.Add(layout);
 
@@ -313,6 +336,35 @@ namespace Pacioli.WindowsApp.Controls
             findingsList.Columns[3].Width = rest - explanation;
             findingsList.Columns[4].Width = area;
             findingsList.Columns[5].Width = part;
+        }
+
+        /*
+         * Sets the start height of the detail and the minimum heights of the two parts, one
+         * time when the split container has a sufficient height. The SplitContainer throws
+         * an InvalidOperationException if the minimum heights do not fit into its height,
+         * thus the values cannot go into the constructor.
+         */
+        private void SetSplitter()
+        {
+            if (splitterSet)
+            {
+                return;
+            }
+
+            int minList = LogicalToDeviceUnits(MinListHeight);
+            int minDetail = LogicalToDeviceUnits(MinDetailHeight);
+            int available = listAndDetail.Height - listAndDetail.SplitterWidth;
+
+            if (available < minList + minDetail)
+            {
+                return;
+            }
+
+            splitterSet = true;
+            int detailHeight = Math.Min(LogicalToDeviceUnits(DetailHeight), available - minList);
+            listAndDetail.SplitterDistance = available - detailHeight;
+            listAndDetail.Panel1MinSize = minList;
+            listAndDetail.Panel2MinSize = minDetail;
         }
 
         private void ShowSummary(string text, Color color)
