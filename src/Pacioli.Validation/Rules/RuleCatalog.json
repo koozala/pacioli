@@ -1,0 +1,1499 @@
+﻿{
+  "comment": "Plain explanations of validation rules. Each text is based on the assertion text of the rule in the bundled Schematron stylesheets (Resources/xslt). See RuleCatalog.cs.",
+  "families": [
+    {
+      "pattern": "^BR-(S|Z|E|AE|IC|G|O|IG|IP|AF|AG|B)-\\d",
+      "name": "EN 16931, VAT categories",
+      "part": "Tax",
+      "link": "https://github.com/ConnectingEurope/eInvoicing-EN16931"
+    },
+    {
+      "pattern": "^BR-(DE|DEX|TMP)-",
+      "name": "XRechnung (KoSIT)",
+      "link": "https://xeinkauf.de/xrechnung/versionen-und-bundles/"
+    },
+    {
+      "pattern": "^BR-(\\d+|CO-\\d+|CL-\\d+|DEC-\\d+)$",
+      "name": "EN 16931",
+      "link": "https://github.com/ConnectingEurope/eInvoicing-EN16931"
+    },
+    {
+      "pattern": "^(CII-SR|CII-DT|UBL-CR|UBL-SR|UBL-DT)-",
+      "name": "EN 16931, syntax rules",
+      "link": "https://github.com/ConnectingEurope/eInvoicing-EN16931"
+    },
+    {
+      "pattern": "^PEPPOL-EN16931-R",
+      "name": "Peppol BIS Billing 3.0",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/"
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "^(CII-SR|CII-DT|UBL-SR|UBL-DT)-",
+      "message": "^(?<name>[A-Za-z][A-Za-z0-9 ]*?) (?:should|shall) not be (?:present|used)\\.?$",
+      "de": "Die Angabe „{name}“ ist an dieser Stelle der Rechnung nach EN 16931 nicht vorgesehen. Der Rechnungssteller sollte sie weglassen; die Fundstelle zeigt, wo sie steht."
+    },
+    {
+      "pattern": "^(CII-SR|CII-DT|UBL-SR|UBL-DT)-",
+      "message": "^(?<name>[A-Za-z][A-Za-z0-9 ]*?) (?:should|shall|must) (?:exist|occur) (?:at most|maximum) once(?: in [A-Za-z ]+)?\\.?$",
+      "de": "Die Angabe „{name}“ kommt in der Rechnung mehrfach vor. Erlaubt ist sie hier nur einmal; der Rechnungssteller muss die weiteren Angaben entfernen."
+    },
+    {
+      "pattern": "^(CII-SR|CII-DT)-",
+      "message": "^(?<name>[A-Za-z][A-Za-z0-9]*) must exist exactly once\\.?$",
+      "de": "Die Angabe „{name}“ muss genau einmal in der Rechnung stehen. Sie fehlt oder ist mehrfach angegeben."
+    },
+    {
+      "pattern": "^UBL-CR-",
+      "message": "^A UBL (?:invoice|credit note) (?:should|shall) not include (?:the |an? )?(?<name>(?:(?! or | unless | when |simultaneously|,).)+?)\\.?$",
+      "de": "Die UBL-Rechnung enthält die Angabe „{name}“. EN 16931 sieht diese Angabe nicht vor; der Rechnungssteller sollte sie weglassen."
+    }
+  ],
+  "rules": [
+    {
+      "id": "BR-01",
+      "de": "Die Spezifikationskennung (BT-24) fehlt. Sie gibt an, nach welchem Standard die Rechnung erstellt ist (z. B. XRechnung oder ZUGFeRD); der Rechnungssteller muss sie angeben.",
+      "part": "General"
+    },
+    {
+      "id": "BR-02",
+      "de": "Die Rechnungsnummer (BT-1) fehlt. Der Rechnungssteller muss eine Rechnungsnummer angeben."
+    },
+    {
+      "id": "BR-03",
+      "de": "Das Rechnungsdatum (BT-2) fehlt. Der Rechnungssteller muss das Ausstellungsdatum angeben."
+    },
+    {
+      "id": "BR-04",
+      "de": "Der Code der Rechnungsart (BT-3) fehlt, z. B. 380 für eine Rechnung. Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-05",
+      "de": "Der Währungscode der Rechnung (BT-5) fehlt, z. B. „EUR“. Der Rechnungssteller muss die Rechnungswährung angeben."
+    },
+    {
+      "id": "BR-06",
+      "de": "Der Name des Verkäufers (BT-27) fehlt. Der Rechnungssteller muss seinen Namen bzw. Firmennamen angeben."
+    },
+    {
+      "id": "BR-07",
+      "de": "Der Name des Käufers (BT-44) fehlt. Der Rechnungssteller muss den Namen des Rechnungsempfängers angeben."
+    },
+    {
+      "id": "BR-08",
+      "de": "Die Postanschrift des Verkäufers (BG-5) fehlt. Der Rechnungssteller muss seine Anschrift angeben.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-09",
+      "de": "In der Anschrift des Verkäufers fehlt der Ländercode (BT-40), z. B. „DE“. Der Rechnungssteller muss ihn ergänzen."
+    },
+    {
+      "id": "BR-10",
+      "de": "Die Postanschrift des Käufers (BG-8) fehlt. Der Rechnungssteller muss die Anschrift des Käufers angeben."
+    },
+    {
+      "id": "BR-11",
+      "de": "In der Anschrift des Käufers fehlt der Ländercode (BT-55), z. B. „DE“. Der Rechnungssteller muss ihn ergänzen."
+    },
+    {
+      "id": "BR-12",
+      "de": "Die Summe der Nettobeträge aller Positionen (BT-106) fehlt. Der Rechnungssteller muss diese Summe angeben."
+    },
+    {
+      "id": "BR-13",
+      "de": "Der Gesamtbetrag ohne Umsatzsteuer (BT-109) fehlt. Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-14",
+      "de": "Der Gesamtbetrag einschließlich Umsatzsteuer (BT-112) fehlt. Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-15",
+      "de": "Der fällige Zahlungsbetrag (BT-115) fehlt. Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-16",
+      "de": "Die Rechnung enthält keine Rechnungsposition (BG-25). Jede Rechnung muss mindestens eine Position haben."
+    },
+    {
+      "id": "BR-17",
+      "de": "Der Zahlungsempfänger (BG-10) ist nicht der Verkäufer, aber sein Name (BT-59) fehlt. Der Rechnungssteller muss den Namen des Zahlungsempfängers angeben.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-18",
+      "de": "Ein Steuervertreter des Verkäufers (BG-11) ist angegeben, aber sein Name (BT-62) fehlt. Der Rechnungssteller muss den Namen ergänzen.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-19",
+      "de": "Ein Steuervertreter des Verkäufers (BG-11) ist angegeben, aber seine Postanschrift (BG-12) fehlt. Der Rechnungssteller muss die Anschrift ergänzen.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-20",
+      "de": "In der Anschrift des Steuervertreters des Verkäufers (BG-12) fehlt der Ländercode (BT-69). Der Rechnungssteller muss ihn ergänzen.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-21",
+      "de": "Eine Rechnungsposition hat keine Positionsnummer (BT-126). Der Rechnungssteller muss jede Position nummerieren.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-22",
+      "de": "Bei einer Rechnungsposition fehlt die Menge (BT-129). Der Rechnungssteller muss sie angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-23",
+      "de": "Bei einer Rechnungsposition fehlt die Mengeneinheit (BT-130), z. B. „H87“ für Stück oder „HUR“ für Stunde. Der Rechnungssteller muss sie angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-24",
+      "de": "Bei einer Rechnungsposition fehlt der Nettobetrag (BT-131). Der Rechnungssteller muss ihn angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-25",
+      "de": "Bei einer Rechnungsposition fehlt die Artikelbezeichnung (BT-153). Der Rechnungssteller muss angeben, was geliefert oder geleistet wurde.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-26",
+      "de": "Bei einer Rechnungsposition fehlt der Nettopreis (BT-146). Der Rechnungssteller muss ihn angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-27",
+      "de": "Der Nettopreis einer Position (BT-146) ist negativ. Ein Preis darf nicht kleiner als null sein; der Rechnungssteller muss den Preis korrigieren."
+    },
+    {
+      "id": "BR-28",
+      "de": "Der Bruttopreis einer Position (BT-148) ist negativ. Ein Preis darf nicht kleiner als null sein; der Rechnungssteller muss den Preis korrigieren.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-29",
+      "de": "Das Ende des Abrechnungszeitraums (BT-74) liegt vor dessen Beginn (BT-73). Der Rechnungssteller muss die Daten korrigieren.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-30",
+      "de": "Bei einer Position liegt das Ende des Leistungszeitraums (BT-135) vor dessen Beginn (BT-134). Der Rechnungssteller muss die Daten korrigieren.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-31",
+      "de": "Bei einem Nachlass auf Rechnungsebene (BG-20) fehlt der Betrag (BT-92). Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-32",
+      "de": "Bei einem Nachlass auf Rechnungsebene (BG-20) fehlt die Umsatzsteuerkategorie (BT-95). Der Rechnungssteller muss sie angeben."
+    },
+    {
+      "id": "BR-33",
+      "de": "Bei einem Nachlass auf Rechnungsebene (BG-20) fehlt der Grund, als Text (BT-97) oder als Code (BT-98). Der Rechnungssteller muss einen Grund angeben."
+    },
+    {
+      "id": "BR-36",
+      "de": "Bei einem Zuschlag auf Rechnungsebene (BG-21) fehlt der Betrag (BT-99). Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-37",
+      "de": "Bei einem Zuschlag auf Rechnungsebene (BG-21) fehlt die Umsatzsteuerkategorie (BT-102). Der Rechnungssteller muss sie angeben."
+    },
+    {
+      "id": "BR-38",
+      "de": "Bei einem Zuschlag auf Rechnungsebene (BG-21) fehlt der Grund, als Text (BT-104) oder als Code (BT-105). Der Rechnungssteller muss einen Grund angeben."
+    },
+    {
+      "id": "BR-41",
+      "de": "Bei einem Nachlass auf eine Position (BG-27) fehlt der Betrag (BT-136). Der Rechnungssteller muss ihn angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-42",
+      "de": "Bei einem Nachlass auf eine Position (BG-27) fehlt der Grund, als Text (BT-139) oder als Code (BT-140). Der Rechnungssteller muss einen Grund angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-43",
+      "de": "Bei einem Zuschlag auf eine Position (BG-28) fehlt der Betrag (BT-141). Der Rechnungssteller muss ihn angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-44",
+      "de": "Bei einem Zuschlag auf eine Position (BG-28) fehlt der Grund, als Text (BT-144) oder als Code (BT-145). Der Rechnungssteller muss einen Grund angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-45",
+      "de": "In einer Aufschlüsselung der Umsatzsteuer (BG-23) fehlt der Nettobetrag der Steuerkategorie (BT-116). Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-46",
+      "de": "In einer Aufschlüsselung der Umsatzsteuer (BG-23) fehlt der Steuerbetrag der Steuerkategorie (BT-117). Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-47",
+      "de": "In einer Aufschlüsselung der Umsatzsteuer (BG-23) fehlt der Code der Steuerkategorie (BT-118), z. B. „S“ für den Normalsatz. Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-48",
+      "de": "In einer Aufschlüsselung der Umsatzsteuer (BG-23) fehlt der Steuersatz (BT-119). Er darf nur fehlen, wenn die Rechnung nicht der Umsatzsteuer unterliegt."
+    },
+    {
+      "id": "BR-49",
+      "de": "In den Zahlungsanweisungen (BG-16) fehlt der Code der Zahlungsart (BT-81), z. B. 58 für SEPA-Überweisung. Der Rechnungssteller muss ihn angeben.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-50",
+      "de": "Für eine Überweisung fehlt die Kontokennung des Zahlungsempfängers (BT-84), meist die IBAN. Der Rechnungssteller muss sie angeben.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-51",
+      "de": "Die Rechnung enthält die vollständige Nummer einer Zahlungskarte (BG-18). Aus Sicherheitsgründen dürfen höchstens die ersten 6 und die letzten 4 Ziffern in der Rechnung stehen.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-52",
+      "de": "Bei einer rechnungsbegründenden Unterlage (BG-24) fehlt die Kennung des Dokuments (BT-122). Der Rechnungssteller muss sie angeben.",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-53",
+      "de": "Eine Währung für die Umsatzsteuer (BT-6) ist angegeben, aber der Umsatzsteuer-Gesamtbetrag in dieser Währung (BT-111) fehlt. Der Rechnungssteller muss ihn angeben.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-54",
+      "de": "Ein Artikelmerkmal (BG-32) hat keinen Namen (BT-160) oder keinen Wert (BT-161). Der Rechnungssteller muss beides angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-55",
+      "de": "Bei einem Verweis auf eine vorausgegangene Rechnung (BG-3) fehlt deren Rechnungsnummer (BT-25). Der Rechnungssteller muss sie angeben.",
+      "part": "General"
+    },
+    {
+      "id": "BR-56",
+      "de": "Beim Steuervertreter des Verkäufers (BG-11) fehlt die Umsatzsteuer-Identifikationsnummer (BT-63). Der Rechnungssteller muss sie angeben.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-57",
+      "de": "In der Lieferanschrift (BG-15) fehlt der Ländercode (BT-80). Der Rechnungssteller muss ihn ergänzen.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-61",
+      "de": "Die Zahlungsart (BT-81) ist eine Überweisung, aber die Kontokennung (BT-84), meist die IBAN, fehlt. Der Rechnungssteller muss sie angeben.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-62",
+      "de": "Bei der elektronischen Adresse des Verkäufers (BT-34) fehlt die Kennung des Schemas, z. B. „EM“ für eine E-Mail-Adresse. Der Rechnungssteller muss sie angeben.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-63",
+      "de": "Bei der elektronischen Adresse des Käufers (BT-49) fehlt die Kennung des Schemas, z. B. „EM“ für eine E-Mail-Adresse. Der Rechnungssteller muss sie angeben.",
+      "part": "Buyer"
+    },
+    {
+      "id": "BR-64",
+      "de": "Bei der Artikelkennung (BT-157), z. B. einer GTIN, fehlt die Kennung des Schemas (für GTIN „0160“). Der Rechnungssteller muss sie angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-65",
+      "de": "Bei der Artikelklassifizierung (BT-158) fehlt die Kennung des Schemas (ein Code der Liste UNTDID 7143). Der Rechnungssteller muss sie angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-03",
+      "de": "Das Datum der Steuerfälligkeit (BT-7) und der Code für dieses Datum (BT-8) sind beide angegeben. Erlaubt ist nur eine der beiden Angaben.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CO-04",
+      "de": "Bei einer Rechnungsposition fehlt die Umsatzsteuerkategorie (BT-151). Der Rechnungssteller muss sie für jede Position angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-05",
+      "de": "Code (BT-98) und Text (BT-97) des Grundes für einen Nachlass auf Rechnungsebene passen nicht zueinander. Beide müssen denselben Grund bezeichnen."
+    },
+    {
+      "id": "BR-CO-06",
+      "de": "Code (BT-105) und Text (BT-104) des Grundes für einen Zuschlag auf Rechnungsebene passen nicht zueinander. Beide müssen denselben Grund bezeichnen."
+    },
+    {
+      "id": "BR-CO-07",
+      "de": "Code (BT-140) und Text (BT-139) des Grundes für einen Nachlass auf eine Position passen nicht zueinander. Beide müssen denselben Grund bezeichnen.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-08",
+      "de": "Code (BT-145) und Text (BT-144) des Grundes für einen Zuschlag auf eine Position passen nicht zueinander. Beide müssen denselben Grund bezeichnen.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-09",
+      "de": "Eine Umsatzsteuer-Identifikationsnummer (BT-31, BT-48 oder BT-63) beginnt nicht mit einem gültigen Ländercode, z. B. „DE“. Der Rechnungssteller muss die Nummer mit Länderkennung angeben (Griechenland: „EL“)."
+    },
+    {
+      "id": "BR-CO-10",
+      "de": "Die Summe der Positions-Nettobeträge (BT-106) stimmt nicht mit der Summe der Nettobeträge aller Positionen (BT-131) überein. Der Rechnungssteller muss die Summe neu berechnen.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-11",
+      "de": "Die Summe der Nachlässe auf Rechnungsebene (BT-107) stimmt nicht mit der Summe der einzelnen Nachlässe (BT-92) überein. Der Rechnungssteller muss die Summe neu berechnen.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-12",
+      "de": "Die Summe der Zuschläge auf Rechnungsebene (BT-108) stimmt nicht mit der Summe der einzelnen Zuschläge (BT-99) überein. Der Rechnungssteller muss die Summe neu berechnen.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-13",
+      "de": "Der Gesamtbetrag ohne Umsatzsteuer (BT-109) ist falsch berechnet. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge auf Rechnungsebene sein.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-14",
+      "de": "Der Umsatzsteuer-Gesamtbetrag (BT-110) stimmt nicht mit der Summe der Steuerbeträge aller Steuerkategorien (BT-117) überein. Der Rechnungssteller muss die Beträge korrigieren.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-15",
+      "de": "Der Gesamtbetrag mit Umsatzsteuer (BT-112) ist nicht gleich dem Gesamtbetrag ohne Umsatzsteuer (BT-109) plus dem Umsatzsteuer-Gesamtbetrag (BT-110). Der Rechnungssteller muss die Beträge korrigieren.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-16",
+      "de": "Der fällige Zahlungsbetrag (BT-115) ist falsch berechnet. Er muss gleich dem Gesamtbetrag mit Umsatzsteuer (BT-112) minus dem bereits gezahlten Betrag (BT-113) plus dem Rundungsbetrag (BT-114) sein.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-CO-17",
+      "de": "Der Steuerbetrag einer Steuerkategorie (BT-117) ist falsch berechnet. Er muss gleich dem Nettobetrag der Kategorie (BT-116) mal Steuersatz (BT-119) durch 100 sein, auf zwei Nachkommastellen gerundet.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CO-18",
+      "de": "Die Rechnung enthält keine Aufschlüsselung der Umsatzsteuer (BG-23). Der Rechnungssteller muss mindestens eine angeben.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CO-19",
+      "de": "Ein Abrechnungszeitraum (BG-14) ist angegeben, aber ohne Beginn (BT-73) und ohne Ende (BT-74). Der Rechnungssteller muss mindestens eines der beiden Daten angeben.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-CO-20",
+      "de": "Ein Leistungszeitraum einer Position (BG-26) ist angegeben, aber ohne Beginn (BT-134) und ohne Ende (BT-135). Der Rechnungssteller muss mindestens eines der beiden Daten angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-21",
+      "de": "Bei einem Nachlass auf Rechnungsebene (BG-20) fehlt der Grund. Der Rechnungssteller muss ihn als Text (BT-97), als Code (BT-98) oder beides angeben.",
+      "part": "AllowancesCharges"
+    },
+    {
+      "id": "BR-CO-22",
+      "de": "Bei einem Zuschlag auf Rechnungsebene (BG-21) fehlt der Grund. Der Rechnungssteller muss ihn als Text (BT-104), als Code (BT-105) oder beides angeben.",
+      "part": "AllowancesCharges"
+    },
+    {
+      "id": "BR-CO-23",
+      "de": "Bei einem Nachlass auf eine Position (BG-27) fehlt der Grund. Der Rechnungssteller muss ihn als Text (BT-139), als Code (BT-140) oder beides angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-24",
+      "de": "Bei einem Zuschlag auf eine Position (BG-28) fehlt der Grund. Der Rechnungssteller muss ihn als Text (BT-144), als Code (BT-145) oder beides angeben.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CO-25",
+      "de": "Der fällige Betrag (BT-115) ist größer als null, aber weder ein Fälligkeitsdatum (BT-9) noch Zahlungsbedingungen (BT-20) sind angegeben. Der Rechnungssteller muss eines davon angeben.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-CO-26",
+      "de": "Der Verkäufer ist nicht eindeutig gekennzeichnet: Verkäuferkennung (BT-29), Registrierungskennung wie die Handelsregisternummer (BT-30) und Umsatzsteuer-Identifikationsnummer (BT-31) fehlen. Der Rechnungssteller muss mindestens eine davon angeben.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DEC-01",
+      "de": "Der Betrag eines Nachlasses auf Rechnungsebene (BT-92) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "AllowancesCharges"
+    },
+    {
+      "id": "BR-DEC-02",
+      "de": "Der Grundbetrag eines Nachlasses auf Rechnungsebene (BT-93) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "AllowancesCharges"
+    },
+    {
+      "id": "BR-DEC-05",
+      "de": "Der Betrag eines Zuschlags auf Rechnungsebene (BT-99) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "AllowancesCharges"
+    },
+    {
+      "id": "BR-DEC-06",
+      "de": "Der Grundbetrag eines Zuschlags auf Rechnungsebene (BT-100) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "AllowancesCharges"
+    },
+    {
+      "id": "BR-DEC-09",
+      "de": "Die Summe der Positions-Nettobeträge (BT-106) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-10",
+      "de": "Die Summe der Nachlässe auf Rechnungsebene (BT-107) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-11",
+      "de": "Die Summe der Zuschläge auf Rechnungsebene (BT-108) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-12",
+      "de": "Der Gesamtbetrag ohne Umsatzsteuer (BT-109) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-13",
+      "de": "Der Umsatzsteuer-Gesamtbetrag (BT-110) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-14",
+      "de": "Der Gesamtbetrag mit Umsatzsteuer (BT-112) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-15",
+      "de": "Der Umsatzsteuer-Gesamtbetrag in der Währung für die Umsatzsteuer (BT-111) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-16",
+      "de": "Der bereits gezahlte Betrag (BT-113) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-17",
+      "de": "Der Rundungsbetrag (BT-114) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-18",
+      "de": "Der fällige Zahlungsbetrag (BT-115) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEC-19",
+      "de": "Der Nettobetrag einer Steuerkategorie (BT-116) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-DEC-20",
+      "de": "Der Steuerbetrag einer Steuerkategorie (BT-117) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-DEC-23",
+      "de": "Der Nettobetrag einer Position (BT-131) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DEC-24",
+      "de": "Der Betrag eines Nachlasses auf eine Position (BT-136) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DEC-25",
+      "de": "Der Grundbetrag eines Nachlasses auf eine Position (BT-137) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DEC-27",
+      "de": "Der Betrag eines Zuschlags auf eine Position (BT-141) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DEC-28",
+      "de": "Der Grundbetrag eines Zuschlags auf eine Position (BT-142) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss den Betrag auf zwei Nachkommastellen runden.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CL-01",
+      "de": "Der Code der Rechnungsart (BT-3) ist kein gültiger Code der Liste UNTDID 1001 für Rechnungen und Gutschriften, z. B. 380 für eine Rechnung. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "General"
+    },
+    {
+      "id": "BR-CL-03",
+      "de": "Bei einem Betrag ist die Währung (Attribut currencyID) kein gültiger Code nach ISO 4217, z. B. „EUR“. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-04",
+      "de": "Der Währungscode der Rechnung (BT-5) ist kein gültiger Code nach ISO 4217, z. B. „EUR“. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "General"
+    },
+    {
+      "id": "BR-CL-05",
+      "de": "Die Währung für die Umsatzsteuer (BT-6) ist kein gültiger Code nach ISO 4217. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "General"
+    },
+    {
+      "id": "BR-CL-06",
+      "de": "Der Code für das Datum der Steuerfälligkeit (BT-8) ist kein gültiger Wert der Liste UNTDID 2475. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CL-07",
+      "de": "Bei einer Objektkennung ist die Kennung des Schemas kein gültiger Code der Liste UNTDID 1153. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-08",
+      "de": "Der Betreff-Code einer Bemerkung ist kein gültiger Code der Liste UNTDID 4451. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "General"
+    },
+    {
+      "id": "BR-CL-10",
+      "de": "Bei einer Kennung, z. B. einer Verkäufer- oder Käuferkennung, ist die Kennung des Schemas kein gültiger Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-11",
+      "de": "Bei einer Registrierungskennung, z. B. einer Handelsregisternummer, ist die Kennung des Schemas kein gültiger Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-13",
+      "de": "Bei einer Artikelklassifizierung ist die Kennung des Schemas kein gültiger Code der Liste UNTDID 7143. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CL-14",
+      "de": "Ein Ländercode in der Rechnung ist kein gültiger Code nach ISO 3166-1, z. B. „DE“. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-15",
+      "de": "Ein Ländercode in der Rechnung ist kein gültiger Code nach ISO 3166-1, z. B. „DE“. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-16",
+      "de": "Der Code der Zahlungsart ist kein gültiger Code der Liste UNTDID 4461, z. B. 58 für SEPA-Überweisung. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-CL-17",
+      "de": "Ein Code der Umsatzsteuerkategorie ist kein gültiger Code der Liste UNCL 5305, z. B. „S“ für den Normalsatz. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CL-18",
+      "de": "Ein Code der Umsatzsteuerkategorie ist kein gültiger Code der Liste UNCL 5305, z. B. „S“ für den Normalsatz. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CL-19",
+      "de": "Ein Code für den Grund eines Nachlasses ist kein gültiger Code der Liste UNCL 5189. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-20",
+      "de": "Ein Code für den Grund eines Zuschlags ist kein gültiger Code der Liste UNCL 7161. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-21",
+      "de": "Bei einer Artikelkennung ist die Kennung des Schemas kein gültiger Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-CL-22",
+      "de": "Der Code für den Grund der Steuerbefreiung ist kein gültiger Code der Liste VATEX. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-CL-23",
+      "de": "Eine Mengeneinheit ist kein gültiger Code nach UN/ECE-Empfehlung 20 und 21, z. B. „H87“ für Stück. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-24",
+      "de": "Der Dateityp (MIME-Code) eines angehängten Dokuments ist nicht zulässig, z. B. ist „application/pdf“ erlaubt. Der Rechnungssteller muss den Dateityp korrigieren.",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-CL-25",
+      "de": "Bei einer elektronischen Adresse ist die Kennung des Schemas kein gültiger Code der Liste CEF EAS, z. B. „EM“ für E-Mail. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-CL-26",
+      "de": "Bei der Kennung des Lieferorts ist die Kennung des Schemas kein gültiger Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-S-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „Normalsatz (S)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht mindestens einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-S-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „Normalsatz (S)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-S-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „Normalsatz (S)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-S-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „Normalsatz (S)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-S-05",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Normalsatz (S)“ ist falsch. Er muss größer als null sein."
+    },
+    {
+      "id": "BR-S-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „Normalsatz (S)“ ist falsch. Er muss größer als null sein."
+    },
+    {
+      "id": "BR-S-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „Normalsatz (S)“ ist falsch. Er muss größer als null sein."
+    },
+    {
+      "id": "BR-S-08",
+      "de": "Der Nettobetrag der Steuerkategorie „Normalsatz (S)“ (BT-116) je Steuersatz stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-S-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „Normalsatz (S)“ (BT-117) stimmt nicht. Er muss gleich dem Nettobetrag der Kategorie (BT-116) mal Steuersatz (BT-119) sein."
+    },
+    {
+      "id": "BR-S-10",
+      "de": "Die Aufschlüsselung der Umsatzsteuer mit der Kategorie „Normalsatz (S)“ enthält einen Grund für eine Steuerbefreiung (BT-120 oder BT-121). Bei dieser Kategorie darf kein Befreiungsgrund angegeben sein."
+    },
+    {
+      "id": "BR-Z-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „Nullsatz (Z)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht genau einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-Z-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „Nullsatz (Z)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-Z-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „Nullsatz (Z)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-Z-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „Nullsatz (Z)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-Z-05",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Nullsatz (Z)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-Z-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „Nullsatz (Z)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-Z-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „Nullsatz (Z)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-Z-08",
+      "de": "Der Nettobetrag der Steuerkategorie „Nullsatz (Z)“ (BT-116) stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-Z-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „Nullsatz (Z)“ (BT-117) ist nicht 0 (null). Bei dieser Kategorie fällt keine Umsatzsteuer an."
+    },
+    {
+      "id": "BR-Z-10",
+      "de": "Die Aufschlüsselung der Umsatzsteuer mit der Kategorie „Nullsatz (Z)“ enthält einen Grund für eine Steuerbefreiung (BT-120 oder BT-121). Bei dieser Kategorie darf kein Befreiungsgrund angegeben sein."
+    },
+    {
+      "id": "BR-E-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „steuerbefreit (E)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht genau einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-E-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „steuerbefreit (E)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-E-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „steuerbefreit (E)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-E-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „steuerbefreit (E)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-E-05",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „steuerbefreit (E)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-E-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „steuerbefreit (E)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-E-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „steuerbefreit (E)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-E-08",
+      "de": "Der Nettobetrag der Steuerkategorie „steuerbefreit (E)“ (BT-116) stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-E-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „steuerbefreit (E)“ (BT-117) ist nicht 0 (null). Bei dieser Kategorie fällt keine Umsatzsteuer an."
+    },
+    {
+      "id": "BR-E-10",
+      "de": "Bei der Steuerkategorie „steuerbefreit (E)“ fehlt der Grund der Steuerbefreiung, als Text (BT-120) oder als Code (BT-121). Der Rechnungssteller muss den Grund angeben."
+    },
+    {
+      "id": "BR-AE-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht genau einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-AE-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“. Dann müssen die Umsatzsteuer-Identifikationsnummer oder Steuernummer des Verkäufers (BT-31, BT-32, BT-63) und die Umsatzsteuer-Identifikationsnummer (BT-48) oder Registrierungskennung (BT-47) des Käufers angegeben sein; eine dieser Angaben fehlt."
+    },
+    {
+      "id": "BR-AE-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“. Dann müssen die Umsatzsteuer-Identifikationsnummer oder Steuernummer des Verkäufers (BT-31, BT-32, BT-63) und die Umsatzsteuer-Identifikationsnummer (BT-48) oder Registrierungskennung (BT-47) des Käufers angegeben sein; eine dieser Angaben fehlt."
+    },
+    {
+      "id": "BR-AE-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“. Dann müssen die Umsatzsteuer-Identifikationsnummer oder Steuernummer des Verkäufers (BT-31, BT-32, BT-63) und die Umsatzsteuer-Identifikationsnummer (BT-48) oder Registrierungskennung (BT-47) des Käufers angegeben sein; eine dieser Angaben fehlt."
+    },
+    {
+      "id": "BR-AE-05",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-AE-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-AE-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-AE-08",
+      "de": "Der Nettobetrag der Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“ (BT-116) stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-AE-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“ (BT-117) ist nicht 0 (null). Bei dieser Kategorie fällt keine Umsatzsteuer an."
+    },
+    {
+      "id": "BR-AE-10",
+      "de": "Bei der Steuerkategorie „Reverse Charge, Steuerschuld des Leistungsempfängers (AE)“ fehlt der Hinweis auf den Grund, als Text (BT-120) oder als Code (BT-121). Der Rechnungssteller muss den Hinweis angeben, z. B. den Text der Kategorie."
+    },
+    {
+      "id": "BR-IC-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „innergemeinschaftliche Lieferung (K)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht genau einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-IC-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „innergemeinschaftliche Lieferung (K)“. Dann müssen die Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31) oder die seines Steuervertreters (BT-63) und die Umsatzsteuer-Identifikationsnummer des Käufers (BT-48) angegeben sein; eine dieser Angaben fehlt."
+    },
+    {
+      "id": "BR-IC-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „innergemeinschaftliche Lieferung (K)“. Dann müssen die Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31) oder die seines Steuervertreters (BT-63) und die Umsatzsteuer-Identifikationsnummer des Käufers (BT-48) angegeben sein; eine dieser Angaben fehlt."
+    },
+    {
+      "id": "BR-IC-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „innergemeinschaftliche Lieferung (K)“. Dann müssen die Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31) oder die seines Steuervertreters (BT-63) und die Umsatzsteuer-Identifikationsnummer des Käufers (BT-48) angegeben sein; eine dieser Angaben fehlt."
+    },
+    {
+      "id": "BR-IC-05",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „innergemeinschaftliche Lieferung (K)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-IC-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „innergemeinschaftliche Lieferung (K)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-IC-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „innergemeinschaftliche Lieferung (K)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-IC-08",
+      "de": "Der Nettobetrag der Steuerkategorie „innergemeinschaftliche Lieferung (K)“ (BT-116) stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-IC-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „innergemeinschaftliche Lieferung (K)“ (BT-117) ist nicht 0 (null). Bei dieser Kategorie fällt keine Umsatzsteuer an."
+    },
+    {
+      "id": "BR-IC-10",
+      "de": "Bei der Steuerkategorie „innergemeinschaftliche Lieferung (K)“ fehlt der Hinweis auf den Grund, als Text (BT-120) oder als Code (BT-121). Der Rechnungssteller muss den Hinweis angeben, z. B. den Text der Kategorie."
+    },
+    {
+      "id": "BR-G-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „Ausfuhr außerhalb der EU (G)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht genau einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-G-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „Ausfuhr außerhalb der EU (G)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31) oder die seines Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-G-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „Ausfuhr außerhalb der EU (G)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31) oder die seines Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-G-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „Ausfuhr außerhalb der EU (G)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31) oder die seines Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "id": "BR-G-05",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Ausfuhr außerhalb der EU (G)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-G-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „Ausfuhr außerhalb der EU (G)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-G-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „Ausfuhr außerhalb der EU (G)“ ist falsch. Er muss 0 (null) sein."
+    },
+    {
+      "id": "BR-G-08",
+      "de": "Der Nettobetrag der Steuerkategorie „Ausfuhr außerhalb der EU (G)“ (BT-116) stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-G-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „Ausfuhr außerhalb der EU (G)“ (BT-117) ist nicht 0 (null). Bei dieser Kategorie fällt keine Umsatzsteuer an."
+    },
+    {
+      "id": "BR-G-10",
+      "de": "Bei der Steuerkategorie „Ausfuhr außerhalb der EU (G)“ fehlt der Hinweis auf den Grund, als Text (BT-120) oder als Code (BT-121). Der Rechnungssteller muss den Hinweis angeben, z. B. den Text der Kategorie."
+    },
+    {
+      "id": "BR-O-01",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „nicht steuerbar (O)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht genau einmal. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "id": "BR-O-02",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „nicht steuerbar (O)“. Dann darf die Rechnung keine Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31), des Steuervertreters (BT-63) oder des Käufers (BT-48) enthalten."
+    },
+    {
+      "id": "BR-O-03",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „nicht steuerbar (O)“. Dann darf die Rechnung keine Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31), des Steuervertreters (BT-63) oder des Käufers (BT-48) enthalten."
+    },
+    {
+      "id": "BR-O-04",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „nicht steuerbar (O)“. Dann darf die Rechnung keine Umsatzsteuer-Identifikationsnummer des Verkäufers (BT-31), des Steuervertreters (BT-63) oder des Käufers (BT-48) enthalten."
+    },
+    {
+      "id": "BR-O-05",
+      "de": "Der Steuersatz einer Position (BT-152) ist angegeben, obwohl die Steuerkategorie „nicht steuerbar (O)“ ist. Bei dieser Kategorie darf kein Steuersatz angegeben sein."
+    },
+    {
+      "id": "BR-O-06",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) ist angegeben, obwohl die Steuerkategorie „nicht steuerbar (O)“ ist. Bei dieser Kategorie darf kein Steuersatz angegeben sein."
+    },
+    {
+      "id": "BR-O-07",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) ist angegeben, obwohl die Steuerkategorie „nicht steuerbar (O)“ ist. Bei dieser Kategorie darf kein Steuersatz angegeben sein."
+    },
+    {
+      "id": "BR-O-08",
+      "de": "Der Nettobetrag der Steuerkategorie „nicht steuerbar (O)“ (BT-116) stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "id": "BR-O-09",
+      "de": "Der Steuerbetrag der Steuerkategorie „nicht steuerbar (O)“ (BT-117) ist nicht 0 (null). Bei dieser Kategorie fällt keine Umsatzsteuer an."
+    },
+    {
+      "id": "BR-O-10",
+      "de": "Bei der Steuerkategorie „nicht steuerbar (O)“ fehlt der Hinweis auf den Grund, als Text (BT-120) oder als Code (BT-121). Der Rechnungssteller muss den Hinweis angeben, z. B. den Text der Kategorie."
+    },
+    {
+      "id": "BR-IC-11",
+      "de": "Bei einer innergemeinschaftlichen Lieferung (K) fehlen das Lieferdatum (BT-72) und der Abrechnungszeitraum (BG-14). Der Rechnungssteller muss eines davon angeben."
+    },
+    {
+      "id": "BR-IC-12",
+      "de": "Bei einer innergemeinschaftlichen Lieferung (K) fehlt der Ländercode der Lieferanschrift (BT-80). Der Rechnungssteller muss ihn angeben."
+    },
+    {
+      "id": "BR-O-11",
+      "de": "Die Rechnung hat eine Aufschlüsselung mit der Steuerkategorie „nicht steuerbar (O)“ und weitere Aufschlüsselungen. Bei dieser Kategorie ist nur eine Aufschlüsselung erlaubt."
+    },
+    {
+      "id": "BR-O-12",
+      "de": "Die Rechnung hat die Steuerkategorie „nicht steuerbar (O)“, aber eine Position hat eine andere Steuerkategorie. Alle Positionen müssen dann die Kategorie O haben."
+    },
+    {
+      "id": "BR-O-13",
+      "de": "Die Rechnung hat die Steuerkategorie „nicht steuerbar (O)“, aber ein Nachlass auf Rechnungsebene hat eine andere Steuerkategorie. Alle Nachlässe müssen dann die Kategorie O haben."
+    },
+    {
+      "id": "BR-O-14",
+      "de": "Die Rechnung hat die Steuerkategorie „nicht steuerbar (O)“, aber ein Zuschlag auf Rechnungsebene hat eine andere Steuerkategorie. Alle Zuschläge müssen dann die Kategorie O haben."
+    },
+    {
+      "id": "BR-B-01",
+      "de": "Die Steuerkategorie „Split payment“ (B) ist nur für inländische Rechnungen in Italien erlaubt."
+    },
+    {
+      "id": "BR-B-02",
+      "de": "Die Rechnung mischt die Steuerkategorie „Split payment“ (B) mit dem Normalsatz (S). Beide Kategorien dürfen nicht in derselben Rechnung vorkommen."
+    },
+    {
+      "id": "BR-DE-1",
+      "de": "Die Zahlungsanweisungen (BG-16) fehlen. Eine XRechnung muss angeben, wie bezahlt werden soll, z. B. per Überweisung mit IBAN.",
+      "en": "The payment instructions (BG-16) are missing. An XRechnung must state how to pay, for example by credit transfer with an IBAN.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-2",
+      "de": "Die Kontaktdaten des Verkäufers (BG-6) fehlen. Eine XRechnung muss einen Ansprechpartner mit Telefonnummer und E-Mail-Adresse des Verkäufers enthalten.",
+      "en": "The seller contact (BG-6) is missing. An XRechnung must contain a contact person of the seller with telephone number and e-mail address.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-3",
+      "de": "Der Ort in der Anschrift des Verkäufers (BT-37) fehlt. Der Rechnungssteller muss ihn angeben.",
+      "en": "The city in the seller address (BT-37) is missing. The sender must add it.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-4",
+      "de": "Die Postleitzahl in der Anschrift des Verkäufers (BT-38) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "The post code in the seller address (BT-38) is missing. The sender must add it.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-5",
+      "de": "Der Name des Ansprechpartners bzw. der Kontaktstelle beim Verkäufer (BT-41) fehlt. Der Rechnungssteller muss ihn angeben.",
+      "en": "The name of the seller contact point (BT-41) is missing. The sender must add it.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-6",
+      "de": "Die Telefonnummer des Ansprechpartners beim Verkäufer (BT-42) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "The telephone number of the seller contact (BT-42) is missing. The sender must add it.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-7",
+      "de": "Die E-Mail-Adresse des Ansprechpartners beim Verkäufer (BT-43) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "The e-mail address of the seller contact (BT-43) is missing. The sender must add it.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-8",
+      "de": "Der Ort in der Anschrift des Käufers (BT-52) fehlt. Der Rechnungssteller muss ihn angeben.",
+      "en": "The city in the buyer address (BT-52) is missing. The sender must add it.",
+      "part": "Buyer"
+    },
+    {
+      "id": "BR-DE-9",
+      "de": "Die Postleitzahl in der Anschrift des Käufers (BT-53) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "The post code in the buyer address (BT-53) is missing. The sender must add it.",
+      "part": "Buyer"
+    },
+    {
+      "id": "BR-DE-10",
+      "de": "Eine Lieferanschrift (BG-15) ist angegeben, aber der Ort (BT-77) fehlt. Der Rechnungssteller muss ihn angeben.",
+      "en": "A deliver-to address (BG-15) is given, but the city (BT-77) is missing. The sender must add it.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-DE-11",
+      "de": "Eine Lieferanschrift (BG-15) ist angegeben, aber die Postleitzahl (BT-78) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "A deliver-to address (BG-15) is given, but the post code (BT-78) is missing. The sender must add it.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-DE-13",
+      "de": "Die Rechnung muss genau eine Zahlungsart näher beschreiben: Überweisung (BG-17), Zahlungskarte (BG-18) oder Lastschrift (BG-19). Es fehlt eine Angabe oder es sind mehrere angegeben.",
+      "en": "The invoice must describe exactly one means of payment: credit transfer (BG-17), payment card (BG-18) or direct debit (BG-19). None or more than one is given.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-14",
+      "de": "In einer Aufschlüsselung der Umsatzsteuer fehlt der Steuersatz (BT-119). Eine XRechnung muss ihn immer angeben.",
+      "en": "A VAT breakdown has no VAT rate (BT-119). An XRechnung must always state it.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-DE-15",
+      "de": "Die Käuferreferenz (Leitweg-ID, BT-10) fehlt. Öffentliche Auftraggeber brauchen sie zur Zuordnung der Rechnung.",
+      "en": "The buyer reference (Leitweg-ID, BT-10) is missing. Public buyers need it to route the invoice.",
+      "part": "Buyer"
+    },
+    {
+      "id": "BR-DE-16",
+      "de": "Die Rechnung verwendet eine Steuerkategorie (S, Z, E, AE, K, G, L oder M), aber es fehlen Umsatzsteuer-Identifikationsnummer (BT-31), Steuernummer des Verkäufers (BT-32) und Steuervertreter (BG-11). Der Rechnungssteller muss mindestens eine davon angeben.",
+      "en": "The invoice uses a VAT category (S, Z, E, AE, K, G, L or M), but the seller VAT identifier (BT-31), the seller tax registration identifier (BT-32) and the seller tax representative (BG-11) are all missing. The sender must give at least one of them.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-17",
+      "de": "Der Code der Rechnungsart (BT-3) ist für eine XRechnung nicht vorgesehen. Vorgesehen sind 380 (Rechnung), 381 (Credit note), 384 (korrigierte Rechnung), 389 (Gutschrift im Gutschriftsverfahren), 326 (Teilrechnung) und 875 bis 877 (Rechnungen für Bauleistungen).",
+      "en": "The invoice type code (BT-3) is not intended for an XRechnung. Intended codes are 380 (commercial invoice), 381 (credit note), 384 (corrected invoice), 389 (self-billed invoice), 326 (partial invoice) and 875 to 877 (construction invoices).",
+      "part": "General"
+    },
+    {
+      "id": "BR-DE-18",
+      "de": "Die Skonto-Angabe in den Zahlungsbedingungen (BT-20) hat nicht das vorgeschriebene Format. Richtig ist z. B. „#SKONTO#TAGE=14#PROZENT=2.00#“ in Großbuchstaben, ohne Leerzeichen, und mit einem Zeilenumbruch am Ende jeder Skonto-Zeile.",
+      "en": "The cash discount (Skonto) text in the payment terms (BT-20) does not have the required format. A correct example is \"#SKONTO#TAGE=14#PROZENT=2.00#\" in capital letters, without spaces, with a line break after each discount line.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-18-a",
+      "de": "Die Zahlungsbedingungen (BT-20) sind mehrfach angegeben. Sie dürfen nur einmal vorkommen.",
+      "en": "The payment terms (BT-20) occur more than once. They must occur only once.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-19",
+      "de": "Die Zahlungsart ist SEPA-Überweisung (Code 58), aber die Kontokennung (BT-84) ist keine gültige IBAN. Der Rechnungssteller soll die IBAN prüfen.",
+      "en": "The means of payment is SEPA credit transfer (code 58), but the payment account identifier (BT-84) is not a valid IBAN. The sender should check the IBAN.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-20",
+      "de": "Die Zahlungsart ist SEPA-Lastschrift (Code 59), aber die Kontokennung des Zahlers (BT-91) ist keine gültige IBAN. Der Rechnungssteller soll die IBAN prüfen.",
+      "en": "The means of payment is SEPA direct debit (code 59), but the debited account identifier (BT-91) is not a valid IBAN. The sender should check the IBAN.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-21",
+      "de": "Die Spezifikationskennung (BT-24) ist nicht die Kennung einer XRechnung. Soll die Rechnung eine XRechnung sein, muss der Rechnungssteller die Kennung korrigieren; bei anderen Formaten wie ZUGFeRD ist dieser Hinweis zu erwarten.",
+      "en": "The specification identifier (BT-24) is not the identifier of an XRechnung. If the invoice must be an XRechnung, the sender must correct it; for other formats such as ZUGFeRD this finding is expected.",
+      "part": "General"
+    },
+    {
+      "id": "BR-DE-22",
+      "de": "Mehrere angehängte Dokumente haben denselben Dateinamen. Jeder Anhang muss einen eigenen Dateinamen haben.",
+      "en": "Two or more attached documents have the same file name. Each attachment must have its own file name.",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-DE-23-a",
+      "de": "Die Zahlungsart (BT-81) ist eine Überweisung (Code 30 oder 58), aber die Angaben zur Überweisung (BG-17) fehlen. Der Rechnungssteller muss sie angeben.",
+      "en": "The means of payment (BT-81) is a credit transfer (code 30 or 58), but the credit transfer data (BG-17) is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-23-b",
+      "de": "Die Zahlungsart (BT-81) ist eine Überweisung (Code 30 oder 58), aber die Rechnung enthält auch Angaben zu Zahlungskarte (BG-18) oder Lastschrift (BG-19). Diese Angaben müssen entfallen.",
+      "en": "The means of payment (BT-81) is a credit transfer (code 30 or 58), but the invoice also contains payment card (BG-18) or direct debit (BG-19) data. That data must be removed.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-24-a",
+      "de": "Die Zahlungsart (BT-81) ist eine Kartenzahlung (Code 48, 54 oder 55), aber die Angaben zur Zahlungskarte (BG-18) fehlen oder sind mehrfach vorhanden. Sie müssen genau einmal angegeben sein.",
+      "en": "The means of payment (BT-81) is a card payment (code 48, 54 or 55), but the payment card data (BG-18) is missing or occurs more than once. It must occur exactly once.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-24-b",
+      "de": "Die Zahlungsart (BT-81) ist eine Kartenzahlung (Code 48, 54 oder 55), aber die Rechnung enthält auch Angaben zu Überweisung (BG-17) oder Lastschrift (BG-19). Diese Angaben müssen entfallen.",
+      "en": "The means of payment (BT-81) is a card payment (code 48, 54 or 55), but the invoice also contains credit transfer (BG-17) or direct debit (BG-19) data. That data must be removed.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-25-a",
+      "de": "Die Zahlungsart (BT-81) ist eine Lastschrift (Code 59), aber die Angaben zur Lastschrift (BG-19) fehlen oder sind mehrfach vorhanden. Sie müssen genau einmal angegeben sein.",
+      "en": "The means of payment (BT-81) is a direct debit (code 59), but the direct debit data (BG-19) is missing or occurs more than once. It must occur exactly once.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-25-b",
+      "de": "Die Zahlungsart (BT-81) ist eine Lastschrift (Code 59), aber die Rechnung enthält auch Angaben zu Überweisung (BG-17) oder Zahlungskarte (BG-18). Diese Angaben müssen entfallen.",
+      "en": "The means of payment (BT-81) is a direct debit (code 59), but the invoice also contains credit transfer (BG-17) or payment card (BG-18) data. That data must be removed.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-26",
+      "de": "Die Rechnungsart ist 384 (korrigierte Rechnung), aber der Verweis auf die ursprüngliche Rechnung (BG-3) fehlt. Der Rechnungssteller soll die Nummer der korrigierten Rechnung angeben.",
+      "en": "The invoice type is 384 (corrected invoice), but the reference to the preceding invoice (BG-3) is missing. The sender should give the number of the corrected invoice.",
+      "part": "General"
+    },
+    {
+      "id": "BR-DE-27",
+      "de": "Die Telefonnummer des Verkäufers (BT-42) enthält weniger als drei Ziffern. Der Rechnungssteller soll eine vollständige Telefonnummer angeben.",
+      "en": "The seller telephone number (BT-42) contains fewer than three digits. The sender should give a complete telephone number.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-28",
+      "de": "Die E-Mail-Adresse des Verkäufers (BT-43) hat kein gültiges Format. Sie soll genau ein @-Zeichen mit mindestens zwei Zeichen davor und danach enthalten.",
+      "en": "The seller e-mail address (BT-43) does not have a valid format. It should contain exactly one @ sign with at least two characters before and after it.",
+      "part": "Seller"
+    },
+    {
+      "id": "BR-DE-29",
+      "de": "Eine Lastschrift (BG-19) ist angegeben, aber die Mandatsreferenz (BT-89) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "A direct debit (BG-19) is given, but the mandate reference identifier (BT-89) is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-30",
+      "de": "Eine Lastschrift (BG-19) ist angegeben, aber die Gläubiger-Identifikationsnummer (BT-90) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "A direct debit (BG-19) is given, but the bank assigned creditor identifier (BT-90) is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-31",
+      "de": "Eine Lastschrift (BG-19) ist angegeben, aber die Kontokennung des Zahlers (BT-91), meist die IBAN, fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "A direct debit (BG-19) is given, but the debited account identifier (BT-91), usually the IBAN, is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DE-TMP-32",
+      "de": "Das Liefer- bzw. Leistungsdatum fehlt. Die Rechnung sollte ein Lieferdatum (BT-72), einen Abrechnungszeitraum (BG-14) oder bei jeder Position einen Leistungszeitraum (BG-26) enthalten.",
+      "en": "The date of delivery or service is missing. The invoice should contain an actual delivery date (BT-72), an invoicing period (BG-14), or an invoice line period (BG-26) in each line.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-DE-CVD-01",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) fehlt die Vertragsreferenz (BT-12). Der Rechnungssteller muss sie angeben.",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), the contract reference (BT-12) is missing. The sender must add it.",
+      "part": "General"
+    },
+    {
+      "id": "BR-DE-CVD-02",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) fehlt die Kennung der Vergabe bzw. des Loses (BT-17). Der Rechnungssteller muss sie angeben.",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), the tender or lot reference (BT-17) is missing. The sender must add it.",
+      "part": "General"
+    },
+    {
+      "id": "BR-DE-CVD-03",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) fehlt eine Position mit der Fahrzeugklassifizierung: Artikelklassifizierung (BT-158) mit dem Schema „CVD“ und Artikelmerkmal (BT-160) „cva“.",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), no invoice line has the vehicle classification: item classification (BT-158) with the scheme \"CVD\" and item attribute (BT-160) \"cva\".",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DE-CVD-04",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) enthält die Artikelklassifizierung mit dem Schema „CVD“ (BT-158) keine zulässige Fahrzeugkategorie.",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), the item classification with the scheme \"CVD\" (BT-158) does not contain a permitted vehicle category.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DE-CVD-05",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) hat das Artikelmerkmal „cva“ (BT-160) keinen zulässigen Wert (BT-161).",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), the item attribute \"cva\" (BT-160) does not have a permitted value (BT-161).",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DE-CVD-06-a",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) hat eine Position die Artikelklassifizierung mit dem Schema „CVD“ (BT-158), aber nicht genau ein Artikelmerkmal „cva“ (BT-160).",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), a line has the item classification with the scheme \"CVD\" (BT-158), but not exactly one item attribute \"cva\" (BT-160).",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DE-CVD-06-b",
+      "de": "Bei einer Rechnung nach der XRechnung-Erweiterung CVD (Beschaffung sauberer Fahrzeuge) hat eine Position das Artikelmerkmal „cva“ (BT-160), aber nicht genau eine Artikelklassifizierung mit dem Schema „CVD“ (BT-158).",
+      "en": "In an invoice of the XRechnung extension CVD (clean vehicles), a line has the item attribute \"cva\" (BT-160), but not exactly one item classification with the scheme \"CVD\" (BT-158).",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-TMP-CVD-01",
+      "de": "Das Schema der Artikelklassifizierung (BT-158) ist kein Code der Liste UNTDID 7143. Der Rechnungssteller muss den Code korrigieren.",
+      "en": "The scheme of the item classification (BT-158) is not a code of the list UNTDID 7143. The sender must correct the code.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-TMP-2",
+      "de": "Der externe Speicherort eines Anhangs (BT-124) ist keine vollständige Internetadresse. Er muss eine absolute URL sein, z. B. „https://…“.",
+      "en": "The external location of an attachment (BT-124) is not a complete web address. It must be an absolute URL, for example \"https://...\".",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-TMP-3",
+      "de": "Die Preisbasismenge (BT-149) oder ihre Einheit (BT-150) ist beim Bruttopreis anders als beim Nettopreis. Beide Angaben müssen gleich sein.",
+      "en": "The item price base quantity (BT-149) or its unit (BT-150) is different for the gross price and the net price. Both must be the same.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-TMP-4",
+      "de": "Eine rechnungsbegründende Unterlage (BG-24) hat mehr als eine Beschreibung (BT-123). Erlaubt ist höchstens eine.",
+      "en": "A supporting document (BG-24) has more than one description (BT-123). At most one is permitted.",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-TMP-5",
+      "de": "Eine rechnungsbegründende Unterlage (BG-24) enthält mehr als ein angehängtes Dokument (BT-125). Erlaubt ist höchstens eines.",
+      "en": "A supporting document (BG-24) contains more than one attached document (BT-125). At most one is permitted.",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-TMP-6",
+      "de": "Ein Datum hat nicht das Format JJJJ-MM-TT, z. B. 2024-03-31. Der Rechnungssteller muss das Datum in diesem Format angeben.",
+      "en": "A date does not have the format YYYY-MM-DD, for example 2024-03-31. The sender must use this format."
+    },
+    {
+      "id": "BR-TMP-7",
+      "de": "Ein Datum ist nicht im Format 102 (JJJJMMTT, z. B. 20240331) angegeben. Der Rechnungssteller muss das Attribut format=\"102\" und dieses Format verwenden.",
+      "en": "A date is not in the format 102 (YYYYMMDD, for example 20240331). The sender must use the attribute format=\"102\" and this format."
+    },
+    {
+      "id": "BR-DEX-01",
+      "de": "Ein angehängtes Dokument (BT-125) hat einen nicht zulässigen Dateityp (MIME-Code). Bei der XRechnung-Erweiterung ist zusätzlich zu den üblichen Typen auch „application/xml“ erlaubt.",
+      "en": "An attached document (BT-125) has a file type (MIME code) that is not permitted. The XRechnung extension also permits \"application/xml\" in addition to the usual types.",
+      "part": "Attachments"
+    },
+    {
+      "id": "BR-DEX-02",
+      "de": "Der Nettobetrag einer Position (BT-131) ist nicht gleich der Summe der Nettobeträge ihrer Unterpositionen. Der Rechnungssteller soll die Beträge prüfen.",
+      "en": "The net amount of an invoice line (BT-131) is not equal to the sum of the net amounts of its sub-lines. The sender should check the amounts.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DEX-03",
+      "de": "Eine Unterposition (BG-DEX-01) enthält nicht genau eine Angabe zur Umsatzsteuer (BG-DEX-06). Der Rechnungssteller muss sie korrigieren.",
+      "en": "A sub-line (BG-DEX-01) does not contain exactly one VAT information (BG-DEX-06). The sender must correct it.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-DEX-04",
+      "de": "Bei einer Kennung ist das Schema kein Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-DEX-05",
+      "de": "Bei einer Kennung ist das Schema kein Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-DEX-06",
+      "de": "Bei einer Kennung ist das Schema kein Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-DEX-07",
+      "de": "Bei einer elektronischen Adresse ist das Schema kein Code der Liste CEF EAS, z. B. „EM“ für E-Mail. Der Rechnungssteller muss den Code korrigieren."
+    },
+    {
+      "id": "BR-DEX-08",
+      "de": "Bei der Kennung des Lieferorts ist das Schema kein Code der Liste ISO 6523 ICD. Der Rechnungssteller muss den Code korrigieren.",
+      "part": "Delivery"
+    },
+    {
+      "id": "BR-DEX-09",
+      "de": "Der fällige Zahlungsbetrag (BT-115) ist falsch berechnet. Er muss gleich Gesamtbetrag mit Umsatzsteuer (BT-112) minus gezahlter Betrag (BT-113) plus Rundungsbetrag (BT-114) plus Summe der Zahlungen durch Dritte (BT-DEX-002) sein.",
+      "part": "Totals"
+    },
+    {
+      "id": "BR-DEX-10",
+      "de": "Eine Zahlung durch Dritte (BG-DEX-09) ist angegeben, aber ihre Art (BT-DEX-001) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "A third party payment (BG-DEX-09) is given, but its type (BT-DEX-001) is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DEX-11",
+      "de": "Eine Zahlung durch Dritte (BG-DEX-09) ist angegeben, aber ihr Betrag (BT-DEX-002) fehlt. Der Rechnungssteller muss ihn angeben.",
+      "en": "A third party payment (BG-DEX-09) is given, but its amount (BT-DEX-002) is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DEX-12",
+      "de": "Eine Zahlung durch Dritte (BG-DEX-09) ist angegeben, aber ihre Beschreibung (BT-DEX-003) fehlt. Der Rechnungssteller muss sie angeben.",
+      "en": "A third party payment (BG-DEX-09) is given, but its description (BT-DEX-003) is missing. The sender must add it.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DEX-13",
+      "de": "Der Betrag einer Zahlung durch Dritte (BT-DEX-002) hat mehr als zwei Nachkommastellen. Der Rechnungssteller muss ihn auf zwei Nachkommastellen runden.",
+      "en": "The amount of a third party payment (BT-DEX-002) has more than two decimals. The sender must round it to two decimals.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DEX-14",
+      "de": "Der Betrag einer Zahlung durch Dritte (BT-DEX-002) hat eine andere Währung als die Rechnung (BT-5). Beide Währungen müssen gleich sein.",
+      "en": "The amount of a third party payment (BT-DEX-002) has a different currency than the invoice (BT-5). Both currencies must be the same.",
+      "part": "Payment"
+    },
+    {
+      "id": "BR-DEX-15",
+      "de": "Die Rechnung verwendet möglicherweise Unterpositionen. Die XRechnung ohne Erweiterung unterstützt keine Unterpositionen.",
+      "part": "Lines"
+    },
+    {
+      "id": "PEPPOL-EN16931-R001",
+      "de": "Die Prozesskennung (BT-23) fehlt. Der Rechnungssteller muss sie angeben.",
+      "part": "General",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R001/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R005",
+      "de": "Die Währung für die Umsatzsteuer (BT-6) ist gleich der Rechnungswährung (BT-5). Sie darf nur angegeben werden, wenn sie sich von der Rechnungswährung unterscheidet.",
+      "part": "General",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R005/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R008",
+      "de": "Die Rechnung enthält leere Elemente. Der Rechnungssteller muss leere Angaben weglassen; die Fundstelle zeigt, wo das leere Element steht.",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R008/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R010",
+      "de": "Die elektronische Adresse des Käufers (BT-49) fehlt. Der Rechnungssteller muss sie angeben.",
+      "part": "Buyer",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R010/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R020",
+      "de": "Die elektronische Adresse des Verkäufers (BT-34) fehlt. Der Rechnungssteller muss sie angeben.",
+      "part": "Seller",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R020/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R040",
+      "de": "Bei einem Nachlass oder Zuschlag ist der Betrag nicht gleich Grundbetrag mal Prozentsatz durch 100. Der Rechnungssteller muss den Betrag korrigieren.",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R040/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R041",
+      "de": "Bei einem Nachlass oder Zuschlag ist ein Prozentsatz angegeben, aber der Grundbetrag fehlt. Der Rechnungssteller muss ihn angeben.",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R041/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R042",
+      "de": "Bei einem Nachlass oder Zuschlag ist ein Grundbetrag angegeben, aber der Prozentsatz fehlt. Der Rechnungssteller muss ihn angeben.",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R042/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R043",
+      "de": "Die Kennzeichnung eines Nachlasses oder Zuschlags (ChargeIndicator) hat einen ungültigen Wert. Erlaubt sind nur „true“ (Zuschlag) und „false“ (Nachlass).",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R043/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R043-1",
+      "de": "Die Kennzeichnung eines Nachlasses oder Zuschlags (ChargeIndicator) hat einen ungültigen Wert. Erlaubt sind nur „true“ (Zuschlag) und „false“ (Nachlass).",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R043/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R043-2",
+      "de": "Die Kennzeichnung eines Nachlasses oder Zuschlags (ChargeIndicator) hat einen ungültigen Wert. Erlaubt sind nur „true“ (Zuschlag) und „false“ (Nachlass).",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R043/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R044",
+      "de": "Beim Preis einer Position ist ein Zuschlag angegeben. Auf Preisebene sind nur Nachlässe erlaubt.",
+      "part": "Lines",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R044/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R046",
+      "de": "Der Nettopreis (BT-146) ist nicht gleich dem Bruttopreis (BT-148) minus dem Preisnachlass. Der Rechnungssteller muss die Preise korrigieren.",
+      "part": "Lines",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R046/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R053",
+      "de": "Die Rechnung enthält mehr als einen Umsatzsteuer-Gesamtbetrag in der Rechnungswährung. Erlaubt ist nur einer.",
+      "part": "Tax",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R053/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R054",
+      "de": "Die Rechnung enthält mehr als einen Umsatzsteuer-Gesamtbetrag in der Währung für die Umsatzsteuer (BT-6). Erlaubt ist nur einer.",
+      "part": "Tax",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R054/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R055",
+      "de": "Der Umsatzsteuer-Gesamtbetrag (BT-110) und der Betrag in der Währung für die Umsatzsteuer (BT-111) haben verschiedene Vorzeichen. Beide müssen dasselbe Vorzeichen haben.",
+      "part": "Totals",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R055/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R061",
+      "de": "Bei einer Lastschrift fehlt die Mandatsreferenz (BT-89). Der Rechnungssteller muss sie angeben.",
+      "part": "Payment",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R061/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R101",
+      "de": "In einer Rechnungsposition darf ein Dokumentverweis nur die Objektkennung der Position enthalten. Andere Dokumentverweise gehören auf die Rechnungsebene.",
+      "part": "Lines",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R101/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R110",
+      "de": "Der Beginn des Leistungszeitraums einer Position (BT-134) liegt außerhalb des Abrechnungszeitraums der Rechnung (BG-14). Der Rechnungssteller muss die Daten korrigieren.",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R110/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R111",
+      "de": "Das Ende des Leistungszeitraums einer Position (BT-135) liegt außerhalb des Abrechnungszeitraums der Rechnung (BG-14). Der Rechnungssteller muss die Daten korrigieren.",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R111/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R120",
+      "de": "Der Nettobetrag einer Position (BT-131) ist nicht gleich Menge mal (Nettopreis durch Preisbasismenge) plus Zuschläge minus Nachlässe der Position. Der Rechnungssteller soll die Berechnung prüfen.",
+      "part": "Lines",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R120/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R121",
+      "de": "Die Preisbasismenge (BT-149) ist nicht größer als null. Der Rechnungssteller muss eine positive Menge angeben.",
+      "part": "Lines",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R121/"
+    },
+    {
+      "id": "PEPPOL-EN16931-R130",
+      "de": "Die Einheit der Preisbasismenge (BT-150) ist nicht gleich der Einheit der berechneten Menge (BT-130). Beide Einheiten müssen gleich sein.",
+      "part": "Lines",
+      "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R130/"
+    },
+    {
+      "id": "CII-SR-119",
+      "de": "Beim Preis einer Position sind nur Nachlässe vorgesehen. Der Rechnungssteller sollte andere Angaben dort weglassen.",
+      "part": "Lines"
+    },
+    {
+      "id": "CII-SR-449",
+      "de": "Für den Lieferort sind zwei Kennungen angegeben (ID und GlobalID). Es soll nur eine davon angegeben sein.",
+      "part": "Delivery"
+    },
+    {
+      "id": "CII-SR-450",
+      "de": "Für den Käufer sind zwei Kennungen angegeben (ID und GlobalID). Es soll nur eine davon angegeben sein.",
+      "part": "Buyer"
+    },
+    {
+      "id": "CII-SR-451",
+      "de": "Für den Zahlungsempfänger sind zwei Kennungen angegeben (ID und GlobalID). Es soll nur eine davon angegeben sein.",
+      "part": "Payment"
+    },
+    {
+      "id": "CII-SR-465",
+      "de": "Die Kontaktstelle des Verkäufers (BT-41) ist mehrfach angegeben. Erlaubt ist nur eine.",
+      "part": "Seller"
+    },
+    {
+      "id": "CII-SR-466",
+      "de": "Die Kontaktstelle des Käufers (BT-56) ist mehrfach angegeben. Erlaubt ist nur eine.",
+      "part": "Buyer"
+    },
+    {
+      "id": "CII-SR-475",
+      "de": "Eine rechnungsbegründende Unterlage (Typ 916) hat mehr als eine Beschreibung (BT-123). Erlaubt ist nur eine.",
+      "part": "Attachments"
+    },
+    {
+      "id": "CII-SR-476",
+      "de": "Eine rechnungsbegründende Unterlage (Typ 916) hat mehr als ein angehängtes Dokument (BT-125). Erlaubt ist nur eines.",
+      "part": "Attachments"
+    }
+  ]
+}

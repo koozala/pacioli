@@ -1067,4 +1067,64 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="xmlLocationNotFound" xml:space="preserve">
     <value>Die Stelle dieses Befunds ist im XML nicht zu finden.</value>
   </data>
+  <data name="validationExplanation" xml:space="preserve">
+    <value>Erklärung</value>
+  </data>
+  <data name="validationArea" xml:space="preserve">
+    <value>Bereich</value>
+  </data>
+  <data name="validationRuleText" xml:space="preserve">
+    <value>Regeltext</value>
+  </data>
+  <data name="validationOpenRuleText" xml:space="preserve">
+    <value>Regeltext öffnen</value>
+  </data>
+  <data name="validationGroupByArea" xml:space="preserve">
+    <value>Nach Bereich gruppieren</value>
+  </data>
+  <data name="validationSearchPlaceholder" xml:space="preserve">
+    <value>Meldungen durchsuchen (Regel, Meldung, Erklärung, Bereich); Esc löscht</value>
+  </data>
+  <data name="validationFilterCount" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="validationNoMatches" xml:space="preserve">
+    <value>Keine Meldung passt zur Suche.</value>
+  </data>
+  <data name="validationOpenLinkFailed" xml:space="preserve">
+    <value>Der Regeltext kann nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="validationAreaGeneral" xml:space="preserve">
+    <value>Rechnung allgemein</value>
+  </data>
+  <data name="validationAreaSeller" xml:space="preserve">
+    <value>Verkäufer</value>
+  </data>
+  <data name="validationAreaBuyer" xml:space="preserve">
+    <value>Käufer</value>
+  </data>
+  <data name="validationAreaDelivery" xml:space="preserve">
+    <value>Lieferung</value>
+  </data>
+  <data name="validationAreaPayment" xml:space="preserve">
+    <value>Zahlung</value>
+  </data>
+  <data name="validationAreaAllowancesCharges" xml:space="preserve">
+    <value>Nachlässe/Zuschläge</value>
+  </data>
+  <data name="validationAreaTotals" xml:space="preserve">
+    <value>Beträge</value>
+  </data>
+  <data name="validationAreaTax" xml:space="preserve">
+    <value>Steuer</value>
+  </data>
+  <data name="validationAreaLines" xml:space="preserve">
+    <value>Positionen</value>
+  </data>
+  <data name="validationAreaAttachments" xml:space="preserve">
+    <value>Anhänge</value>
+  </data>
+  <data name="validationAreaOther" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
 </root>

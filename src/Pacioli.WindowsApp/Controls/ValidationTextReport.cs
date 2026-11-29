@@ -14,7 +14,8 @@ namespace Pacioli.WindowsApp.Controls
      *   - a header with the file, the time, the result and the counts,
      *   - a numbered list of the findings, the most serious first,
      *   - for each finding: severity, rule and part on the first line, then the message,
-     *     the location and the stylesheet, indented below it.
+     *     the plain explanation (if the rule catalog has one), the part of the invoice,
+     *     the location, the stylesheet and the link to the rule text, indented below it.
      *
      * The report wraps long messages. It does not wrap XPaths and stack traces, because
      * the user must be able to copy them without change.
@@ -73,7 +74,7 @@ namespace Pacioli.WindowsApp.Controls
                 AppendWrapped(text, Resources.validationReportPdfANote, string.Empty, string.Empty);
             }
 
-            var findings = ValidationPanel.Findings(result)
+            var findings = FindingEntry.Create(result)
                 .Where(entry => includeNotices || entry.Finding.Severity != Severity.Notice)
                 .ToList();
 
@@ -90,8 +91,10 @@ namespace Pacioli.WindowsApp.Controls
             int number = 1;
             int numberWidth = findings.Count.ToString(CultureInfo.InvariantCulture).Length + 2;
 
-            foreach (var (finding, part) in findings)
+            foreach (FindingEntry entry in findings)
             {
+                ValidationFinding finding = entry.Finding;
+                string part = entry.Part;
                 string prefix = (number.ToString(CultureInfo.InvariantCulture) + ".").PadRight(numberWidth);
                 string indent = new string(' ', numberWidth);
 
@@ -110,7 +113,16 @@ namespace Pacioli.WindowsApp.Controls
                 text.Append(prefix).AppendLine(title.ToString());
                 AppendWrapped(text, MessageWithoutRuleId(finding), indent, indent);
 
-                var details = new List<(string Label, string Value)>();
+                /* The plain explanation of the rule catalog, if there is one. */
+                if (entry.Explanation != null)
+                {
+                    AppendWrapped(text, Resources.validationExplanation + ": " + entry.Explanation, indent, indent);
+                }
+
+                var details = new List<(string Label, string Value)>
+                {
+                    (Resources.validationArea, entry.AreaText)
+                };
 
                 if (!string.IsNullOrEmpty(finding.Location))
                 {
@@ -120,6 +132,11 @@ namespace Pacioli.WindowsApp.Controls
                 if (!string.IsNullOrEmpty(finding.Source))
                 {
                     details.Add((Resources.validationReportSource, finding.Source!));
+                }
+
+                if (entry.Link != null)
+                {
+                    details.Add((Resources.validationRuleText, entry.Link));
                 }
 
                 AppendFields(text, details, indent);

@@ -1067,4 +1067,64 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="xmlLocationNotFound" xml:space="preserve">
     <value>The XML view cannot show the location of this finding.</value>
   </data>
+  <data name="validationExplanation" xml:space="preserve">
+    <value>Explanation</value>
+  </data>
+  <data name="validationArea" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="validationRuleText" xml:space="preserve">
+    <value>Rule text</value>
+  </data>
+  <data name="validationOpenRuleText" xml:space="preserve">
+    <value>Open rule text</value>
+  </data>
+  <data name="validationGroupByArea" xml:space="preserve">
+    <value>Group by area</value>
+  </data>
+  <data name="validationSearchPlaceholder" xml:space="preserve">
+    <value>Search the findings (rule, message, explanation, area); Esc clears</value>
+  </data>
+  <data name="validationFilterCount" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="validationNoMatches" xml:space="preserve">
+    <value>No finding matches the search.</value>
+  </data>
+  <data name="validationOpenLinkFailed" xml:space="preserve">
+    <value>Cannot open the rule text: {0}</value>
+  </data>
+  <data name="validationAreaGeneral" xml:space="preserve">
+    <value>Invoice in general</value>
+  </data>
+  <data name="validationAreaSeller" xml:space="preserve">
+    <value>Seller</value>
+  </data>
+  <data name="validationAreaBuyer" xml:space="preserve">
+    <value>Buyer</value>
+  </data>
+  <data name="validationAreaDelivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="validationAreaPayment" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="validationAreaAllowancesCharges" xml:space="preserve">
+    <value>Allowances/charges</value>
+  </data>
+  <data name="validationAreaTotals" xml:space="preserve">
+    <value>Totals</value>
+  </data>
+  <data name="validationAreaTax" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="validationAreaLines" xml:space="preserve">
+    <value>Invoice lines</value>
+  </data>
+  <data name="validationAreaAttachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="validationAreaOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
 </root>

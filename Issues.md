@@ -236,3 +236,75 @@ The main window had only Ctrl+W. Now it has Ctrl+O, Ctrl+S, F5 and Ctrl+F.
    no location. A double-click on them gives a sound and a hint at the mouse.
 5. **Menu texts.** The English menu text is "Save PDF..." with three dots; the German one
    is now "PDF speichern…".
+
+## Explanations, grouping and search of the findings
+
+The validation view shows rule IDs such as "BR-DE-15" or "BR-CO-10". Most users are
+accountants, thus each finding now has a plain explanation, the findings are grouped by
+the part of the invoice, and a search box filters the list.
+
+### Done
+
+1. **Rule catalog.** `src/Pacioli.Validation/Rules/RuleCatalog.json` (embedded resource)
+   holds the explanations: rule ID, German text, optional English text, optional part of
+   the invoice, optional link. `RuleCatalog` reads it. Each text is based on the assertion
+   text of the rule in the bundled stylesheets (`Resources/xslt`: EN 16931 1.3.17,
+   XRechnung 1.2 to 3.0, Factur-X). All 299 IDs of the catalog occur in these stylesheets.
+2. **Coverage.** 299 rules with an own text: BR-01 to BR-65 (all 58 that the
+   stylesheets contain), BR-CO-03 to BR-CO-26 (24), BR-DEC (21), BR-CL (23), the VAT
+   categories BR-S, BR-Z, BR-E, BR-AE, BR-IC, BR-G, BR-O (76), BR-B (2), all BR-DE rules
+   of XRechnung 1.2 to 3.0 (42, with BR-DE-13, BR-DE-18-a and BR-DE-29 of the older
+   versions and the CVD rules), BR-TMP (7), BR-DEX (15), the 23 PEPPOL-EN16931 rules of the
+   XRechnung stylesheets, and 8 CII-SR rules. The BR-DE, BR-TMP and German BR-DEX rules
+   have an English text too, because their official message is German.
+3. **Patterns.** Four message patterns give a text to the syntax rules CII-SR, CII-DT,
+   UBL-SR, UBL-DT and UBL-CR whose message has the form "X should not be present",
+   "X should exist maximum once", "X must exist exactly once" or "A UBL invoice should
+   not include the X". The text contains X. This covers 1285 of 1346 syntax rules of the
+   EN 16931 stylesheets. A message of another form gets no text.
+4. **Links.** Each link was checked: EN 16931 rules go to
+   `https://github.com/ConnectingEurope/eInvoicing-EN16931` (repository, no page for each
+   rule), XRechnung rules to `https://xeinkauf.de/xrechnung/versionen-und-bundles/`
+   (specification download of KoSIT, no page for each rule), PEPPOL rules to their own
+   page `https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/<ID>/` (checked for
+   R008). The app opens only https links of the catalog, with the default browser.
+5. **Part of the invoice.** `InvoiceAreaClassifier` (no UI, tests in
+   `InvoiceAreaClassifierTests`) gives the part from the catalog, then from the first
+   BT-n/BG-n in the message, then from the element names of the location, then from the
+   BT-n/BG-n of the explanation, else "Sonstiges". The arithmetic check goes to
+   "Beträge".
+6. **UI.** `ValidationPanel` has new columns "Erklärung" and "Bereich", a check box
+   "Nach Bereich gruppieren" (on at the start; ListView groups with the count in the
+   header), a search box (filters while the user types, rule ID, message, explanation and
+   part, no difference between upper and lower case, "x von y", Esc clears), and a box
+   below the list with the full text of the selected finding and the link "Regeltext".
+   The context menu has "Regeltext öffnen". The summary and the tab state still count all
+   findings. `ValidationTextReport` writes the explanation, the part and the link.
+
+### Open
+
+1. **Not tested in the GUI.** Nobody ran the view. Check the layout of the six columns,
+   the groups, the search row and the detail box at 100 %, 150 % and 200 % scaling and in
+   a small window, and that Esc in the search box does not close something else.
+2. **No text for these rules.** BR-IG-* and BR-IP-* (Canary Islands IGIC and Ceuta/Melilla
+   IPSI): in the EN 16931 stylesheets, the message of BR-IG names "IPSI" and the CII test
+   checks the code "M" (IPSI), but the UBL test of BR-IG checks "L" (IGIC). The meaning is
+   not clear, thus the catalog has no text. The same for BR-AF-* and BR-AG-* of the
+   Factur-X stylesheets (not examined). Also without a text: all BR-FXEXT-* and
+   FX-SCH-A-* rules of Factur-X (the FX-SCH-A messages are generic, for example "Value of
+   '@schemeID' is not allowed."), the rules BR-FR-* of the French CTC stylesheets, and 61
+   syntax rules with a special message (for example UBL-CR-002, CII-SR-470).
+3. **Rules that do not exist.** BR-34, BR-35, BR-39, BR-40, BR-58 to BR-60 and BR-66 are
+   not in the bundled stylesheets, thus the catalog has no entry for them.
+4. **Texts of the official messages with errors.** BR-51 names BT-97 for the card number
+   (it is BT-87); the catalog gives the part "Zahlung" explicitly. BR-50 names BG-16 in
+   one stylesheet and BG-17 in the other.
+5. **Review of the texts.** A tax expert should read the German texts of the VAT
+   categories (BR-AE-10, BR-IC-10, BR-G-10, BR-O-10: "Hinweis auf den Grund"), BR-DE-17
+   (names of the invoice types 381 and 389) and BR-DE-21.
+6. **Update of the rules.** After an update of the stylesheets (see `SOURCES.md`), run
+   the extraction again and compare: a rule with a new meaning needs a new text. The
+   catalog was made with a script that read the `svrl:text` of each `failed-assert`; the
+   script is not in the repository.
+7. **French user interface.** A language without own resources shows the German texts,
+   thus also the German explanations.

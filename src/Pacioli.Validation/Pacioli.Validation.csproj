@@ -37,6 +37,14 @@
     <None Include="Resources\*.md" />
   </ItemGroup>
 
+  <!--
+    The plain explanations of the rules (see Rules/RuleCatalog.cs). The catalog is in
+    the assembly, because only the code reads it.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="Rules\RuleCatalog.json" LogicalName="Pacioli.Validation.Rules.RuleCatalog.json" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="Pacioli.Validation.Test" />
   </ItemGroup>

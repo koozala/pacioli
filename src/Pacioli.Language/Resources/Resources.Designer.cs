@@ -2900,5 +2900,184 @@ namespace Pacioli.Language.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Erklärung.
+        /// </summary>
+        public static string validationExplanation {
+            get {
+                return ResourceManager.GetString("validationExplanation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bereich.
+        /// </summary>
+        public static string validationArea {
+            get {
+                return ResourceManager.GetString("validationArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regeltext.
+        /// </summary>
+        public static string validationRuleText {
+            get {
+                return ResourceManager.GetString("validationRuleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regeltext öffnen.
+        /// </summary>
+        public static string validationOpenRuleText {
+            get {
+                return ResourceManager.GetString("validationOpenRuleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nach Bereich gruppieren.
+        /// </summary>
+        public static string validationGroupByArea {
+            get {
+                return ResourceManager.GetString("validationGroupByArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meldungen durchsuchen (Regel, Meldung, Erklärung, Bereich); Esc löscht.
+        /// </summary>
+        public static string validationSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("validationSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1}.
+        /// </summary>
+        public static string validationFilterCount {
+            get {
+                return ResourceManager.GetString("validationFilterCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Meldung passt zur Suche..
+        /// </summary>
+        public static string validationNoMatches {
+            get {
+                return ResourceManager.GetString("validationNoMatches", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Regeltext kann nicht geöffnet werden: {0}.
+        /// </summary>
+        public static string validationOpenLinkFailed {
+            get {
+                return ResourceManager.GetString("validationOpenLinkFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rechnung allgemein.
+        /// </summary>
+        public static string validationAreaGeneral {
+            get {
+                return ResourceManager.GetString("validationAreaGeneral", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verkäufer.
+        /// </summary>
+        public static string validationAreaSeller {
+            get {
+                return ResourceManager.GetString("validationAreaSeller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Käufer.
+        /// </summary>
+        public static string validationAreaBuyer {
+            get {
+                return ResourceManager.GetString("validationAreaBuyer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lieferung.
+        /// </summary>
+        public static string validationAreaDelivery {
+            get {
+                return ResourceManager.GetString("validationAreaDelivery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zahlung.
+        /// </summary>
+        public static string validationAreaPayment {
+            get {
+                return ResourceManager.GetString("validationAreaPayment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nachlässe/Zuschläge.
+        /// </summary>
+        public static string validationAreaAllowancesCharges {
+            get {
+                return ResourceManager.GetString("validationAreaAllowancesCharges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beträge.
+        /// </summary>
+        public static string validationAreaTotals {
+            get {
+                return ResourceManager.GetString("validationAreaTotals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Steuer.
+        /// </summary>
+        public static string validationAreaTax {
+            get {
+                return ResourceManager.GetString("validationAreaTax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Positionen.
+        /// </summary>
+        public static string validationAreaLines {
+            get {
+                return ResourceManager.GetString("validationAreaLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anhänge.
+        /// </summary>
+        public static string validationAreaAttachments {
+            get {
+                return ResourceManager.GetString("validationAreaAttachments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sonstiges.
+        /// </summary>
+        public static string validationAreaOther {
+            get {
+                return ResourceManager.GetString("validationAreaOther", resourceCulture);
+            }
+        }
     }
 }
