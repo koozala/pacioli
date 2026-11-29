@@ -390,16 +390,104 @@ namespace Pacioli.WindowsApp
          * Ctrl+W closes the document that the user sees. The form gets the key also if the
          * focus is in the browser of the PDF, because the WebView2 control gives its
          * accelerator keys to ProcessCmdKey of its parents.
+         *
+         * Ctrl+O opens files, Ctrl+S saves the PDF, F5 validates again, and Ctrl+F opens
+         * the search in the XML view. The menu items show Ctrl+O and Ctrl+S only as text
+         * (ShortcutKeyDisplayString), and not as ShortcutKeys. Thus this method is the only
+         * place that handles the keys, and a key cannot start its action two times.
+         *
+         * The actions wait for the end of the key event, as the close does: a key from the
+         * browser comes in an event of the browser, and a dialog or a change of the focus
+         * must not occur inside that event.
          */
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if (keyData == (Keys.Control | Keys.W))
+            switch (keyData)
             {
-                CloseSelectedDocument();
-                return true;
+                case Keys.Control | Keys.W:
+                    CloseSelectedDocument();
+                    return true;
+
+                case Keys.Control | Keys.O:
+                    BeginInvoke(new Action(() => öffnenToolStripMenuItem_Click(this, EventArgs.Empty)));
+                    return true;
+
+                case Keys.Control | Keys.S:
+                    SaveSelectedDocument();
+                    return true;
+
+                case Keys.F5:
+                    ValidateSelectedDocument();
+                    return true;
+
+                case Keys.Control | Keys.F:
+                    SearchSelectedDocument();
+                    return true;
             }
 
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        /* The panel of the selected tab, or null if no document is open. */
+        private RecordPanel? SelectedRecordPanel()
+        {
+            return F_TabControl.SelectedTab?.Controls.OfType<RecordPanel>().FirstOrDefault();
+        }
+
+        /* Ctrl+S. Without an open document the key does nothing; the menu item tells the user. */
+        private void SaveSelectedDocument()
+        {
+            if (SelectedRecordPanel() == null)
+            {
+                return;
+            }
+
+            BeginInvoke(new Action(() =>
+            {
+                if (SelectedRecordPanel() != null)
+                {
+                    speichernToolStripMenuItem_Click(this, EventArgs.Empty);
+                }
+            }));
+        }
+
+        /*
+         * F5. A validation that runs already continues; a second one would give the same
+         * result. A document that still loads has no content for the validation.
+         */
+        private void ValidateSelectedDocument()
+        {
+            RecordPanel? rp = SelectedRecordPanel();
+            if (rp == null || rp.IsValidating || rp.IsLoading)
+            {
+                return;
+            }
+
+            BeginInvoke(new Action(() =>
+            {
+                if (!rp.IsDisposed && !rp.IsValidating && !rp.IsLoading)
+                {
+                    rp.StartValidation();
+                }
+            }));
+        }
+
+        /* Ctrl+F. The focus goes to the search box after the key event. */
+        private void SearchSelectedDocument()
+        {
+            RecordPanel? rp = SelectedRecordPanel();
+            if (rp == null)
+            {
+                return;
+            }
+
+            BeginInvoke(new Action(() =>
+            {
+                if (!rp.IsDisposed)
+                {
+                    rp.ShowXmlSearch();
+                }
+            }));
         }
 
         /*

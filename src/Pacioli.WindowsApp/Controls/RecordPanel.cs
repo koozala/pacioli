@@ -36,6 +36,8 @@ namespace Pacioli.WindowsApp.Controls
 
             InsertValidationColumn();
             InitializeValidationButton();
+            F_TablePanel.ControlAdded += TablePanel_ControlAdded;
+
             Disposed += RecordPanel_Disposed;
         }
 
@@ -568,6 +570,76 @@ namespace Pacioli.WindowsApp.Controls
             ShowXml = !ShowXml;
 
             UpdateColumns();
+        }
+
+        /* Opens the XML view. If it is open already, nothing changes. */
+        private void ShowXmlView()
+        {
+            if (!ShowXml)
+            {
+                ShowXml = true;
+                UpdateColumns();
+            }
+        }
+
+        /*
+         * Opens the XML view and its search bar (Ctrl+F of the main window). A document
+         * that still loads has no XML yet, thus nothing occurs.
+         */
+        public void ShowXmlSearch()
+        {
+            if (IsLoading || docPanelXml == null)
+            {
+                return;
+            }
+
+            ShowXmlView();
+            docPanelXml.ShowSearch();
+        }
+
+        /* Tells the user that the XML view cannot show the location of a finding. */
+        private readonly ToolTip locationTip = new ToolTip();
+
+        /*
+         * The validation view comes into the table during the load, after the
+         * constructor. Thus the panel connects the event of the validation view when the
+         * view comes into the table, and the code of the load stays as it is.
+         */
+        private void TablePanel_ControlAdded(object? sender, ControlEventArgs e)
+        {
+            if (e.Control is ValidationPanel panel)
+            {
+                panel.LocationRequested -= ValidationPanel_LocationRequested;
+                panel.LocationRequested += ValidationPanel_LocationRequested;
+            }
+        }
+
+        /*
+         * Shows the node of a finding in the XML view. If the finding has no location,
+         * or the node is not in the XML view, the user gets a sound and a short hint at
+         * the mouse, but the views do not change.
+         */
+        private void ValidationPanel_LocationRequested(object? sender, string location)
+        {
+            if (IsLoading || docPanelXml == null)
+            {
+                return;
+            }
+
+            TreeNode? node = docPanelXml.FindLocation(location);
+            if (node == null)
+            {
+                System.Media.SystemSounds.Beep.Play();
+                if (sender is Control panel)
+                {
+                    Point point = panel.PointToClient(Cursor.Position);
+                    locationTip.Show(Resources.xmlLocationNotFound, panel, point.X + 16, point.Y + 16, 3000);
+                }
+                return;
+            }
+
+            ShowXmlView();
+            docPanelXml.SelectNode(node);
         }
     }
 }

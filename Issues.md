@@ -80,8 +80,9 @@ Status of 2026-11-20. Done. See `doc/Validation-Migration.md`.
 3. **Order-X.** The validation accepts Order-X (as Mustang). The renderer of Pacioli
    reads invoices only; for an Order-X file the document does not open, thus the app shows
    no validation for it. The command line validates it.
-4. **Location of a finding.** A finding has the XPath of the node. The XML view could
-   select the node on a double click. Not done.
+4. **Location of a finding.** Done: a double-click or Enter on a finding selects its node
+   in the XML view (see "Keyboard shortcuts and search in the XML view"). Open: not tested
+   in the GUI; findings without a location (XSD, PDF, arithmetic) give only a hint.
 5. **Older Pacioli version.** After a downgrade, an older version writes a row without
    the new column. This fails only if the table has no row for the user. The new version
    uses a column list in its INSERT.
@@ -146,3 +147,53 @@ answer for a long time.
    `attachmentFolder`.
 7. **Many errors.** A drop of many files that all fail shows one message box for each
    file, as before.
+
+## Keyboard shortcuts and search in the XML view
+
+The main window had only Ctrl+W. Now it has Ctrl+O, Ctrl+S, F5 and Ctrl+F.
+
+### Done
+
+1. **Keys.** `MainForm.ProcessCmdKey` handles all keys. Ctrl+O opens files, Ctrl+S saves
+   the PDF, F5 validates the document again, Ctrl+F opens the search in the XML view.
+   Without an open document, Ctrl+S, F5 and Ctrl+F do nothing. F5 does nothing while a
+   validation runs or the document loads (`RecordPanel.IsValidating`, `IsLoading`).
+2. **No double action.** The menu items "Öffnen" and "PDF speichern…" show the key only
+   as text (`ShortcutKeyDisplayString` from `Resources.shortcutOpen`/`shortcutSave`:
+   "Strg+O" in German, "Ctrl+O" in English). They have no `ShortcutKeys`, thus only
+   `ProcessCmdKey` starts the action.
+3. **Keys from the browser.** The actions run after the key event (`BeginInvoke`), as for
+   Ctrl+W, because a key from the PDF view comes in an event of WebView2.
+4. **Search in the XML view.** The XML view is a tree view, thus the search looks at the
+   text of each node. Ctrl+F opens the XML view and a search bar in its bottom row
+   (`Controls/XmlViewPanel.Search.cs`). The search starts while the user types. Enter
+   and ▼ go to the next match, Shift+Enter and ▲ to the previous match, Esc and × close
+   the bar. The bar shows "3 von 12", or "Kein Treffer" and a red text box.
+5. **Location of a finding.** `ValidationPanel.LocationRequested` (`EventHandler<string>`,
+   the XPath) comes from a double-click or Enter on a finding. `RecordPanel` opens the XML
+   view and selects the node. `Pacioli.Validation.FindingLocation` reads the location step
+   by step, because the XPath of .NET (1.0) cannot read `*:name` or `Q{ns}name`. It knows
+   `*:name[namespace-uri()='…'][n]`, `Q{ns}name[n]`, `prefix:name[n]`,
+   `*[local-name()='…' and namespace-uri()='…']`, `@attribute`, `text()` and `/`. Tests:
+   `FindingLocationTests` with locations from the validator reports of the samples. The
+   tree has the same structure as the parsed document, thus the child numbers of the node
+   lead to the tree node; the root tree node keeps the document (`DocumentTreeNode`).
+
+### Open
+
+1. **Not tested in the GUI.** Nobody pressed the keys in the application, also not with
+   the focus in the PDF view. The code expects that WebView2 gives Ctrl+O, Ctrl+S, F5 and
+   Ctrl+F to `ProcessCmdKey` as it does for Ctrl+W. Check also the layout of the search
+   bar at 150 % and 200 % scaling, and that the selected node stays blue while the focus
+   is in the search box (`HideSelection = false` with the owner-drawn tree).
+2. **Ctrl+F and F5 in the PDF view.** The keys of the main window take the place of the
+   keys of the browser: Ctrl+F in the PDF view opens the XML search, not the search of the
+   PDF viewer, and F5 does not reload the PDF. If users want the search in the PDF, let
+   the key go to the browser when the focus is in a `DocViewPanel`.
+3. **Nodes without text.** An element without text content shows only its name in the
+   tree, thus the search does not find its attributes. A leaf element hides its child
+   elements in mixed content; a location below such a leaf selects the leaf.
+4. **Location without XML node.** XSD errors, PDF findings and arithmetic findings have
+   no location. A double-click on them gives a sound and a hint at the mouse.
+5. **Menu texts.** The English menu text is "Save PDF..." with three dots; the German one
+   is now "PDF speichern…".

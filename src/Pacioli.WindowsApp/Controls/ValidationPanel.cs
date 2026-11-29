@@ -38,6 +38,13 @@ namespace Pacioli.WindowsApp.Controls
         /* The user asks for a validation. */
         public event EventHandler? StartRequested;
 
+        /*
+         * The user asks for the node of a finding in the XML view (double-click or Enter
+         * on a finding). The argument is the XPath of ValidationFinding.Location; it can be
+         * empty. The parent shows the node, because the XML view is not in this panel.
+         */
+        public event EventHandler<string>? LocationRequested;
+
         public ValidationPanel()
         {
             var layout = new TableLayoutPanel
@@ -101,6 +108,7 @@ namespace Pacioli.WindowsApp.Controls
             findingsList.Columns.Add(Resources.validationColMessage);
             findingsList.Columns.Add(Resources.validationColPart);
             findingsList.KeyDown += FindingsList_KeyDown;
+            findingsList.ItemActivate += FindingsList_ItemActivate;
             findingsList.ClientSizeChanged += (sender, e) => FitColumns();
 
             var copySelectionItem = listMenu.Items.Add(Resources.validationCopy, null, (sender, e) => CopySelection());
@@ -315,6 +323,19 @@ namespace Pacioli.WindowsApp.Controls
                 }
 
                 e.Handled = true;
+            }
+        }
+
+        /*
+         * A double-click or Enter activates the items. The finding with the focus goes to
+         * LocationRequested. The line "no findings" has no finding, thus nothing occurs.
+         */
+        private void FindingsList_ItemActivate(object? sender, EventArgs e)
+        {
+            ListViewItem? item = findingsList.FocusedItem ?? (findingsList.SelectedItems.Count > 0 ? findingsList.SelectedItems[0] : null);
+            if (item?.Tag is ValidationFinding finding)
+            {
+                LocationRequested?.Invoke(this, finding.Location ?? string.Empty);
             }
         }
 

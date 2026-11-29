@@ -2782,5 +2782,86 @@ namespace Pacioli.Language.Resources {
                 return ResourceManager.GetString("Zuschlag", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Strg+O.
+        /// </summary>
+        public static string shortcutOpen {
+            get {
+                return ResourceManager.GetString("shortcutOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Strg+S.
+        /// </summary>
+        public static string shortcutSave {
+            get {
+                return ResourceManager.GetString("shortcutSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Im XML suchen.
+        /// </summary>
+        public static string xmlSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("xmlSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nächster Treffer (Enter).
+        /// </summary>
+        public static string xmlSearchNext {
+            get {
+                return ResourceManager.GetString("xmlSearchNext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vorheriger Treffer (Umschalt+Enter).
+        /// </summary>
+        public static string xmlSearchPrevious {
+            get {
+                return ResourceManager.GetString("xmlSearchPrevious", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Suche schließen (Esc).
+        /// </summary>
+        public static string xmlSearchClose {
+            get {
+                return ResourceManager.GetString("xmlSearchClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Treffer.
+        /// </summary>
+        public static string xmlSearchNoMatch {
+            get {
+                return ResourceManager.GetString("xmlSearchNoMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1}.
+        /// </summary>
+        public static string xmlSearchMatch {
+            get {
+                return ResourceManager.GetString("xmlSearchMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Stelle dieses Befunds ist im XML nicht zu finden..
+        /// </summary>
+        public static string xmlLocationNotFound {
+            get {
+                return ResourceManager.GetString("xmlLocationNotFound", resourceCulture);
+            }
+        }
+        
     }
 }

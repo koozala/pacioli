@@ -55,7 +55,8 @@ namespace Pacioli.WindowsApp.Controls
                 return null;
             }
 
-            var rootNode = new TreeNode(root.Name)
+            /* The root node keeps the document for the locations of the findings (see XmlViewPanel.Search.cs). */
+            var rootNode = new DocumentTreeNode(root.Name, doc)
             {
                 Tag = new List<XmlTextSegment> { new(root.Name, ElementNameColor, false) }
             };

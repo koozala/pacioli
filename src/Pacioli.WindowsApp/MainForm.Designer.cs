@@ -68,12 +68,14 @@
             // 
             resources.ApplyResources(öffnenToolStripMenuItem, "öffnenToolStripMenuItem");
             öffnenToolStripMenuItem.Name = "öffnenToolStripMenuItem";
+            öffnenToolStripMenuItem.ShortcutKeyDisplayString = Pacioli.Language.Resources.Resources.shortcutOpen;
             öffnenToolStripMenuItem.Click += öffnenToolStripMenuItem_Click;
             // 
             // speichernToolStripMenuItem
             // 
             resources.ApplyResources(speichernToolStripMenuItem, "speichernToolStripMenuItem");
             speichernToolStripMenuItem.Name = "speichernToolStripMenuItem";
+            speichernToolStripMenuItem.ShortcutKeyDisplayString = Pacioli.Language.Resources.Resources.shortcutSave;
             speichernToolStripMenuItem.Click += speichernToolStripMenuItem_Click;
             // 
             // einstellungenToolStripMenuItem

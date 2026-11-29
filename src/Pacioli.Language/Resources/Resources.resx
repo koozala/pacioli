@@ -1028,4 +1028,31 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="OeffnenFilter" xml:space="preserve">
     <value>E-Rechnungen (*.xml;*.pdf)|*.xml;*.pdf|Alle Dateien (*.*)|*.*</value>
   </data>
+  <data name="shortcutOpen" xml:space="preserve">
+    <value>Strg+O</value>
+  </data>
+  <data name="shortcutSave" xml:space="preserve">
+    <value>Strg+S</value>
+  </data>
+  <data name="xmlSearchPlaceholder" xml:space="preserve">
+    <value>Im XML suchen</value>
+  </data>
+  <data name="xmlSearchNext" xml:space="preserve">
+    <value>Nächster Treffer (Enter)</value>
+  </data>
+  <data name="xmlSearchPrevious" xml:space="preserve">
+    <value>Vorheriger Treffer (Umschalt+Enter)</value>
+  </data>
+  <data name="xmlSearchClose" xml:space="preserve">
+    <value>Suche schließen (Esc)</value>
+  </data>
+  <data name="xmlSearchNoMatch" xml:space="preserve">
+    <value>Kein Treffer</value>
+  </data>
+  <data name="xmlSearchMatch" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="xmlLocationNotFound" xml:space="preserve">
+    <value>Die Stelle dieses Befunds ist im XML nicht zu finden.</value>
+  </data>
 </root>

@@ -1028,4 +1028,31 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="OeffnenFilter" xml:space="preserve">
     <value>E-invoices (*.xml;*.pdf)|*.xml;*.pdf|All files (*.*)|*.*</value>
   </data>
+  <data name="shortcutOpen" xml:space="preserve">
+    <value>Ctrl+O</value>
+  </data>
+  <data name="shortcutSave" xml:space="preserve">
+    <value>Ctrl+S</value>
+  </data>
+  <data name="xmlSearchPlaceholder" xml:space="preserve">
+    <value>Search in the XML</value>
+  </data>
+  <data name="xmlSearchNext" xml:space="preserve">
+    <value>Next match (Enter)</value>
+  </data>
+  <data name="xmlSearchPrevious" xml:space="preserve">
+    <value>Previous match (Shift+Enter)</value>
+  </data>
+  <data name="xmlSearchClose" xml:space="preserve">
+    <value>Close the search (Esc)</value>
+  </data>
+  <data name="xmlSearchNoMatch" xml:space="preserve">
+    <value>No match</value>
+  </data>
+  <data name="xmlSearchMatch" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="xmlLocationNotFound" xml:space="preserve">
+    <value>The XML view cannot show the location of this finding.</value>
+  </data>
 </root>
