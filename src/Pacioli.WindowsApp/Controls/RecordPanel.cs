@@ -36,6 +36,27 @@ namespace Pacioli.WindowsApp.Controls
 
             InsertValidationColumn();
             InitializeValidationButton();
+            Disposed += RecordPanel_Disposed;
+        }
+
+        /*
+         * Stops a load that still runs. The views of the PDF files go into the table only
+         * at the end of the load, thus after a failed or stopped load they have no parent
+         * that disposes them.
+         */
+        private void RecordPanel_Disposed(object? sender, EventArgs e)
+        {
+            loadCancellation.Cancel();
+
+            if (docPanelDerived != null && docPanelDerived.Parent == null)
+            {
+                docPanelDerived.Dispose();
+            }
+
+            if (docPanelOriginal != null && docPanelOriginal.Parent == null)
+            {
+                docPanelOriginal.Dispose();
+            }
         }
 
         /*
@@ -127,22 +148,96 @@ namespace Pacioli.WindowsApp.Controls
         public DocViewPanel? DocPanelDerived { get { return docPanelDerived; } }
         public DocViewPanel? DocPanelOriginal { get { return docPanelOriginal; } }
 
-        public void SetFile(string fileName, string attachmentFolder)
+        /*
+         * The full path of the file of this document. The main window uses it to find a
+         * document that is open already. It is set at the start of the load, thus a
+         * document that still loads counts as open.
+         */
+        public string? FilePath { get; private set; }
+
+        /*
+         * True from the start of LoadFileAsync until the document is on the screen, or
+         * until the load fails. During that time the panel has no content: no validation,
+         * no save, no XML.
+         */
+        public bool IsLoading { get; private set; }
+
+        /* Stops a load that still runs, when the user closes the document. */
+        private readonly CancellationTokenSource loadCancellation = new CancellationTokenSource();
+
+        /* The text in the place of the document while the document loads. */
+        private readonly Label loadingLabel = new Label();
+
+        private static readonly Font LoadingFont = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point);
+
+        /*
+         * Opens a document. The method gives control back to the UI thread at once: the
+         * panel shows a text that tells the user that the document loads, and the slow
+         * work runs in the background (see DocumentLoader). After the work, the panel
+         * puts the content into its views on the UI thread.
+         *
+         * The task ends when the document is on the screen. It fails with the error of
+         * the load, or with an OperationCanceledException if the user closed the document
+         * before the end of the load.
+         */
+        public async Task LoadFileAsync(string fileName, string attachmentFolder)
         {
-            /* Layout */
+            FilePath = Path.GetFullPath(fileName);
+            FF_FileNameTb.Text = fileName;
+
+            CreateViews();
+
+            IsLoading = true;
+            ShowLoadingState();
+
+            CancellationToken cancellation = loadCancellation.Token;
+            try
+            {
+                DocumentLoader.LoadedDocument document = await DocumentLoader.LoadAsync(fileName, cancellation);
+
+                if (IsDisposed || cancellation.IsCancellationRequested)
+                {
+                    DocumentLoader.DeleteTemporaryFile(document.PdfPath);
+                    throw new OperationCanceledException(cancellation);
+                }
+
+                ShowDocument(fileName, document);
+
+                var browsers = new List<Task> { docPanelDerived!.SetDocumentAsync(document.PdfPath) };
+                if (Original != null)
+                {
+                    browsers.Add(docPanelOriginal!.SetDocumentAsync(fileName));
+                }
+                await Task.WhenAll(browsers);
+
+                cancellation.ThrowIfCancellationRequested();
+            }
+            catch (Exception ex) when (cancellation.IsCancellationRequested && ex is not OperationCanceledException)
+            {
+                /*
+                 * The user closed the document during the start of the browser. The
+                 * browser can then fail, but the user does not want the document any
+                 * more, thus this is not an error.
+                 */
+                throw new OperationCanceledException(cancellation);
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+        }
+
+        /*
+         * Makes the views of the document. The views for the PDF files go into the table
+         * only at the end of the load; until then the text of the load has their place.
+         */
+        private void CreateViews()
+        {
             docPanelDerived = new DocViewPanel(Resources.title_Content);
             docPanelOriginal = new DocViewPanel("ZUGFeRD PDF");
             docPanelXml = new XmlViewPanel();
             docPanelOriginal.FF_TitlePanel.BackColor = Color.Lavender;
-
-            FF_TablePanel.Controls.Add(docPanelDerived);
-            FF_TablePanel.SetCellPosition(docPanelDerived, new TableLayoutPanelCellPosition(1, 1));
-            FF_TablePanel.SetRowSpan(docPanelDerived, 2);
             docPanelDerived.Dock = DockStyle.Fill;
-
-            FF_TablePanel.Controls.Add(docPanelOriginal);
-            FF_TablePanel.SetCellPosition(docPanelOriginal, new TableLayoutPanelCellPosition(2, 1));
-            FF_TablePanel.SetRowSpan(docPanelOriginal, 2);
             docPanelOriginal.Dock = DockStyle.Fill;
 
             FF_TablePanel.Controls.Add(docPanelXml);
@@ -156,33 +251,72 @@ namespace Pacioli.WindowsApp.Controls
             FF_TablePanel.SetCellPosition(validationPanel, new TableLayoutPanelCellPosition(ValidationColumn, 1));
             FF_TablePanel.SetRowSpan(validationPanel, 2);
             validationPanel.Dock = DockStyle.Fill;
+        }
 
-            /* Content */
+        /*
+         * Puts the text of the load in the place of the rendered document. The buttons
+         * for the XML and the validation wait for the end of the load, because the
+         * document has no content before that.
+         *
+         * The text takes the drop of files like the rest of the panel, because the user
+         * can drop more files while a document loads.
+         */
+        private void ShowLoadingState()
+        {
+            loadingLabel.Text = Resources.DokumentWirdGeladen;
+            loadingLabel.Font = LoadingFont;
+            loadingLabel.ForeColor = SystemColors.GrayText;
+            loadingLabel.BackColor = SystemColors.Window;
+            loadingLabel.BorderStyle = BorderStyle.FixedSingle;
+            loadingLabel.TextAlign = ContentAlignment.MiddleCenter;
+            loadingLabel.Dock = DockStyle.Fill;
+            loadingLabel.UseWaitCursor = true;
 
+            loadingLabel.AllowDrop = true;
+            loadingLabel.DragEnter += (sender, e) => OnDragEnter(e);
+            loadingLabel.DragDrop += (sender, e) => OnDragDrop(e);
+
+            FF_TablePanel.Controls.Add(loadingLabel);
+            FF_TablePanel.SetCellPosition(loadingLabel, new TableLayoutPanelCellPosition(1, 1));
+            FF_TablePanel.SetRowSpan(loadingLabel, 2);
+
+            FF_ShowXmlButton.Enabled = false;
+            validationButton.Enabled = false;
+
+            UpdateColumns();
+        }
+
+        /* Puts the result of the load into the views. Only on the UI thread. */
+        private void ShowDocument(string fileName, DocumentLoader.LoadedDocument document)
+        {
             sourceFile = fileName;
-            PdfPath = Path.GetTempFileName();
-            FF_FileNameTb.Text = fileName;
+            PdfPath = document.PdfPath;
+            RenderedDoc = document.RenderedDoc;
+            Original = document.Original;
 
-            /* Convert to PDF and write to temp file */
-            InvoiceWriter writer = new InvoiceWriter(fileName);
-            writer.Write(PdfPath);
+            PopulateAttachmentsPanel(document.Attachments);
+            docPanelXml!.ShowTree(document.XmlTree);
 
-            PopulateAttachmentsPanel(writer.GetAttachments());
+            F_TablePanel.SuspendLayout();
 
-            docPanelDerived.SetDocument(PdfPath);
+            FF_TablePanel.Controls.Remove(loadingLabel);
+            loadingLabel.Dispose();
 
-            if (writer.IsZugferd)
-            {
-                Original = new PdfToImageConverter(fileName);
-                docPanelOriginal.SetDocument(fileName);
-            }
+            FF_TablePanel.Controls.Add(docPanelDerived!);
+            FF_TablePanel.SetCellPosition(docPanelDerived!, new TableLayoutPanelCellPosition(1, 1));
+            FF_TablePanel.SetRowSpan(docPanelDerived!, 2);
 
-            /* XML View */
-            docPanelXml.LoadXml(writer.GetXml());
+            FF_TablePanel.Controls.Add(docPanelOriginal!);
+            FF_TablePanel.SetCellPosition(docPanelOriginal!, new TableLayoutPanelCellPosition(2, 1));
+            FF_TablePanel.SetRowSpan(docPanelOriginal!, 2);
 
-            RenderedDoc = new PdfToImageConverter(PdfPath);
             UpdateImage();
             UpdateColumns();
+
+            F_TablePanel.ResumeLayout(true);
+
+            FF_ShowXmlButton.Enabled = true;
+            validationButton.Enabled = true;
         }
 
         /*
@@ -212,9 +346,10 @@ namespace Pacioli.WindowsApp.Controls
          * validation of a profile compiles its stylesheets, and that takes some seconds.
          * The result goes to the validation view and to the button.
          */
-        public void StartValidation()
+        public async void StartValidation()
         {
-            if (validationRunning || sourceFile == null)
+            /* A document that still loads has no content to validate. */
+            if (validationRunning || IsLoading || sourceFile == null)
             {
                 return;
             }
@@ -227,20 +362,24 @@ namespace Pacioli.WindowsApp.Controls
 
             string file = sourceFile;
 
-            Task.Run(() => new InvoiceValidator().Validate(file)).ContinueWith(task =>
+            /*
+             * The await comes back on the UI thread, also if the panel has no window
+             * handle yet. Before, the result went through BeginInvoke of the panel, and a
+             * panel without a handle lost the result. That occurs for a document in a
+             * tab that the user did not open yet. ShowValidationResult does nothing if
+             * the user closed the document.
+             */
+            Task<ValidationResult> task = Task.Run(() => new InvoiceValidator().Validate(file));
+            try
             {
-                try
-                {
-                    if (!IsDisposed && IsHandleCreated)
-                    {
-                        BeginInvoke(new Action(() => ShowValidationResult(task)));
-                    }
-                }
-                catch (InvalidOperationException)
-                {
-                    /* The user closed the document before the end of the validation. */
-                }
-            }, TaskScheduler.Default);
+                await task;
+            }
+            catch (Exception)
+            {
+                /* ShowValidationResult reads the error from the task. */
+            }
+
+            ShowValidationResult(task);
         }
 
         private void ShowValidationResult(Task<ValidationResult> task)
@@ -399,12 +538,19 @@ namespace Pacioli.WindowsApp.Controls
             }
         }
 
+        /*
+         * Gives the browsers free before the document closes. The method also stops a
+         * load that still runs; a document that loads has no browser yet. The main window
+         * can call the method more than once, for example at the close of the window.
+         */
         public void Cleanup()
         {
-            docPanelDerived!.Cleanup();
+            loadCancellation.Cancel();
+
+            docPanelDerived?.Cleanup();
             if (Original != null)
             {
-                docPanelOriginal!.Cleanup();
+                docPanelOriginal?.Cleanup();
             }
         }
 

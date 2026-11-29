@@ -90,3 +90,59 @@ Status of 2026-11-20. Done. See `doc/Validation-Migration.md`.
 7. **Not related to the validation:** the build reports NU1903, a known high-severity
    vulnerability in `SQLitePCLRaw.lib.e_sqlite3` 2.1.11 (dependency of
    `Microsoft.Data.Sqlite`). Update the package.
+
+## Load of documents in the background
+
+The main window stopped while a document loaded, and for a drop of many files it did not
+answer for a long time.
+
+### Done
+
+1. **PDF in the background.** `RecordPanel.LoadFileAsync` shows the tab at once and gives
+   the slow work to `DocumentLoader` (read of the invoice, PDF of iText, attachments, tree
+   of the XML). The controls get the result on the UI thread after the await.
+2. **One browser environment.** `DocViewPanel` used `CoreWebView2Environment.CreateAsync(...).Result`
+   on the UI thread, one time for each panel. Now all panels share one environment, and
+   the panel awaits it (`SetDocumentAsync`).
+3. **Loading state.** The tab name starts with "⌛" and the place of the document shows
+   "Dokument wird geladen …". The buttons "XML" and the validation are disabled during
+   the load. The flag is `RecordPanel.IsLoading`. The validation starts after the load.
+4. **Parallel loads.** `DocumentLoader` lets at most `ProcessorCount / 2` documents (1 to 4)
+   load at the same time. Checked: iText 9.7 keeps its font cache in a
+   `ConcurrentDictionary`, each load has its own `PdfDocument`, the parsers of En16931
+   have no fields, the code lists use `Lazy`, and PDFtoImage locks each call of PDFium.
+5. **Close during the load.** The close of a tab or of the window stops the load
+   (`CancellationToken`). The load then deletes its temporary PDF file itself.
+6. **Validation result lost.** `StartValidation` gave its result through `BeginInvoke` and
+   dropped it if the panel had no window handle (for example a tab that the user did not
+   open yet). It now uses `await`.
+7. **Drop on the original PDF.** `AddFile` removed the drop handler of the view of the
+   original PDF (`-=`) and did not add it. Fixed.
+8. **No second tab for one file.** `AddFile` compares the full path (`RecordPanel.FilePath`,
+   no difference between upper and lower case) and selects the open tab. A document that
+   still loads counts as open.
+9. **Filter in the open dialog.** "E-Rechnungen (*.xml;*.pdf)" is the default entry, "Alle
+   Dateien (*.*)" the second one (`Resources.OeffnenFilter`).
+
+### Open
+
+1. **Not tested in the GUI.** The changes compile, but nobody ran the application with a
+   drop of many files, a close during the load, or a missing WebView2 runtime.
+2. **Hourglass in the tab name.** The sign "⌛" (U+231B) comes from the font fallback of
+   Windows, like ✔ ⚠ ✖. Check that it shows on Windows 10 and 11.
+3. **Browser data.** All browsers use `%APPDATA%` (the root folder, not a folder of
+   Pacioli) for their data. `DocViewPanel.Cleanup` deletes the data of the full profile at
+   the close of each document, thus also of the documents that stay open. Use a folder
+   of Pacioli, for example `%LOCALAPPDATA%\Pacioli\WebView2`, and examine if the delete is
+   necessary.
+4. **Original PDF read twice.** For a PDF file, `PdfToImageConverter` reads the full file
+   and asks PDFium for the page size and count, but the application uses only the fact
+   that `Original` is not null. The same for the rendered PDF, where only `PdfData` is used
+   (for the save). This costs time in the background only.
+5. **Temporary file at the end of the program.** If the user closes the window while a
+   PDF is written, the thread pool stops with the process, and the temporary file can
+   stay in the temporary folder.
+6. **Unused parameter.** `RecordPanel.LoadFileAsync` (before `SetFile`) does not use
+   `attachmentFolder`.
+7. **Many errors.** A drop of many files that all fail shows one message box for each
+   file, as before.

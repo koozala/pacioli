@@ -1022,4 +1022,10 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="UpdateWirdGeladen" xml:space="preserve">
     <value>Downloading the new version …</value>
   </data>
+  <data name="DokumentWirdGeladen" xml:space="preserve">
+    <value>Loading the document …</value>
+  </data>
+  <data name="OeffnenFilter" xml:space="preserve">
+    <value>E-invoices (*.xml;*.pdf)|*.xml;*.pdf|All files (*.*)|*.*</value>
+  </data>
 </root>

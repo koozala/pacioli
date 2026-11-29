@@ -16,15 +16,33 @@ namespace Pacioli.WindowsApp.Controls
 {
     public partial class DocViewPanel : UserControl
     {
+        /*
+         * The browser environment that all panels share. Each panel used to make an
+         * environment of its own, and it waited for it with ".Result" on the UI thread.
+         * That stopped the window for each document. One environment is sufficient,
+         * because all panels use the same folder for the browser data.
+         *
+         * Only the UI thread uses this field, thus it needs no lock. A failed creation
+         * does not stay in the field: the next panel tries again.
+         */
+        private static Task<CoreWebView2Environment>? sharedEnvironment;
+
         public DocViewPanel(string title)
         {
             InitializeComponent();
 
-            string userDataFolder = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            var e = CoreWebView2Environment.CreateAsync(userDataFolder: userDataFolder).Result;
-            var task = F_WebView.EnsureCoreWebView2Async(environment: e);
-
             F_TopLabel.Text = title;
+        }
+
+        private static Task<CoreWebView2Environment> GetEnvironmentAsync()
+        {
+            if (sharedEnvironment == null || sharedEnvironment.IsFaulted || sharedEnvironment.IsCanceled)
+            {
+                string userDataFolder = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                sharedEnvironment = CoreWebView2Environment.CreateAsync(userDataFolder: userDataFolder);
+            }
+
+            return sharedEnvironment;
         }
 
         public TableLayoutPanel FF_TitlePanel
@@ -43,9 +61,29 @@ namespace Pacioli.WindowsApp.Controls
             }
         }
 
-        public void SetDocument(string fileName)
+        /*
+         * Shows a file in the browser. The browser starts first, without a stop of the
+         * UI thread. The source goes to the browser only after the start, because a
+         * source before the start makes the browser start with an environment of its
+         * own, and the start with the shared environment then fails.
+         *
+         * If the panel goes away during the start, the method does nothing more.
+         */
+        public async Task SetDocumentAsync(string fileName)
         {
-            FF_WebView.Source = new Uri(fileName);
+            CoreWebView2Environment environment = await GetEnvironmentAsync();
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            await F_WebView.EnsureCoreWebView2Async(environment);
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            F_WebView.Source = new Uri(fileName);
         }
 
         public void Cleanup()

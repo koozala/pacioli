@@ -33,29 +33,53 @@ namespace Pacioli.WindowsApp.Controls
 
         public void LoadXml(Stream xmlStream)
         {
+            ShowTree(BuildTree(xmlStream));
+        }
+
+        /*
+         * Reads the XML and makes the nodes of the tree, or null for a document without
+         * a root element.
+         *
+         * The method touches no control, thus it can run on a background thread. A large
+         * invoice then does not stop the window. A node that is not in a tree view has no
+         * window handle, thus it does not belong to the UI thread yet.
+         */
+        public static TreeNode? BuildTree(Stream xmlStream)
+        {
             XmlDocument doc = new XmlDocument();
             doc.Load(xmlStream);
 
+            var root = doc.DocumentElement;
+            if (root == null)
+            {
+                return null;
+            }
+
+            var rootNode = new TreeNode(root.Name)
+            {
+                Tag = new List<XmlTextSegment> { new(root.Name, ElementNameColor, false) }
+            };
+            foreach (XmlNode childNode in root.ChildNodes)
+            {
+                rootNode.Nodes.Add(ConstructNode(childNode));
+            }
+            return rootNode;
+        }
+
+        /* Puts the nodes of BuildTree into the tree view. Only on the UI thread. */
+        public void ShowTree(TreeNode? rootNode)
+        {
             F_XmlTreeView.BeginUpdate();
             F_XmlTreeView.Nodes.Clear();
-            var root = doc.DocumentElement;
-            if (root != null)
+            if (rootNode != null)
             {
-                var rootNode = new TreeNode(root.Name)
-                {
-                    Tag = new List<XmlTextSegment> { new(root.Name, ElementNameColor, false) }
-                };
                 F_XmlTreeView.Nodes.Add(rootNode);
-                foreach (XmlNode childNode in root.ChildNodes)
-                {
-                    rootNode.Nodes.Add(ConstructNode(childNode));
-                }
                 rootNode.ExpandAll();
             }
             F_XmlTreeView.EndUpdate();
         }
 
-        private TreeNode ConstructNode(XmlNode xmlNode)
+        private static TreeNode ConstructNode(XmlNode xmlNode)
         {
             var segments = new List<XmlTextSegment> { new(xmlNode.Name, ElementNameColor, false) };
 

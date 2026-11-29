@@ -111,6 +111,14 @@ namespace Pacioli.WindowsApp
             string name = Path.GetFileName(fileName);
             var result = rp.ValidationResult;
 
+            /* An hourglass while the document loads. The validation starts after the load. */
+            if (rp.IsLoading)
+            {
+                page.Text = "⌛ " + name;
+                page.ToolTipText = $"{fileName}{Environment.NewLine}{Resources.DokumentWirdGeladen}";
+                return;
+            }
+
             if (rp.IsValidating || result == null)
             {
                 page.Text = name;
@@ -190,6 +198,10 @@ namespace Pacioli.WindowsApp
             openFileDialog1.FileName = string.Empty;
             openFileDialog1.InitialDirectory = preferences.DefaultFolder;
             openFileDialog1.Multiselect = true;
+
+            /* The e-invoices first, because the user mostly opens these. "All files" is the second entry. */
+            openFileDialog1.Filter = Resources.OeffnenFilter;
+            openFileDialog1.FilterIndex = 1;
             DialogResult dr = openFileDialog1.ShowDialog();
 
             if (dr == DialogResult.OK)
@@ -209,60 +221,140 @@ namespace Pacioli.WindowsApp
             }
         }
 
-        private void AddFile(string fileName)
+        /*
+         * Opens a document in a new tab.
+         *
+         * The tab shows at once, with an hourglass in its name and a text in the place of
+         * the document. The slow work runs in the background (see RecordPanel.LoadFileAsync),
+         * thus the window stays usable, also for a drop of many files. The validation
+         * starts after the load.
+         *
+         * A file that is open already gets no second tab: its tab comes to the front. A
+         * document that still loads counts as open. The test uses the full path, because
+         * the name of the tab gets the signs of the validation.
+         *
+         * If the load fails, the tab goes away and a message tells the user why. If the
+         * user closes the tab during the load, nothing more occurs.
+         */
+        private async void AddFile(string fileName)
         {
-            RecordPanel rp = new RecordPanel();
+            string fullPath;
             try
             {
-                rp.SetFile(fileName, preferences.AttachmentOutputFolder);
-                TabPage page = new TabPage();
-                page.Text = Path.GetFileName(fileName);
-
-                /* Add RecordPanel to TabPage */
-
-                rp.Dock = DockStyle.Fill;
-                page.Controls.Add(rp);
-                F_TabControl.Controls.Add(page);
-                F_TabControl.SelectedTab = page;
-
-                rp.CloseRequested += (sender, args) => CloseDocument(page);
-
-                /*
-                 * The validation runs after the document is on the screen. The setting
-                 * comes from the database each time, thus a change in the settings
-                 * applies to the next document at once.
-                 */
-                rp.ValidationStateChanged += (sender, args) => UpdateTabState(page, rp, fileName);
-                if (cdb.ReadPreferences().ValidateOnOpen)
-                {
-                    rp.StartValidation();
-                }
-
-                rp.AllowDrop = true;
-                rp.DragEnter += MainForm_DragEnter;
-                rp.DragDrop += MainForm_DragDrop;
-
-                rp.FF_TablePanel.AllowDrop = true;
-                rp.FF_TablePanel.DragEnter += MainForm_DragEnter;
-                rp.FF_TablePanel.DragDrop += MainForm_DragDrop;
-
-                rp.DocPanelDerived.AllowDrop = true;
-                rp.DocPanelDerived.DragEnter += MainForm_DragEnter;
-                rp.DocPanelDerived.DragDrop += MainForm_DragDrop;
-
-                rp.DocPanelOriginal.AllowDrop = true;
-                rp.DocPanelOriginal.DragEnter += MainForm_DragEnter;
-                rp.DocPanelOriginal.DragDrop -= MainForm_DragDrop;
-
-                rp.FF_DragDropPanel.AllowDrop = true;
-                rp.FF_DragDropPanel.DragEnter += MainForm_DragEnter;
-                rp.FF_DragDropPanel.DragDrop += MainForm_DragDrop;
+                fullPath = Path.GetFullPath(fileName);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(string.Format(Resources.errorFileReadMessage, fileName, ex.Message));
                 return;
             }
+
+            TabPage? openPage = FindOpenDocument(fullPath);
+            if (openPage != null)
+            {
+                F_TabControl.SelectedTab = openPage;
+                return;
+            }
+
+            RecordPanel rp = new RecordPanel();
+            TabPage page = new TabPage();
+
+            rp.Dock = DockStyle.Fill;
+            page.Controls.Add(rp);
+            F_TabControl.Controls.Add(page);
+            F_TabControl.SelectedTab = page;
+
+            rp.CloseRequested += (sender, args) => CloseDocument(page);
+            rp.ValidationStateChanged += (sender, args) => UpdateTabState(page, rp, fileName);
+
+            try
+            {
+                /*
+                 * The first part of the load runs before the method gives control back:
+                 * it makes the views of the panel. Thus the views are there for the drop
+                 * of files below.
+                 */
+                Task load = rp.LoadFileAsync(fileName, preferences.AttachmentOutputFolder);
+                UpdateTabState(page, rp, fileName);
+
+                AllowFileDrop(rp);
+                AllowFileDrop(rp.FF_TablePanel);
+                AllowFileDrop(rp.DocPanelDerived);
+                AllowFileDrop(rp.DocPanelOriginal);
+                AllowFileDrop(rp.FF_DragDropPanel);
+
+                await load;
+
+                if (page.IsDisposed)
+                {
+                    return;
+                }
+
+                UpdateTabState(page, rp, fileName);
+
+
+                /*
+                 * The validation runs after the document is on the screen. The setting
+                 * comes from the database each time, thus a change in the settings
+                 * applies to the next document at once.
+                 */
+                if (cdb.ReadPreferences().ValidateOnOpen)
+                {
+                    rp.StartValidation();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                /* The user closed the document, or the window, during the load. */
+            }
+            catch (Exception ex)
+            {
+                if (IsDisposed)
+                {
+                    return;
+                }
+
+                if (!page.IsDisposed && F_TabControl.TabPages.Contains(page))
+                {
+                    CloseDocument(page);
+                }
+
+                MessageBox.Show(string.Format(Resources.errorFileReadMessage, fileName, ex.Message));
+            }
+        }
+
+        /* The tab of the document with this full path, or null. */
+        private TabPage? FindOpenDocument(string fullPath)
+        {
+            foreach (TabPage page in F_TabControl.TabPages)
+            {
+                foreach (Control control in page.Controls)
+                {
+                    if (control is RecordPanel rp && string.Equals(rp.FilePath, fullPath, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return page;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        /*
+         * Lets the user drop files on a part of a document. Before, the view of the
+         * original PDF removed the handler of the drop and did not add it, thus a drop
+         * there did nothing.
+         */
+        private void AllowFileDrop(Control? control)
+        {
+            if (control == null)
+            {
+                return;
+            }
+
+            control.AllowDrop = true;
+            control.DragEnter += MainForm_DragEnter;
+            control.DragDrop += MainForm_DragDrop;
         }
 
         /*

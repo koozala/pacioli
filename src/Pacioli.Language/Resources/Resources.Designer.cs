@@ -466,6 +466,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dokument wird geladen ….
+        /// </summary>
+        public static string DokumentWirdGeladen {
+            get {
+                return ResourceManager.GetString("DokumentWirdGeladen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fälligkeit.
         /// </summary>
         public static string dueDate {
@@ -793,7 +802,16 @@ namespace Pacioli.Language.Resources {
                 return ResourceManager.GetString("NurVerweis", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to E-Rechnungen (*.xml;*.pdf)|*.xml;*.pdf|Alle Dateien (*.*)|*.*.
+        /// </summary>
+        public static string OeffnenFilter {
+            get {
+                return ResourceManager.GetString("OeffnenFilter", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Bestelldatum.
         /// </summary>
