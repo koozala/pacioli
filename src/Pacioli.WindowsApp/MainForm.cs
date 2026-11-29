@@ -36,6 +36,12 @@ namespace Pacioli.WindowsApp
         private readonly Panel contentHost = new Panel();
         private readonly LogoPanel logoPanel = new LogoPanel();
 
+        /*
+         * The files that the user opened last. The list shows in the menu "Datei" and on
+         * the start screen. AddFile records each file that opens without an error.
+         */
+        private readonly RecentFiles recentFiles = RecentFiles.Load();
+
         public MainForm()
         {
             InitializeComponent();
@@ -84,7 +90,49 @@ namespace Pacioli.WindowsApp
             closeIcons.CloseRequested += (sender, page) => CloseDocument(page);
 
             InitializeStartScreen();
+            InitializeRecentFiles();
             PrepareValidation();
+        }
+
+        /*
+         * Puts the recent files into the menu "Datei" (below "Öffnen") and on the start
+         * screen. The start screen reads the list again each time it comes back, because
+         * an other window of Pacioli can have changed the list.
+         */
+        private void InitializeRecentFiles()
+        {
+            var menu = new RecentFilesMenu(dateiToolStripMenuItem, öffnenToolStripMenuItem, recentFiles);
+            menu.FileRequested += (sender, path) => OpenRecentFile(path);
+
+            logoPanel.FileRequested += (sender, path) => OpenRecentFile(path);
+            logoPanel.VisibleChanged += (sender, e) =>
+            {
+                if (logoPanel.Visible)
+                {
+                    recentFiles.Reload();
+                }
+            };
+
+            recentFiles.Changed += (sender, e) => logoPanel.SetRecentFiles(recentFiles.Items);
+            logoPanel.SetRecentFiles(recentFiles.Items);
+        }
+
+        /*
+         * Opens a file of the list of recent files. A file that is not there any more
+         * (deleted, moved, or on a drive that is not connected) goes out of the list, and
+         * the user gets a message. AddFile then does not run.
+         */
+        private void OpenRecentFile(string path)
+        {
+            if (!File.Exists(path))
+            {
+                MessageBox.Show(this, string.Format(Resources.RecentFileMissing, path), Text,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                recentFiles.Remove(path);
+                return;
+            }
+
+            AddFile(path);
         }
 
         /*
@@ -253,6 +301,9 @@ namespace Pacioli.WindowsApp
             if (openPage != null)
             {
                 F_TabControl.SelectedTab = openPage;
+
+                /* A second open of the same file puts it again at the top of the list. */
+                recentFiles.Add(fullPath);
                 return;
             }
 
@@ -292,6 +343,8 @@ namespace Pacioli.WindowsApp
 
                 UpdateTabState(page, rp, fileName);
 
+                /* Only a document that opened goes into the list of recent files. */
+                recentFiles.Add(fullPath);
 
                 /*
                  * The validation runs after the document is on the screen. The setting

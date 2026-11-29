@@ -148,6 +148,45 @@ answer for a long time.
 7. **Many errors.** A drop of many files that all fail shows one message box for each
    file, as before.
 
+## Recent files ("Zuletzt geöffnet")
+
+The menu "Datei" and the start screen show the files that the user opened last.
+
+### Done
+
+1. **Storage.** New table `RecentFiles (User TEXT, Position INTEGER, Path TEXT)` in
+   `pacioli.db`, made with `CREATE TABLE IF NOT EXISTS` at each read and save. A database
+   of an earlier version gets the table, and `UserPreferences` stays as it is. The table
+   is separate, thus `RepairAnOldTable` cannot drop the list.
+2. **Rules.** `RecentFiles` keeps at most 10 full paths, the newest first, with no
+   duplicates (no difference between upper and lower case). A save that fails keeps the
+   list in memory and does not stop the program (`ConfigDb.TrySaveRecentFiles`).
+3. **Two windows.** Each change reads the database first, and the menu and the start
+   screen read it again when they open. Thus two windows of Pacioli do not delete the
+   files of each other.
+4. **Menu.** `Controls/RecentFilesMenu` puts the submenu below "Öffnen" at run time
+   (`MainForm.Designer.cs` is not changed).
+5. **Start screen.** `LogoPanel` paints the list below the logo and finds the entry below
+   the mouse. Child controls would take the drag and drop away from the panel.
+6. **Missing file.** A click on a file that is not there any more shows a message and
+   removes the file from the list. `AddFile` does not run.
+
+### Open
+
+1. **Record of a file.** `AddFile` does not call `recentFiles.Add(fullPath)` yet. It must
+   come after a successful load (after `await load`, after the check of `page.IsDisposed`).
+2. **Not tested in the GUI.** Nobody ran the menu and the start screen. Check the layout
+   with 10 long paths, a small window, 150 % and 200 % scaling, the dark and the high
+   contrast theme, and the tool tips of the submenu entries.
+3. **Keyboard on the start screen.** The entries of the start screen are painted, thus
+   the user cannot select them with the Tab key. The menu (Alt, Datei, Zuletzt geöffnet,
+   1 to 0) is the way for the keyboard. A screen reader does not see the entries.
+4. **Network drives.** `File.Exists` can wait for some seconds for a drive that is not
+   connected. The check runs on the UI thread.
+5. **Removed file in a closed list.** A file that the user deleted stays in the list
+   until the user clicks it. The list does not check the files when it opens, because
+   that is slow on network drives.
+
 ## Keyboard shortcuts and search in the XML view
 
 The main window had only Ctrl+W. Now it has Ctrl+O, Ctrl+S, F5 and Ctrl+F.

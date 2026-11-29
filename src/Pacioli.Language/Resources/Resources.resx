@@ -1028,6 +1028,18 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="OeffnenFilter" xml:space="preserve">
     <value>E-Rechnungen (*.xml;*.pdf)|*.xml;*.pdf|Alle Dateien (*.*)|*.*</value>
   </data>
+  <data name="RecentFilesMenu" xml:space="preserve">
+    <value>Zuletzt geöffnet</value>
+  </data>
+  <data name="RecentFilesClear" xml:space="preserve">
+    <value>Liste leeren</value>
+  </data>
+  <data name="RecentFilesHeading" xml:space="preserve">
+    <value>Zuletzt geöffnet</value>
+  </data>
+  <data name="RecentFileMissing" xml:space="preserve">
+    <value>Die Datei „{0}“ ist nicht mehr vorhanden. Sie wird aus der Liste „Zuletzt geöffnet“ entfernt.</value>
+  </data>
   <data name="shortcutOpen" xml:space="preserve">
     <value>Strg+O</value>
   </data>

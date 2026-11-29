@@ -1028,6 +1028,18 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="OeffnenFilter" xml:space="preserve">
     <value>E-invoices (*.xml;*.pdf)|*.xml;*.pdf|All files (*.*)|*.*</value>
   </data>
+  <data name="RecentFilesMenu" xml:space="preserve">
+    <value>Recent files</value>
+  </data>
+  <data name="RecentFilesClear" xml:space="preserve">
+    <value>Clear list</value>
+  </data>
+  <data name="RecentFilesHeading" xml:space="preserve">
+    <value>Recent files</value>
+  </data>
+  <data name="RecentFileMissing" xml:space="preserve">
+    <value>The file "{0}" is not there any more. Pacioli removes it from the list of recent files.</value>
+  </data>
   <data name="shortcutOpen" xml:space="preserve">
     <value>Ctrl+O</value>
   </data>

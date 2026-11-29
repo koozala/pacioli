@@ -253,6 +253,116 @@ VALUES ($name)
             }
         }
 
+        /*
+         * The files that the user opened last, the newest first.
+         *
+         * The list is a comfort, as the preferences are. Thus the read raises no
+         * exception: if the database does not answer, the method gives false and an empty
+         * list. The class RecentFiles keeps the rules of the list (length, order, no
+         * duplicates); this method only gives what the table holds.
+         */
+        public bool TryReadRecentFiles(out List<string> files)
+        {
+            try
+            {
+                files = ReadRecentFilesOrThrow();
+                return true;
+            }
+            catch (Exception)
+            {
+                files = new List<string>();
+                return false;
+            }
+        }
+
+        List<string> ReadRecentFilesOrThrow()
+        {
+            CreateTable_RecentFiles();
+
+            var files = new List<string>();
+            using (var connection = new SqliteConnection(connectionString))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText =
+                    @"
+SELECT Path
+FROM RecentFiles
+WHERE User = $user
+ORDER BY Position
+";
+                command.Parameters.AddWithValue("$user", Environment.UserName);
+                using (var reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        /* A row without a path, for example from a change by hand, does not count. */
+                        string path = Text(reader, "Path", string.Empty);
+                        if (path.Length > 0)
+                        {
+                            files.Add(path);
+                        }
+                    }
+                }
+            }
+            return files;
+        }
+
+        /*
+         * Replaces the list of the user with the given files, in their order. The method
+         * raises the exception of the database. The rows go in one transaction, thus a
+         * failure does not leave half a list.
+         */
+        public void SaveRecentFiles(IEnumerable<string> files)
+        {
+            CreateTable_RecentFiles();
+            using (var connection = new SqliteConnection(connectionString))
+            {
+                connection.Open();
+                using (var transaction = connection.BeginTransaction())
+                {
+                    var delete = connection.CreateCommand();
+                    delete.Transaction = transaction;
+                    delete.CommandText = "DELETE FROM RecentFiles WHERE User = $user";
+                    delete.Parameters.AddWithValue("$user", Environment.UserName);
+                    delete.ExecuteNonQuery();
+
+                    int position = 0;
+                    foreach (string path in files)
+                    {
+                        var insert = connection.CreateCommand();
+                        insert.Transaction = transaction;
+                        insert.CommandText =
+                            "INSERT INTO RecentFiles (User, Position, Path) VALUES ($user, $position, $path)";
+                        insert.Parameters.AddWithValue("$user", Environment.UserName);
+                        insert.Parameters.AddWithValue("$position", position++);
+                        insert.Parameters.AddWithValue("$path", path);
+                        insert.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+                }
+            }
+        }
+
+        /*
+         * Keeps the list, and gives false if the database does not take it. The program
+         * records a file on the side while the user works, thus a failure must not stop
+         * that work. See TrySavePreferences.
+         */
+        public bool TrySaveRecentFiles(IEnumerable<string> files)
+        {
+            try
+            {
+                SaveRecentFiles(files);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         /* The text of a column, or the given value if the column is empty or of an other type. */
         static string Text(SqliteDataReader reader, string column, string fallback)
         {
@@ -353,6 +463,26 @@ CREATE TABLE IF NOT EXISTS UserPreferences (User TEXT, Folder TEXT, AttachmentFo
                 command.CommandText =
                     @"
 CREATE TABLE IF NOT EXISTS ProgramInfo (VersionName TEXT)
+";
+                command.ExecuteNonQuery();
+            }
+        }
+
+        /*
+         * The table of the recent files is new in this version. The database of an earlier
+         * version does not have it; this statement adds it and does not touch the other
+         * tables. The table is separate from UserPreferences, thus RepairAnOldTable never
+         * drops the list, and the list never drops the settings.
+         */
+        void CreateTable_RecentFiles()
+        {
+            using (var connection = new SqliteConnection(connectionString))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText =
+                    @"
+CREATE TABLE IF NOT EXISTS RecentFiles (User TEXT, Position INTEGER, Path TEXT)
 ";
                 command.ExecuteNonQuery();
             }

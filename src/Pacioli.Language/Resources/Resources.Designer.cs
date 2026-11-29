@@ -2782,6 +2782,43 @@ namespace Pacioli.Language.Resources {
                 return ResourceManager.GetString("Zuschlag", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zuletzt geöffnet.
+        /// </summary>
+        public static string RecentFilesMenu {
+            get {
+                return ResourceManager.GetString("RecentFilesMenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Liste leeren.
+        /// </summary>
+        public static string RecentFilesClear {
+            get {
+                return ResourceManager.GetString("RecentFilesClear", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zuletzt geöffnet.
+        /// </summary>
+        public static string RecentFilesHeading {
+            get {
+                return ResourceManager.GetString("RecentFilesHeading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Datei „{0}“ ist nicht mehr vorhanden. Sie wird aus der Liste „Zuletzt geöffnet“ entfernt..
+        /// </summary>
+        public static string RecentFileMissing {
+            get {
+                return ResourceManager.GetString("RecentFileMissing", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Strg+O.
         /// </summary>
