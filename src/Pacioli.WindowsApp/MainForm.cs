@@ -438,6 +438,72 @@ namespace Pacioli.WindowsApp
             await check.ExecuteAsync(false);
         }
 
+        /* The box in the top right corner that offers a new version. Null if no box shows. */
+        private UpdateNotice? updateNotice;
+
+        protected override async void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            await CheckForUpdateAsync();
+        }
+
+        /*
+         * Asks the server for a new version, in the background. If the server offers one,
+         * a box shows in the top right corner of the window.
+         *
+         * The check must never stop the work of the user. A server that sleeps, a network
+         * without a way out, or a proxy that asks for a name: the check keeps quiet in
+         * each of these cases.
+         */
+        private async Task CheckForUpdateAsync()
+        {
+            if (!preferences.PerformUpdateCheck)
+            {
+                return;
+            }
+
+            UpdateCheck check;
+            try
+            {
+                check = await Task.Run(UpdateCheck.CreateAsync);
+            }
+            catch (Exception)
+            {
+                return;
+            }
+
+            if (IsDisposed || !check.NewVersionAvailable())
+            {
+                return;
+            }
+
+            ShowUpdateNotice(check);
+        }
+
+        private void ShowUpdateNotice(UpdateCheck check)
+        {
+            updateNotice = new UpdateNotice(check);
+            updateNotice.UpdateStarted += (sender, e) => Close();
+            updateNotice.SizeChanged += (sender, e) => PlaceUpdateNotice();
+            updateNotice.Disposed += (sender, e) => updateNotice = null;
+
+            Controls.Add(updateNotice);
+            updateNotice.BringToFront();
+            PlaceUpdateNotice();
+        }
+
+        /* Puts the box below the menu, at the right edge of the window. */
+        private void PlaceUpdateNotice()
+        {
+            if (updateNotice == null)
+            {
+                return;
+            }
+
+            int gap = Font.Height / 2;
+            updateNotice.Location = new Point(ClientSize.Width - updateNotice.Width - gap, menuStrip1.Bottom + gap);
+        }
+
         private void MainForm_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data!.GetDataPresent(DataFormats.FileDrop))

@@ -20,36 +20,10 @@ namespace Pacioli.WindowsApp
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
 
-            var pref = UserPreferences.LoadPreferences();
-
-            if (pref.PerformUpdateCheck)
-            {
-                /*
-                 * The check must never stop the start of the program. A server that sleeps,
-                 * a network without a way out, or a proxy that asks for a name: each of
-                 * them gives an exception here, and the user would see no window at all.
-                 * Thus the check keeps quiet if it fails.
-                 */
-                try
-                {
-                    var check = UpdateCheck.CreateAsync().Result;
-                    // Safe to block here: no SynchronizationContext is installed before Application.Run,
-                    // so GetAwaiter().GetResult() cannot deadlock.
-
-                    if (check.NewVersionAvailable())
-                    {
-                        var result = MessageBox.Show(string.Format(Resources.msgUpdateAsk, VersionInformation.GetVersion(), check.LatestVersion), Resources.msgUpdateAnnounce, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                        if (result == DialogResult.Yes)
-                        {
-                            check.PerformUpdate().Wait();
-                        }
-                    }
-                }
-                catch (Exception)
-                {
-                }
-            }
-
+            /*
+             * The check for a new version runs in the background after the main window
+             * opens. See MainForm.CheckForUpdateAsync.
+             */
             ApplicationConfiguration.Initialize();
             Application.Run(new MainForm(args));
         }

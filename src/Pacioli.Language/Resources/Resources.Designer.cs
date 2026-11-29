@@ -2667,6 +2667,42 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ausblenden.
+        /// </summary>
+        public static string UpdateAusblenden {
+            get {
+                return ResourceManager.GetString("UpdateAusblenden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jetzt aktualisieren.
+        /// </summary>
+        public static string UpdateAusfuehren {
+            get {
+                return ResourceManager.GetString("UpdateAusfuehren", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {1} ist verfügbar. Installiert ist Version {0}..
+        /// </summary>
+        public static string UpdateHinweis {
+            get {
+                return ResourceManager.GetString("UpdateHinweis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die neue Version wird geladen ….
+        /// </summary>
+        public static string UpdateWirdGeladen {
+            get {
+                return ResourceManager.GetString("UpdateWirdGeladen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to unbekannt (Server nicht erreichbar).
         /// </summary>
         public static string VersionUnbekannt {

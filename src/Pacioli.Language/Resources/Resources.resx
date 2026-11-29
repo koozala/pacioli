@@ -1010,4 +1010,16 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="disclaimer" xml:space="preserve">
     <value>Alle Angaben ohne Gewähr</value>
   </data>
+  <data name="UpdateHinweis" xml:space="preserve">
+    <value>Version {1} ist verfügbar. Installiert ist Version {0}.</value>
+  </data>
+  <data name="UpdateAusfuehren" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="UpdateAusblenden" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="UpdateWirdGeladen" xml:space="preserve">
+    <value>Die neue Version wird geladen …</value>
+  </data>
 </root>
