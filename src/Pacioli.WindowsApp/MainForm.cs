@@ -94,6 +94,7 @@ namespace Pacioli.WindowsApp
             /* The cross at the right side of each tab header closes that document. */
             TabCloseIcon closeIcons = new TabCloseIcon(F_TabControl);
             closeIcons.CloseRequested += (sender, page) => CloseDocument(page);
+            closeIcons.SetSignColour(InvalidSign, ValidationPanel.InvalidColor);
 
             InitializeStartScreen();
             InitializeRecentFiles();
@@ -111,6 +112,7 @@ namespace Pacioli.WindowsApp
             menu.FileRequested += (sender, path) => OpenRecentFile(path);
 
             logoPanel.FileRequested += (sender, path) => OpenRecentFile(path);
+            logoPanel.OpenRequested += (sender, e) => öffnenToolStripMenuItem_Click(this, EventArgs.Empty);
             logoPanel.VisibleChanged += (sender, e) =>
             {
                 if (logoPanel.Visible)
@@ -156,9 +158,12 @@ namespace Pacioli.WindowsApp
             Task.Run(() => Pacioli.Validation.InvoiceValidator.Prepare());
         }
 
+        /* The sign of an invalid document: a solid circle, red in the tab header. */
+        private const string InvalidSign = "●";
+
         /*
          * The name of the tab shows the state of the validation with a sign before the
-         * name of the file: a check mark, a warning sign, or a cross.
+         * name of the file: a check mark, a warning sign, or a red solid circle.
          */
         private static void UpdateTabState(TabPage page, RecordPanel rp, string fileName)
         {
@@ -179,7 +184,7 @@ namespace Pacioli.WindowsApp
             }
             else if (!result.IsValid)
             {
-                page.Text = "✖ " + name;
+                page.Text = InvalidSign + " " + name;
             }
             else if (result.WarningCount > 0)
             {

@@ -49,9 +49,11 @@ namespace Pacioli.WindowsApp.Controls
                 fields.Add((Resources.validationReportFormat, result.Xml.Format));
             }
 
+            /* The report goes to experts too, thus it also gives the ID if the name is not the ID. */
             if (result.Xml?.Profile != null)
             {
-                fields.Add((Resources.validationReportProfile, result.Xml.Profile));
+                string name = ProfileNames.DisplayName(result.Xml.Profile);
+                fields.Add((Resources.validationReportProfile, name == result.Xml.Profile.Trim() ? name : $"{name} ({result.Xml.Profile.Trim()})"));
             }
 
             if (result.IsPdf)

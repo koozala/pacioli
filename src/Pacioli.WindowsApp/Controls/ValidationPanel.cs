@@ -278,7 +278,7 @@ namespace Pacioli.WindowsApp.Controls
 
             if (validationResult.Xml?.Profile != null)
             {
-                text.AppendLine(string.Format(Resources.validationProfile, validationResult.Xml.Profile));
+                text.AppendLine(string.Format(Resources.validationProfile, ProfileNames.DisplayName(validationResult.Xml.Profile)));
             }
 
             if (validationResult.IsPdf)

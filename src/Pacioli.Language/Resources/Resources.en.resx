@@ -1037,6 +1037,9 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="RecentFilesHeading" xml:space="preserve">
     <value>Recent files</value>
   </data>
+  <data name="StartOpenFile" xml:space="preserve">
+    <value>Open file…</value>
+  </data>
   <data name="RecentFileMissing" xml:space="preserve">
     <value>The file "{0}" is not there any more. Pacioli removes it from the list of recent files.</value>
   </data>

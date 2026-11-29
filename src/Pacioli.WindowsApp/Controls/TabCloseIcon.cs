@@ -13,6 +13,11 @@ namespace Pacioli.WindowsApp.Controls
      *
      * The sizes come from the font of the control. Thus the icon keeps its relation to the
      * text on a screen of high resolution, and it needs no value in pixels.
+     *
+     * The text of a tab can start with a sign and a space, for example the state of the
+     * validation. If the parent gave a colour for that sign (SetSignColour), the sign
+     * shows in that colour. The sign stays in the text, because the tab control
+     * calculates the width of the tab from the text.
      */
     internal sealed class TabCloseIcon
     {
@@ -20,6 +25,12 @@ namespace Pacioli.WindowsApp.Controls
 
         /* The tab under the mouse. The icon of that tab gets a stronger colour. */
         private int hotIndex = -1;
+
+        /* The colours of the signs at the start of the text. */
+        private readonly Dictionary<string, Color> signColours = new();
+
+        private const TextFormatFlags TextFlags =
+            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine;
 
         public TabCloseIcon(TabControl tabs)
         {
@@ -44,6 +55,13 @@ namespace Pacioli.WindowsApp.Controls
 
         /* Tells that the user asks to close the page. */
         public event EventHandler<TabPage>? CloseRequested;
+
+        /* A text that starts with the sign and a space shows the sign in the colour. */
+        public void SetSignColour(string sign, Color colour)
+        {
+            signColours[sign] = colour;
+            tabs.Invalidate();
+        }
 
         private int IconSide => (int)Math.Round(tabs.Font.Height * 0.85);
 
@@ -89,16 +107,43 @@ namespace Pacioli.WindowsApp.Controls
                 icon.Left - Gap,
                 tab.Bottom);
 
-            TextRenderer.DrawText(
-                e.Graphics,
-                page.Text,
-                tabs.Font,
-                text,
-                SystemColors.ControlText,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis
-                    | TextFormatFlags.NoPadding);
+            DrawText(e.Graphics, page.Text, text);
 
             DrawCrossInBox(e.Graphics, icon, e.Index == hotIndex);
+        }
+
+        /*
+         * Draws the text of the tab. A sign with a colour comes first, the rest of the text
+         * after it in the usual colour.
+         */
+        private void DrawText(Graphics g, string value, Rectangle bounds)
+        {
+            int space = value.IndexOf(' ');
+
+            if (space <= 0 || !signColours.TryGetValue(value[..space], out Color colour))
+            {
+                TextRenderer.DrawText(g, value, tabs.Font, bounds, SystemColors.ControlText,
+                    TextFlags | TextFormatFlags.EndEllipsis);
+                return;
+            }
+
+            string sign = value[..space];
+            string rest = value[(space + 1)..];
+
+            /*
+             * The width of the sign and the space is the difference of two measures. A
+             * measure without padding gives no width for a space at the end of a text.
+             */
+            var unlimited = new Size(int.MaxValue, int.MaxValue);
+            int signWidth = TextRenderer.MeasureText(g, sign + " x", tabs.Font, unlimited, TextFlags).Width
+                - TextRenderer.MeasureText(g, "x", tabs.Font, unlimited, TextFlags).Width;
+
+            var signBounds = new Rectangle(bounds.Left, bounds.Top, Math.Min(signWidth, bounds.Width), bounds.Height);
+            TextRenderer.DrawText(g, sign, tabs.Font, signBounds, colour, TextFlags);
+
+            var restBounds = Rectangle.FromLTRB(signBounds.Right, bounds.Top, bounds.Right, bounds.Bottom);
+            TextRenderer.DrawText(g, rest, tabs.Font, restBounds, SystemColors.ControlText,
+                TextFlags | TextFormatFlags.EndEllipsis);
         }
 
         /*
