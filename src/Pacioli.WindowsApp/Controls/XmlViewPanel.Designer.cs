@@ -17,10 +17,16 @@ namespace Pacioli.WindowsApp.Controls
         {
             if (disposing)
             {
-                _contentFont?.Dispose();
                 components?.Dispose();
             }
             base.Dispose(disposing);
+
+            /* The tree view uses _contentFont as its font, thus the fonts go after the controls. */
+            if (disposing)
+            {
+                _contentFont?.Dispose();
+                _nameFont?.Dispose();
+            }
         }
 
         #region Component Designer generated code

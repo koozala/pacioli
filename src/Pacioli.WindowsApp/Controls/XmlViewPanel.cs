@@ -20,6 +20,8 @@ namespace Pacioli.WindowsApp.Controls
         private static readonly Color PunctuationColor = Color.Black;
         private const float ContentFontSizeIncrease = 2f;
 
+        /* The font of the names and the attributes, and the larger bold font of a content. */
+        private readonly Font _nameFont;
         private readonly Font _contentFont;
 
         private sealed record XmlTextSegment(string Text, Color Color, bool Bold);
@@ -27,8 +29,21 @@ namespace Pacioli.WindowsApp.Controls
         public XmlViewPanel()
         {
             InitializeComponent();
-            _contentFont = new Font(F_XmlTreeView.Font.FontFamily, F_XmlTreeView.Font.Size + ContentFontSizeIncrease, FontStyle.Bold);
-            F_XmlTreeView.ItemHeight = Math.Max(F_XmlTreeView.Font.Height, _contentFont.Height) + 4;
+            _nameFont = new Font(F_XmlTreeView.Font, F_XmlTreeView.Font.Style);
+            _contentFont = new Font(_nameFont.FontFamily, _nameFont.Size + ContentFontSizeIncrease, FontStyle.Bold);
+
+            /*
+             * The tree view measures the width of each node from its Text in the font of
+             * the tree view, also if the node has a NodeFont. That width sets the range of
+             * the horizontal scroll bar. DrawNode shows a content in the larger bold font,
+             * thus with the smaller font as font of the tree view, the measured width was
+             * too small: the end of a long value was cut off, and the scroll bar did not
+             * come, or it stopped too early. With the larger font as font of the tree view,
+             * the measured width is at least the width on the screen. DrawNode uses the
+             * smaller font for the names itself.
+             */
+            F_XmlTreeView.Font = _contentFont;
+            F_XmlTreeView.ItemHeight = Math.Max(_nameFont.Height, _contentFont.Height) + 4;
         }
 
         public void LoadXml(Stream xmlStream)
@@ -121,13 +136,15 @@ namespace Pacioli.WindowsApp.Controls
             }
 
             bool isSelected = (e.State & TreeNodeStates.Selected) != 0;
-            Color backColor = isSelected ? SystemColors.Highlight : F_XmlTreeView.BackColor;
-            using (var backBrush = new SolidBrush(backColor))
-            {
-                e.Graphics.FillRectangle(backBrush, e.Bounds);
-            }
 
-            int x = e.Bounds.Left;
+            /*
+             * The bounds of a node are a little wider than its text, because the tree view
+             * measures the full text in the larger font (see the constructor). Thus the
+             * selection covers only the drawn text, and the rest of the bounds gets the
+             * background of the tree view.
+             */
+            var parts = new List<(XmlTextSegment Segment, Font Font, int Width)>();
+            int textWidth = 0;
             foreach (var segment in segments)
             {
                 if (string.IsNullOrEmpty(segment.Text))
@@ -135,18 +152,36 @@ namespace Pacioli.WindowsApp.Controls
                     continue;
                 }
 
-                Font font = segment.Bold ? _contentFont : F_XmlTreeView.Font;
+                Font font = segment.Bold ? _contentFont : _nameFont;
+                int width = TextRenderer.MeasureText(e.Graphics, segment.Text, font, new Size(int.MaxValue, e.Bounds.Height), TextFormatFlags.NoPadding).Width;
+                parts.Add((segment, font, width));
+                textWidth += width;
+            }
+
+            using (var backBrush = new SolidBrush(F_XmlTreeView.BackColor))
+            {
+                e.Graphics.FillRectangle(backBrush, e.Bounds);
+            }
+
+            var textBounds = new Rectangle(e.Bounds.Left, e.Bounds.Top, Math.Max(1, textWidth), e.Bounds.Height);
+            if (isSelected)
+            {
+                e.Graphics.FillRectangle(SystemBrushes.Highlight, textBounds);
+            }
+
+            int x = e.Bounds.Left;
+            foreach (var (segment, font, width) in parts)
+            {
                 Color color = isSelected ? SystemColors.HighlightText : segment.Color;
-                var size = TextRenderer.MeasureText(e.Graphics, segment.Text, font, e.Bounds.Size, TextFormatFlags.NoPadding);
                 int y = e.Bounds.Top + (e.Bounds.Height - font.Height) / 2;
                 TextRenderer.DrawText(e.Graphics, segment.Text, font, new Point(x, y), color, TextFormatFlags.NoPadding);
-                x += size.Width;
+                x += width;
             }
 
             if (isSelected && e.Node.TreeView is { Focused: true })
             {
                 using var pen = new Pen(SystemColors.ControlText) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dot };
-                e.Graphics.DrawRectangle(pen, e.Bounds.Left, e.Bounds.Top, e.Bounds.Width - 1, e.Bounds.Height - 1);
+                e.Graphics.DrawRectangle(pen, textBounds.Left, textBounds.Top, textBounds.Width - 1, textBounds.Height - 1);
             }
         }
 
