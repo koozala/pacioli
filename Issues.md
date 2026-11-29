@@ -393,3 +393,8 @@ the widths.
    resx files (sorted, LF line endings, 619 changed lines). The change was set back to the
    old file with one new property (`Standardbreiten`), CRLF and BOM. If Visual Studio
    writes the file again, the result is the same API in an other order.
+
+## UX review of the Windows app
+
+Status of 2026-11-29. See `doc/UX-Review.md`: the open UX issues of the app on the
+screen and in the code, and how to examine the app with screenshots.

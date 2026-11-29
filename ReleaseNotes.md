@@ -1,5 +1,26 @@
 # Pacioli RELEASE NOTES
 
+## 1.40.0 (29.11.2026)
+- The start screen has a button "Open file…"
+- Tab of an invalid document: a red solid circle before the name, not a cross
+- Validation: the summary shows the name of the profile, for example "Factur-X BASIC" or "XRechnung 3.0", not its URN. The copied report shows the name and the URN
+- Validation: a splitter is between the list of findings and the explanation. Drag it to make the explanation higher
+
+## 1.39.0 (29.11.2026)
+- The program starts at once: the check for a new version runs in the background. If a new version is available, a small box in the top right corner shows it, with one button to start the update and one button to close the box
+- Documents load in the background. The tab opens at once and shows "Loading …", and the window stays responsive, also when you drop many files at the same time
+- A file that is open already does not open a second time: the program selects its tab
+- The open dialog shows e-invoices (*.xml, *.pdf) by default
+- Recent files: the menu "File" and the start screen show the last 10 files that you opened
+- Keyboard shortcuts: Ctrl+O opens files, Ctrl+S saves the PDF, F5 validates again, Ctrl+F searches in the XML view
+- Search in the XML view, with "next", "previous" and the number of matches
+- A double-click on a finding selects its node in the XML view
+- The findings show a short explanation of each rule in plain German (for example BR-DE-15), with a link to the rule text where an official source is available
+- The findings can be grouped by the part of the invoice (seller, buyer, payment, amounts, tax, lines and others), and a search box filters them
+- The widths of the views (PDF, original PDF, XML, validation) can be changed with splitters. The program keeps the widths. The context menu of a splitter resets them ("Default widths")
+- The XML view scrolls horizontally to the end of long values
+- Corrections: a file dropped on the original PDF view now opens; menu texts "PDF speichern…", "Save PDF…" and "Anwendung bewerten"
+
 ## 1.38.0 (20.11.2026)
 - Validation of electronic invoices, a port of the Mustang validator: XSD, Schematron of EN 16931, ZUGFeRD/Factur-X (1.0, 2.x), XRechnung (1.2 to 3.x), Order-X and the French EXTENDED-CTC-FR, XMP metadata of the PDF, arithmetic check
 - Each document is validated when it opens; the button beside "XML" shows the result and opens the list of findings. The automatic validation can be switched off in the settings
