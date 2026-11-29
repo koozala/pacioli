@@ -1,6 +1,6 @@
 # Pacioli RELEASE NOTES
 
-## 20.11.2026
+## 1.38.0 (20.11.2026)
 - Validation of electronic invoices, a port of the Mustang validator: XSD, Schematron of EN 16931, ZUGFeRD/Factur-X (1.0, 2.x), XRechnung (1.2 to 3.x), Order-X and the French EXTENDED-CTC-FR, XMP metadata of the PDF, arithmetic check
 - Each document is validated when it opens; the button beside "XML" shows the result and opens the list of findings. The automatic validation can be switched off in the settings
 - Command line: new options `-validate`, `-report <file>` and `-no-notices`
