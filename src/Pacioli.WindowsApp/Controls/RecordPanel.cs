@@ -1,3 +1,4 @@
+using Pacioli.Config.Persistence;
 using Pacioli.Language.Resources;
 using Pacioli.Pdf.ERechnung;
 using Pacioli.Pdf.Invoice;
@@ -24,8 +25,14 @@ namespace Pacioli.WindowsApp.Controls
         /* The button that shows the state of the validation and opens its view. */
         private readonly Button validationButton = new Button();
 
-        /* The column of the validation view. The designer has columns 0 to 4; see InsertValidationColumn. */
-        private const int ValidationColumn = 4;
+        /*
+         * The area of the views: the rendered document, the original PDF, the XML and the
+         * validation, with splitters between them. See InitializeViewArea.
+         */
+        private readonly ViewSplitPanel viewArea = new ViewSplitPanel();
+
+        /* The shares of the widths of the views that all tabs use, or null. See UseViewWidths. */
+        private ViewWidths? viewWidths;
 
         public RecordPanel()
         {
@@ -34,21 +41,57 @@ namespace Pacioli.WindowsApp.Controls
             FF_CloseButton.Text = Resources.Schliessen;
             closeButtonTip.SetToolTip(FF_CloseButton, Resources.DokumentSchliessen);
 
-            InsertValidationColumn();
+            InitializeViewArea();
             InitializeValidationButton();
             F_TablePanel.ControlAdded += TablePanel_ControlAdded;
+            viewArea.Host(DocumentView.Validation).ControlAdded += TablePanel_ControlAdded;
 
             Disposed += RecordPanel_Disposed;
+        }
+
+        /*
+         * Gives the panel the shares of the widths that all tabs use. The panel shows the
+         * shares at once and follows each change, also a change from an other tab. The end
+         * of a drag in this panel goes to the shares, thus to the database and to all tabs.
+         * Without this call, the panel uses the default shares and keeps a drag for itself.
+         */
+        public void UseViewWidths(ViewWidths widths)
+        {
+            if (viewWidths != null)
+            {
+                viewWidths.Changed -= ViewWidths_Changed;
+            }
+
+            viewWidths = widths;
+            viewWidths.Changed += ViewWidths_Changed;
+            viewArea.SetShares(viewWidths.Shares);
+        }
+
+        private void ViewWidths_Changed(object? sender, EventArgs e)
+        {
+            if (viewWidths != null && !IsDisposed)
+            {
+                viewArea.SetShares(viewWidths.Shares);
+            }
         }
 
         /*
          * Stops a load that still runs. The views of the PDF files go into the table only
          * at the end of the load, thus after a failed or stopped load they have no parent
          * that disposes them.
+         *
+         * The panel also stops to follow the shares of the widths. The shares live as long
+         * as the main window, thus without this step they would keep the closed panel.
          */
         private void RecordPanel_Disposed(object? sender, EventArgs e)
         {
             loadCancellation.Cancel();
+
+            if (viewWidths != null)
+            {
+                viewWidths.Changed -= ViewWidths_Changed;
+                viewWidths = null;
+            }
 
             if (docPanelDerived != null && docPanelDerived.Parent == null)
             {
@@ -62,23 +105,71 @@ namespace Pacioli.WindowsApp.Controls
         }
 
         /*
-         * Puts a column for the validation view between the XML view and the attachments.
+         * Puts the area of the views into the table.
+         *
          * The table of the designer has five columns: the margin, the rendered document,
-         * the original PDF, the XML, and the attachments. The code adds the column, thus
-         * the designer file stays as it is.
+         * the original PDF, the XML, and the attachments. Now one column holds all views
+         * (ViewSplitPanel), because the views get their widths from the shares of the user
+         * and not from the percent widths of the table. Thus the code removes the columns
+         * of the original PDF and the XML, and the designer file stays as it is.
+         *
+         * The views column and the attachments keep the ratio 60 : 10. Before, that ratio
+         * applied to a document with one or two views; with more views the attachments got
+         * a little less width.
+         *
+         * The area takes the drop of files like the rest of the panel.
          */
-        private void InsertValidationColumn()
+        private void InitializeViewArea()
         {
             F_TablePanel.SuspendLayout();
 
-            F_TablePanel.ColumnCount = 6;
-            F_TablePanel.ColumnStyles.Insert(ValidationColumn, new ColumnStyle(SizeType.Percent, 0F));
+            F_TablePanel.ColumnStyles.RemoveAt(3);
+            F_TablePanel.ColumnStyles.RemoveAt(2);
+            F_TablePanel.ColumnCount = 3;
+            F_TablePanel.ColumnStyles[1].SizeType = SizeType.Percent;
+            F_TablePanel.ColumnStyles[1].Width = 60F;
+            F_TablePanel.ColumnStyles[2].SizeType = SizeType.Percent;
+            F_TablePanel.ColumnStyles[2].Width = 10F;
 
-            F_TablePanel.SetCellPosition(F_AttachmentsPanel, new TableLayoutPanelCellPosition(ValidationColumn + 1, 1));
-            F_TablePanel.SetCellPosition(F_DragDropPanel, new TableLayoutPanelCellPosition(ValidationColumn + 1, 2));
-            F_TablePanel.SetColumnSpan(F_FileNameTb, 5);
+            F_TablePanel.SetCellPosition(F_AttachmentsPanel, new TableLayoutPanelCellPosition(2, 1));
+            F_TablePanel.SetCellPosition(F_DragDropPanel, new TableLayoutPanelCellPosition(2, 2));
+            F_TablePanel.SetColumnSpan(F_FileNameTb, 2);
+
+            viewArea.Dock = DockStyle.Fill;
+            F_TablePanel.Controls.Add(viewArea);
+            F_TablePanel.SetCellPosition(viewArea, new TableLayoutPanelCellPosition(1, 1));
+            F_TablePanel.SetRowSpan(viewArea, 2);
+
+            viewArea.DragEnter += (sender, e) => OnDragEnter(e);
+            viewArea.DragDrop += (sender, e) => OnDragDrop(e);
+            viewArea.SharesCommitted += ViewArea_SharesCommitted;
+            viewArea.ResetRequested += ViewArea_ResetRequested;
 
             F_TablePanel.ResumeLayout(true);
+        }
+
+        /* The end of a drag: the shares go to all tabs and to the database. */
+        private void ViewArea_SharesCommitted(object? sender, IReadOnlyList<double> shares)
+        {
+            if (viewWidths != null)
+            {
+                viewWidths.Set(shares);
+                viewArea.SetShares(viewWidths.Shares);
+            }
+        }
+
+        /* "Standardbreiten" in the context menu of a splitter. */
+        private void ViewArea_ResetRequested(object? sender, EventArgs e)
+        {
+            if (viewWidths != null)
+            {
+                viewWidths.Reset();
+                viewArea.SetShares(viewWidths.Shares);
+            }
+            else
+            {
+                viewArea.SetShares(ViewWidths.DefaultShares);
+            }
         }
 
         private void InitializeValidationButton()
@@ -143,9 +234,6 @@ namespace Pacioli.WindowsApp.Controls
 
         /* True while the validation runs. */
         public bool IsValidating => validationRunning;
-
-        /* The part of the width of one view. Each view that is open gets the same part. */
-        private const float ColumnWidth = 30.0f;
 
         public DocViewPanel? DocPanelDerived { get { return docPanelDerived; } }
         public DocViewPanel? DocPanelOriginal { get { return docPanelOriginal; } }
@@ -230,8 +318,9 @@ namespace Pacioli.WindowsApp.Controls
         }
 
         /*
-         * Makes the views of the document. The views for the PDF files go into the table
-         * only at the end of the load; until then the text of the load has their place.
+         * Makes the views of the document. Each view goes into its host in the area of the
+         * views. The views for the PDF files go into their hosts only at the end of the
+         * load; until then the text of the load has their place.
          */
         private void CreateViews()
         {
@@ -242,17 +331,13 @@ namespace Pacioli.WindowsApp.Controls
             docPanelDerived.Dock = DockStyle.Fill;
             docPanelOriginal.Dock = DockStyle.Fill;
 
-            FF_TablePanel.Controls.Add(docPanelXml);
-            FF_TablePanel.SetCellPosition(docPanelXml, new TableLayoutPanelCellPosition(3, 1));
-            FF_TablePanel.SetRowSpan(docPanelXml, 2);
             docPanelXml.Dock = DockStyle.Fill;
+            viewArea.Host(DocumentView.Xml).Controls.Add(docPanelXml);
 
             validationPanel = new ValidationPanel();
             validationPanel.StartRequested += (sender, e) => StartValidation();
-            FF_TablePanel.Controls.Add(validationPanel);
-            FF_TablePanel.SetCellPosition(validationPanel, new TableLayoutPanelCellPosition(ValidationColumn, 1));
-            FF_TablePanel.SetRowSpan(validationPanel, 2);
             validationPanel.Dock = DockStyle.Fill;
+            viewArea.Host(DocumentView.Validation).Controls.Add(validationPanel);
         }
 
         /*
@@ -278,9 +363,7 @@ namespace Pacioli.WindowsApp.Controls
             loadingLabel.DragEnter += (sender, e) => OnDragEnter(e);
             loadingLabel.DragDrop += (sender, e) => OnDragDrop(e);
 
-            FF_TablePanel.Controls.Add(loadingLabel);
-            FF_TablePanel.SetCellPosition(loadingLabel, new TableLayoutPanelCellPosition(1, 1));
-            FF_TablePanel.SetRowSpan(loadingLabel, 2);
+            viewArea.Host(DocumentView.Rendered).Controls.Add(loadingLabel);
 
             FF_ShowXmlButton.Enabled = false;
             validationButton.Enabled = false;
@@ -299,48 +382,42 @@ namespace Pacioli.WindowsApp.Controls
             PopulateAttachmentsPanel(document.Attachments);
             docPanelXml!.ShowTree(document.XmlTree);
 
-            F_TablePanel.SuspendLayout();
+            viewArea.SuspendLayout();
 
-            FF_TablePanel.Controls.Remove(loadingLabel);
+            Panel renderedHost = viewArea.Host(DocumentView.Rendered);
+            renderedHost.Controls.Remove(loadingLabel);
             loadingLabel.Dispose();
 
-            FF_TablePanel.Controls.Add(docPanelDerived!);
-            FF_TablePanel.SetCellPosition(docPanelDerived!, new TableLayoutPanelCellPosition(1, 1));
-            FF_TablePanel.SetRowSpan(docPanelDerived!, 2);
-
-            FF_TablePanel.Controls.Add(docPanelOriginal!);
-            FF_TablePanel.SetCellPosition(docPanelOriginal!, new TableLayoutPanelCellPosition(2, 1));
-            FF_TablePanel.SetRowSpan(docPanelOriginal!, 2);
+            renderedHost.Controls.Add(docPanelDerived!);
+            viewArea.Host(DocumentView.Original).Controls.Add(docPanelOriginal!);
 
             UpdateImage();
             UpdateColumns();
 
-            F_TablePanel.ResumeLayout(true);
+            viewArea.ResumeLayout(true);
 
             FF_ShowXmlButton.Enabled = true;
             validationButton.Enabled = true;
         }
 
         /*
-         * Gives each view its part of the width.
+         * Shows the views that the document has and that the user asked for.
          *
-         * The panel has one column for the rendered document, one for the original PDF,
-         * and one for the XML. A document in XML form has no original PDF, thus that
-         * column stays empty: the rendered document then takes the width of both columns.
-         * If the user asks for the XML, the XML takes the second part, and the rendered
-         * document and the XML get the same width.
+         * The rendered document is always visible. A document in XML form has no original
+         * PDF, and the XML and the validation are visible only on request. A view that is
+         * not visible takes no space and has no splitter. The visible views divide the
+         * width in the ratio of their shares (see ViewSplitPanel), thus a view that comes
+         * back gets its last width, and the other views keep their ratio.
          */
         private void UpdateColumns()
         {
-            bool hasOriginal = Original != null;
+            viewArea.SuspendLayout();
 
-            FF_TablePanel.ColumnStyles[1].Width = hasOriginal || ShowXml || ShowValidation
-                ? ColumnWidth
-                : ColumnWidth * 2.0f;
+            viewArea.SetShown(DocumentView.Original, Original != null);
+            viewArea.SetShown(DocumentView.Xml, ShowXml);
+            viewArea.SetShown(DocumentView.Validation, ShowValidation);
 
-            FF_TablePanel.ColumnStyles[2].Width = hasOriginal ? ColumnWidth : 0.0f;
-            FF_TablePanel.ColumnStyles[3].Width = ShowXml ? ColumnWidth : 0.0f;
-            FF_TablePanel.ColumnStyles[ValidationColumn].Width = ShowValidation ? ColumnWidth : 0.0f;
+            viewArea.ResumeLayout(true);
         }
 
         /*
@@ -601,9 +678,10 @@ namespace Pacioli.WindowsApp.Controls
         private readonly ToolTip locationTip = new ToolTip();
 
         /*
-         * The validation view comes into the table during the load, after the
-         * constructor. Thus the panel connects the event of the validation view when the
-         * view comes into the table, and the code of the load stays as it is.
+         * The validation view comes into its host in the area of the views during the
+         * load, after the constructor. Thus the panel connects the event of the validation
+         * view when the view comes into the host (or into the table, as before), and the
+         * code of the load stays as it is.
          */
         private void TablePanel_ControlAdded(object? sender, ControlEventArgs e)
         {

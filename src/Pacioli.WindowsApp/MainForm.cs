@@ -42,6 +42,12 @@ namespace Pacioli.WindowsApp
          */
         private readonly RecentFiles recentFiles = RecentFiles.Load();
 
+        /*
+         * The shares of the widths of the views of a document. All tabs use the same
+         * shares: a drag in one tab changes all tabs, and a new tab gets the shares at once.
+         */
+        private readonly ViewWidths viewWidths = ViewWidths.Load();
+
         public MainForm()
         {
             InitializeComponent();
@@ -308,6 +314,7 @@ namespace Pacioli.WindowsApp
             }
 
             RecordPanel rp = new RecordPanel();
+            rp.UseViewWidths(viewWidths);
             TabPage page = new TabPage();
 
             rp.Dock = DockStyle.Fill;

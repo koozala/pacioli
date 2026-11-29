@@ -1137,6 +1137,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Standardbreiten.
+        /// </summary>
+        public static string Standardbreiten {
+            get {
+                return ResourceManager.GetString("Standardbreiten", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Steuer-ID.
         /// </summary>
         public static string SteuerId {

@@ -308,3 +308,88 @@ the part of the invoice, and a search box filters the list.
    script is not in the repository.
 7. **French user interface.** A language without own resources shows the German texts,
    thus also the German explanations.
+
+## Resizable views of a document
+
+The views of a document (rendered document, original PDF, XML, validation) had fixed
+percent widths. Now the user drags the border between two views, and the program keeps
+the widths.
+
+### Done
+
+1. **Layout.** `Controls/ViewSplitPanel` takes the place of the four view columns of
+   `F_TablePanel` (`RecordPanel.InitializeViewArea` removes the columns of the original PDF
+   and the XML; the designer file is not changed). The panel has one host panel per view
+   and a 6 px splitter (scaled with the DPI) between each two visible views. It does its
+   own layout and not nested `SplitContainer`s, because a `SplitContainer` keeps pixels and
+   a hidden view in the middle of nested containers needs much code. The views never
+   change their parent, which is important for WebView2.
+2. **Hidden views.** A view that is not visible (no original PDF, XML off, validation off)
+   has a hidden host and no splitter. The visible views divide the width in the ratio of
+   their shares. Each view keeps its share also while it is hidden, thus it gets its width
+   back, and the other views keep their ratio.
+3. **Minimum width.** 150 px at 100 % (`LogicalToDeviceUnits`). A view below the minimum
+   gets the minimum, and the other views divide the rest. If the area is too narrow for
+   all minimums, the views get the same width. A drag stops at the minimum of the two
+   views. Rules: `ViewWidthLayout` (in `Pacioli.Config.Persistence`, without Windows Forms,
+   thus the tests can examine them).
+4. **Shares.** `ViewWidths` keeps one share per view (`DocumentView`: Rendered, Original,
+   Xml, Validation), with a sum of 1. Defaults: 0.25 each, which gives the old behaviour
+   (equal widths). The views follow the mouse during the drag; the shares go to
+   `ViewWidths.Set` only at the end of the drag (mouse up or loss of the mouse capture).
+   `MainForm` has one `ViewWidths`; each `RecordPanel` gets it with `UseViewWidths` and
+   follows `Changed`, thus a drag applies to all open tabs and to new tabs. The panel
+   stops to follow the event in its `Disposed` handler.
+5. **Storage.** New table `ViewWidths (User TEXT, View TEXT, Share REAL)` in `pacioli.db`,
+   one row per user and view, made with `CREATE TABLE IF NOT EXISTS`, as `RecentFiles`.
+   `UserPreferences` and `RepairAnOldTable` are not changed. A read error gives the
+   defaults; a save error keeps the shares in memory (`LastSaveFailed`). Not valid: a
+   missing, unknown or double view name (also a number in the place of the name), a value
+   that is not a finite number larger than 0, and a sum that differs from 1 by more than
+   0.01. Each of these gives the defaults.
+6. **Reset.** The context menu of each splitter has "Standardbreiten" ("Default widths").
+   It removes the rows of the user, thus all tabs get the defaults.
+7. **Kept.** The loading label goes into the host of the rendered document; the PDF views
+   go into their hosts only after the load (the `Disposed` handler still checks
+   `Parent == null`). The validation host forwards `ControlAdded` to
+   `TablePanel_ControlAdded`, thus `LocationRequested` stays connected. The new panel, its
+   hosts and its splitters forward a drop of files to `RecordPanel.OnDragEnter` and
+   `OnDragDrop`, as the loading label does.
+8. **Tests.** `ViewWidthsTests` (39 tests): read and write, other user, old database
+   without the table, repair of an old `UserPreferences` table, database that does not
+   open, validation of the shares and the rows, layout and drag rules.
+9. **Exception at the open of a document (corrected).** The constructor of
+   `ViewSplitPanel` adds the hosts with `Controls.Add`, and each add started a layout.
+   That layout used the splitters before the constructor made them, and gave a
+   `NullReferenceException` in `ArrangeViews` at each new document. Now the constructor
+   suspends the layout, and `ArrangeViews` does nothing before the constructor ends.
+   A small test program made the panel and a `RecordPanel` outside the application:
+   before the correction it gave the exception, after it the four views and three
+   splitters fill the width.
+
+### Open
+
+1. **Not tested in the GUI.** Nobody ran the application. Check: drag of each splitter
+   with 2, 3 and 4 views; hide and show the XML and the validation after a drag; the
+   minimum in a small window; 150 % and 200 % scaling; a change on one tab and then a look
+   at an other tab; the context menu; drop of a file on a splitter and during the load;
+   the grip dots of the splitter in the dark and the high contrast theme.
+2. **Live resize of WebView2.** The PDF views change their size at each move of the
+   mouse. If that is slow or flickers, show only a line during the drag and apply the
+   width at the end.
+3. **Attachments column.** The view area and the attachments now have the fixed ratio
+   60 : 10. Before, the attachments got 1/7 of the width with one or two views and less
+   with three or four views.
+4. **No keyboard.** The splitters cannot get the focus, thus the user cannot move them
+   with the keyboard, and a screen reader does not see them.
+5. **Two windows.** Each window reads the shares at its start. The last drag of either
+   window wins in the database; the other window does not see the change until it starts
+   again.
+6. **Minimum of the content.** 150 px is the minimum of each view. The columns of the
+   validation list and the title bar of a PDF view can need more; then they cut or scroll.
+7. **Drop on the XML and the validation view.** These views do not take a drop of files.
+   That was also so before; the new hosts do not change it.
+8. **Resources.Designer.cs.** During the work, Visual Studio wrote the file again from the
+   resx files (sorted, LF line endings, 619 changed lines). The change was set back to the
+   old file with one new property (`Standardbreiten`), CRLF and BOM. If Visual Studio
+   writes the file again, the result is the same API in an other order.

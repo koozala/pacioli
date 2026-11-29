@@ -1127,4 +1127,7 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="validationAreaOther" xml:space="preserve">
     <value>Other</value>
   </data>
+  <data name="Standardbreiten" xml:space="preserve">
+    <value>Default widths</value>
+  </data>
 </root>

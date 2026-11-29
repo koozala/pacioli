@@ -363,6 +363,143 @@ ORDER BY Position
             }
         }
 
+        /*
+         * The shares of the width of the views of a document, as the table holds them: the
+         * name of the view and its share.
+         *
+         * The widths are a comfort, as the preferences are. Thus the read raises no
+         * exception: if the database does not answer, the method gives false and an empty
+         * list. The class ViewWidths examines the values; this method only gives what the
+         * table holds. A value that is not a number comes as NaN.
+         */
+        public bool TryReadViewWidths(out List<KeyValuePair<string, double>> widths)
+        {
+            try
+            {
+                widths = ReadViewWidthsOrThrow();
+                return true;
+            }
+            catch (Exception)
+            {
+                widths = new List<KeyValuePair<string, double>>();
+                return false;
+            }
+        }
+
+        List<KeyValuePair<string, double>> ReadViewWidthsOrThrow()
+        {
+            CreateTable_ViewWidths();
+
+            var widths = new List<KeyValuePair<string, double>>();
+            using (var connection = new SqliteConnection(connectionString))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText =
+                    @"
+SELECT View, Share
+FROM ViewWidths
+WHERE User = $user
+";
+                command.Parameters.AddWithValue("$user", Environment.UserName);
+                using (var reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        widths.Add(new KeyValuePair<string, double>(
+                            Text(reader, "View", string.Empty),
+                            Number(reader, "Share")));
+                    }
+                }
+            }
+            return widths;
+        }
+
+        /*
+         * Replaces the shares of the user with the given shares. An empty list removes the
+         * rows, thus the next read gives the defaults. The method raises the exception of
+         * the database. The rows go in one transaction, thus a failure does not leave a
+         * part of the shares.
+         */
+        public void SaveViewWidths(IEnumerable<KeyValuePair<string, double>> widths)
+        {
+            CreateTable_ViewWidths();
+            using (var connection = new SqliteConnection(connectionString))
+            {
+                connection.Open();
+                using (var transaction = connection.BeginTransaction())
+                {
+                    var delete = connection.CreateCommand();
+                    delete.Transaction = transaction;
+                    delete.CommandText = "DELETE FROM ViewWidths WHERE User = $user";
+                    delete.Parameters.AddWithValue("$user", Environment.UserName);
+                    delete.ExecuteNonQuery();
+
+                    foreach (KeyValuePair<string, double> width in widths)
+                    {
+                        var insert = connection.CreateCommand();
+                        insert.Transaction = transaction;
+                        insert.CommandText =
+                            "INSERT INTO ViewWidths (User, View, Share) VALUES ($user, $view, $share)";
+                        insert.Parameters.AddWithValue("$user", Environment.UserName);
+                        insert.Parameters.AddWithValue("$view", width.Key);
+                        insert.Parameters.AddWithValue("$share", width.Value);
+                        insert.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+                }
+            }
+        }
+
+        /*
+         * Keeps the shares, and gives false if the database does not take them. The end of
+         * a drag of the user must not stop the work. See TrySavePreferences.
+         */
+        public bool TrySaveViewWidths(IEnumerable<KeyValuePair<string, double>> widths)
+        {
+            try
+            {
+                SaveViewWidths(widths);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /*
+         * The number of a column, or NaN if the column is empty or holds no number. A
+         * person can change the table by hand, thus a text that is a number also counts.
+         */
+        static double Number(SqliteDataReader reader, string column)
+        {
+            try
+            {
+                int position = reader.GetOrdinal(column);
+                if (reader.IsDBNull(position))
+                {
+                    return double.NaN;
+                }
+
+                return reader.GetValue(position) switch
+                {
+                    double number => number,
+                    long number => number,
+                    string text => double.TryParse(text, System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out double parsed)
+                        ? parsed
+                        : double.NaN,
+                    _ => double.NaN
+                };
+            }
+            catch (Exception)
+            {
+                return double.NaN;
+            }
+        }
+
         /* The text of a column, or the given value if the column is empty or of an other type. */
         static string Text(SqliteDataReader reader, string column, string fallback)
         {
@@ -483,6 +620,26 @@ CREATE TABLE IF NOT EXISTS ProgramInfo (VersionName TEXT)
                 command.CommandText =
                     @"
 CREATE TABLE IF NOT EXISTS RecentFiles (User TEXT, Position INTEGER, Path TEXT)
+";
+                command.ExecuteNonQuery();
+            }
+        }
+
+        /*
+         * The table of the widths of the views is new in this version. As for the recent
+         * files, the statement adds it to the database of an earlier version and does not
+         * touch the other tables. One row per user and view: a new view needs no new
+         * column, and RepairAnOldTable never drops the widths.
+         */
+        void CreateTable_ViewWidths()
+        {
+            using (var connection = new SqliteConnection(connectionString))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText =
+                    @"
+CREATE TABLE IF NOT EXISTS ViewWidths (User TEXT, View TEXT, Share REAL)
 ";
                 command.ExecuteNonQuery();
             }
