@@ -140,7 +140,7 @@
     <value>einstellungenToolStripMenuItem</value>
   </data>
   <data name="speichernToolStripMenuItem.Text" xml:space="preserve">
-    <value>PDF Speichern...</value>
+    <value>PDF speichern…</value>
   </data>
   <data name="&gt;&gt;checkBox1.Name" xml:space="preserve">
     <value>checkBox1</value>
@@ -671,7 +671,7 @@
     <value>applikationBewertenToolStripMenuItem</value>
   </data>
   <data name="applikationBewertenToolStripMenuItem.Text" xml:space="preserve">
-    <value>Applikation bewerten</value>
+    <value>Anwendung bewerten</value>
   </data>
   <data name="menuStrip1.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>

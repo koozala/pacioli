@@ -128,7 +128,7 @@
     <value>69, 29</value>
   </data>
   <data name="speichernToolStripMenuItem.Text" xml:space="preserve">
-    <value>Save PDF...</value>
+    <value>Save PDF…</value>
   </data>
   <data name="aboutToolStripMenuItem.Text" xml:space="preserve">
     <value>Information</value>
