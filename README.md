@@ -22,6 +22,10 @@ Die neueste Version von Pacioli kann hier heruntergeladen werden: [Aktuelle Paci
 
 Nach der Installation lässt sich das Programm über das Windows-Startmenü starten.
 
+E-Rechnungen (XML oder ZUGFeRD-PDF) lassen sich über „Datei öffnen…“ oder per Drag & Drop öffnen. Jede Rechnung erhält einen eigenen Reiter. Die Dateien werden im Hintergrund geladen, das Programm bleibt also auch bei großen PDFs bedienbar. Eine bereits geöffnete Datei wird nicht doppelt geöffnet; Pacioli wechselt stattdessen zu ihrem Reiter.
+
+Die zehn zuletzt geöffneten Dateien stehen im Menü „Datei“ unter „Zuletzt geöffnet“ und auf dem Startbildschirm.
+
 <img src="https://github.com/koozala/pacioli/blob/main/doc/Pacioli_Screenshot_1.png" width="450">
 
 
@@ -69,6 +73,8 @@ Exit code with -validate: 0 = valid, 1 = invalid, 2 = the file cannot be read.
 ## Prüfung (Validierung)
 
 Pacioli prüft jede E-Rechnung beim Öffnen. Die Schaltfläche neben "XML" zeigt das Ergebnis (grün: gültig, orange: Warnungen, rot: ungültig) und öffnet die Liste der Meldungen. Die automatische Prüfung lässt sich in den Einstellungen abschalten; die Schaltfläche prüft dann auf Anforderung.
+
+Zu jeder Meldung zeigt Pacioli eine kurze Erklärung der Prüfregel in verständlichem Deutsch und, wo eine offizielle Quelle existiert, einen Link zum Regeltext. Die Meldungen lassen sich nach Bereich der Rechnung gruppieren (Verkäufer, Käufer, Zahlung, Summen, Steuer, Positionen usw.) und über ein Suchfeld filtern. Ein Doppelklick auf eine Meldung markiert die betroffene Stelle in der XML-Ansicht.
 
 Die Schaltfläche „Bericht kopieren“ kopiert das Ergebnis als gegliederten Text in die Zwischenablage, zum Beispiel für einen Texteditor oder eine E-Mail. Der Bericht enthält die Hinweise nur, wenn „Hinweise zeigen“ gewählt ist. Strg+C kopiert die gewählten Meldungen; ohne Auswahl kopiert Strg+C den ganzen Bericht.
 

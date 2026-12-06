@@ -7,6 +7,10 @@ Pacioli can read XML and ZUGFeRD files representing electronic invoices, show a 
 
 You can download the latest release for Windows [here](https://www.epacioli.de/FileDownload/Download?filename=paciolisetup.exe).
 
+To open an invoice (XML or ZUGFeRD PDF), use "Open file…" or drag the file into the window. Each invoice opens in its own tab. Pacioli loads the files in the background. Thus, the program does not stop when it loads a large PDF. If a file is already open, Pacioli does not open it again. It selects the tab of the file.
+
+The "File" menu shows the last ten files that you opened, in the submenu "Recent files". The start screen also shows this list.
+
 Any question, feedback? Please send to [pacioli@silent-pulse.com](mailto:pacioli@silent-pulse.com).
 
 <img src="https://github.com/koozala/pacioli/blob/main/doc/Pacioli_Screenshot_1.png" width="450">
@@ -35,6 +39,8 @@ Validates the file against the XSD and the Schematron rules (EN 16931, ZUGFeRD/F
 ## Validation
 
 Pacioli validates each invoice when it opens. The button beside "XML" shows the result (green: valid, orange: warnings, red: invalid) and opens the list of findings. The automatic validation can be switched off in the settings; the button then validates on request.
+
+For each finding, Pacioli shows a short explanation of the rule in German. Where an official source exists, a link opens the rule text. You can group the findings by the part of the invoice (seller, buyer, payment, totals, tax, lines and others). A search box filters the findings. Double-click a finding to select the related node in the XML view.
 
 The button "Copy report" copies the result as structured text to the clipboard, for example for a text editor or an e-mail. The report contains the notices only if "Show notices" is selected. Ctrl+C copies the selected findings; without a selection, Ctrl+C copies the full report.
 
