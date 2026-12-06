@@ -4,7 +4,7 @@ _For the English version, see [here](README_en.md)._
 
 ## Einsatz
 
-Ein Windows-Tool zum Lesen und Konvertieren von elektronischen Rechnungen. 
+Ein Windows-Tool zum Lesen, Prüfen und Konvertieren von elektronischen Rechnungen.
 
 **Zum Download der neuesten Version: [www.epacioli.de](https://www.epacioli.de/).**
 
@@ -13,6 +13,8 @@ Massgeblich für die Verarbeitung und Archivierung von Rechnungen ist die XML-Da
 
 Neben den "einfachen" XML-Dateien verarbeitet Pacioli auch die sogenannten ZUGFeRD-Dateien. Das sind PDFs, die die XML-Datei als Anhang mitbringen. Mit Pacioli lässt sich eine unabhängige PDF-Datei erstellen, so dass man die 
 Angaben in der ZUGFeRD-PDF überprüfen kann.
+
+Außerdem prüft Pacioli jede Rechnung beim Öffnen auf Gültigkeit: gegen das XML-Schema und die Regeln von EN 16931, ZUGFeRD/Factur-X und XRechnung. Gefundene Fehler und Warnungen werden mit einer verständlichen Erklärung angezeigt (siehe [Prüfung](#prüfung-validierung)).
 
 Feedback, Ideen, Anfragen an [pacioli@silent-pulse.com](mailto:pacioli@silent-pulse.com).
 
@@ -79,4 +81,22 @@ Zu jeder Meldung zeigt Pacioli eine kurze Erklärung der Prüfregel in verständ
 Die Schaltfläche „Bericht kopieren“ kopiert das Ergebnis als gegliederten Text in die Zwischenablage, zum Beispiel für einen Texteditor oder eine E-Mail. Der Bericht enthält die Hinweise nur, wenn „Hinweise zeigen“ gewählt ist. Strg+C kopiert die gewählten Meldungen; ohne Auswahl kopiert Strg+C den ganzen Bericht.
 
 Die Prüfung ist eine Portierung des Validators des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) und verwendet dessen Prüfregeln. Die PDF/A-Konformität selbst prüft Pacioli nicht (Mustang nutzt dafür veraPDF); geprüft werden die XMP-Metadaten und die PDF/A-Kennung. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
+
+
+## Plattform
+
+Das Programm ist für Windows gedacht. Es basiert auf .NET 10; die Benutzeroberfläche ist mit Windows Forms umgesetzt.
+
+## Abhängigkeiten
+
+* Pacioli liest E-Rechnungen mit der eigenen Bibliothek `En16931` (Ordner `src/En16931`). Sie liest beide zulässigen XML-Syntaxen der EN 16931: UN/CEFACT CII (ZUGFeRD/Factur-X) und OASIS UBL 2.1.
+* PDF-Dateien erzeugt Pacioli mit [iText](https://itextpdf.com/).
+* Die Vorschau nutzt [PDFtoimage](https://github.com/sungaila/PDFtoImage).
+* Die PDF-Dokumente zeigt Pacioli mit [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) an.
+* Die Einstellungen und die Liste der zuletzt geöffneten Dateien speichert Pacioli mit [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/).
+* Die Prüfung wendet die Schematron-Stylesheets des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) (Apache 2.0) mit [SaxonCS-HE](https://www.saxonica.com/) (MPL 2.0) an. Siehe `src/Pacioli.Validation/Resources/SOURCES.md`.
+
+## Mehrsprachigkeit
+
+Ziel ist es, viele Sprachen für die erzeugten Dokumente und eventuell auch für die Benutzeroberfläche zu unterstützen. Die Grundlage dafür ist vorhanden. Derzeit erzeugt Pacioli Dokumente auf Deutsch und Englisch.
 
