@@ -31,7 +31,7 @@ namespace Pacioli.CLI.Headless
             Console.WriteLine(" -xmlname <file>           If given, the XML file will be copied/extracted");
             Console.WriteLine(" -validate                 Validate the input file (XSD, Schematron of EN 16931, Factur-X/ZUGFeRD, XRechnung)");
             Console.WriteLine(" -report <file>            Write the validation report as XML (the form of the Mustang report); implies -validate");
-            Console.WriteLine(" -no-notices               Do not report XRechnung findings of a BASIC or EN 16931 invoice as notices");
+            Console.WriteLine(" -no-notices               Do not report notices (XRechnung findings of a BASIC or EN 16931 invoice, unused elements)");
             Console.WriteLine();
             Console.WriteLine("Exit code with -validate: 0 = valid, 1 = invalid, 2 = the file cannot be read.");
         }

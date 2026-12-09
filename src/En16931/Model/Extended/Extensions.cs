@@ -30,6 +30,18 @@ public sealed class InvoiceExtensions
     /// <summary>The party that gets the invoice, if it is not the buyer. CII only.</summary>
     public Party? Invoicee { get; set; }
 
+    /// <summary>
+    /// The party that pays the invoice, if it is not the buyer, for example a central
+    /// settlement office (PayerTradeParty). CII EXTENDED only.
+    /// </summary>
+    public Party? Payer { get; set; }
+
+    /// <summary>
+    /// A reference of the invoice issuer, for example the number of the member at a
+    /// central settlement office (BT-X-204). CII EXTENDED only.
+    /// </summary>
+    public string? InvoiceIssuerReference { get; set; }
+
     /// <summary>The party that sends the goods. CII only.</summary>
     public Party? ShipFrom { get; set; }
 
@@ -246,4 +258,11 @@ public sealed class TaxDetail
 
     /// <summary>The day of the tax.</summary>
     public DateOnly? TaxPointDate { get; set; }
+
+    /// <summary>
+    /// The amount including the tax. In the VAT breakdown, the taxable amount including VAT
+    /// (BT-X-629); in a logistics service charge, its amount including VAT (BT-X-630).
+    /// ZUGFeRD 2.6 (Factur-X 1.10.0).
+    /// </summary>
+    public Amount? GrandTotalAmount { get; set; }
 }

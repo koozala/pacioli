@@ -62,7 +62,10 @@ namespace Pacioli.Pdf.Invoice.Sections
                 string text = CoreText.FormatGroup(
                     tax.RatePercent.HasValue ? tax.RatePercent.Value.ToString("0.00") + "%" : null,
                     tax.TypeCode.ToTaxTypeName(),
-                    tax.CategoryCode.ToTaxCategoryName());
+                    tax.CategoryCode.ToTaxCategoryName(),
+                    tax.GrandTotalAmount == null
+                        ? null
+                        : $"({Resources.inklUSt}: {CoreText.FormatAmount(tax.GrandTotalAmount)})");
 
                 if (text.Length > 0)
                 {

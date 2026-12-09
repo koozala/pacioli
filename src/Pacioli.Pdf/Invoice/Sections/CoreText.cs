@@ -102,7 +102,8 @@ namespace Pacioli.Pdf.Invoice.Sections
             sb.AppendLine(
                 $"{zuschlag}: {Fmt.ToStringWithUnit(charge.Percentage, "0.0", "%")} " +
                 $"{Fmt.ToString(charge.Amount, "#,#0.00")} " +
-                $"{Fmt.ToStringWithName($"{Resources.basis}:", charge.BaseAmount, "#,#0.00")} {charge.Reason}");
+                $"{Fmt.ToStringWithName($"{Resources.basis}:", charge.BaseAmount, "#,#0.00")} {charge.Reason}" +
+                $"{Fmt.ToStringWithName($" {Resources.inklUSt}:", charge.Extensions?.AmountIncludingVat, "#,#0.00")}");
         }
 
         /*
@@ -130,7 +131,8 @@ namespace Pacioli.Pdf.Invoice.Sections
                     ? null
                     : $"{Resources.BasisDerZuschlaegeUndAbschlaege}: {FormatAmount(tax.AllowanceChargeBasisAmount)}",
                 FormatGroup(tax.ExemptionReason, tax.ExemptionReasonCode),
-                tax.TaxPointDate?.ToString("d"));
+                tax.TaxPointDate?.ToString("d"),
+                tax.GrandTotalAmount == null ? null : $"{Resources.inklUSt}: {FormatAmount(tax.GrandTotalAmount)}");
 
             string all = FormatGroup(rate, details);
 
@@ -213,6 +215,24 @@ namespace Pacioli.Pdf.Invoice.Sections
 
             return sb.ToString();
         }
+
+        /*
+         * A preceding invoice of the document or of a position as a referenced document.
+         * The type of the preceding invoice (BT-X-332) goes into the name.
+         */
+        public static ReferencedDocument AsReferencedDocument(PrecedingInvoiceReference reference) => new()
+        {
+            Reference = reference.InvoiceNumber,
+            Name = NullIfEmpty(FormatGroup(
+                reference.Extensions?.Name,
+                CodeText.Name(CodeLists.DocumentType, reference.Extensions?.TypeCode))),
+            IssueDate = reference.IssueDate,
+            Uri = reference.Extensions?.Uri,
+            ReferenceTypeCode = reference.Extensions?.ReferenceTypeCode,
+            LineId = reference.Extensions?.LineId
+        };
+
+        private static string? NullIfEmpty(string text) => text.Length == 0 ? null : text;
 
         /* The full text of a document that the invoice names. */
         public static string FormatReferencedDocument(ReferencedDocument document, bool hasAttachment)

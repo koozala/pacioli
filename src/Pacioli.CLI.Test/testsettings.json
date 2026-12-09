@@ -1,6 +1,7 @@
 {
   "//samplesDirectories": "The directories that hold the sample documents. The test reads the samples of each one. If a test run holds more than one directory, the name of a sample starts with the name of its directory.",
   "samplesDirectories": [
+    "E:\\_wrk\\Projekte\\E-Rechnungsdruck_AS400_PDF\\FeRD Spezifikation\\Version 2.6\\Beispiele",
     "E:\\_wrk\\Projekte\\E-Rechnungsdruck_AS400_PDF\\FeRD Spezifikation\\Version-2.5.2\\Beispiele",
     "E:\\_wrk\\Projekte\\E-Rechnungsdruck_AS400_PDF\\corpus"
   ],
@@ -27,7 +28,7 @@
   "reportFile": "",
 
   "//corpus": [
-    "The second directory is the corpus of ZUGFeRD (https://github.com/ZUGFeRD/corpus).",
+    "The third directory is the corpus of ZUGFeRD (https://github.com/ZUGFeRD/corpus).",
     "It holds documents of the practice. It doubles the number of the CII samples.",
     "The corpus also holds documents that Pacioli does not read. excludeDirectories",
     "names them:",

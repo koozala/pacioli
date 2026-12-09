@@ -53,7 +53,7 @@
   <xs:complexType name="SupplyChainTradeTransactionType">
     <xs:sequence>
       <xs:element name="ApplicableHeaderTradeAgreement" type="ram:HeaderTradeAgreementType"/>
-      <xs:element name="ApplicableHeaderTradeDelivery" type="ram:HeaderTradeDeliveryType"/>
+      <xs:element name="ApplicableHeaderTradeDelivery" type="ram:HeaderTradeDeliveryType" minOccurs="0"/>
       <xs:element name="ApplicableHeaderTradeSettlement" type="ram:HeaderTradeSettlementType"/>
     </xs:sequence>
   </xs:complexType>

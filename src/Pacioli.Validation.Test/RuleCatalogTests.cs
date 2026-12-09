@@ -118,6 +118,50 @@ public class RuleCatalogTests
         Assert.That(rule?.Link, Is.Not.Null);
     }
 
+    /*
+     * The CEN rules 1.3.17 and the rules of ZUGFeRD 2.6 use the IDs BR-IG and BR-IP for
+     * opposite categories. The text of the catalog follows the category in the message.
+     */
+    [TestCase("BR-IG-01", "[BR-IG-01]-An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151, BT-95 or BT-102) is \"IGIC\" shall contain in the VAT breakdown (BG-23) at least one VAT category code (BT-118) equal with \"IGIC\".", "IGIC, L")]
+    [TestCase("BR-IP-01", "[BR-IP-01]-An Invoice that contains an Invoice line (BG-25), a Document level allowance (BG-20) or a Document level charge (BG-21) where the VAT category code (BT-151, BT-95 or BT-102) is \"IGIC\" shall contain in the VAT breakdown (BG-23) at least one VAT category code (BT-118) equal with \"IGIC\".", "IGIC, L")]
+    [TestCase("BR-IG-08", "[BR-IG-08]-For each different value of VAT category rate (BT-119) where the VAT category code (BT-118) is \"IPSI\", the VAT category taxable amount (BT-116) in a VAT breakdown (BG-23) shall equal the sum of Invoice line net amounts.", "IPSI, M")]
+    public void ACanaryIslandsOrCeutaRuleGetsTheTextOfTheCategoryInTheMessage(string ruleId, string message, string expected)
+    {
+        RuleInfo? rule = Catalog.Find(ruleId, message);
+
+        Assert.That(rule?.German, Does.Contain(expected));
+        Assert.That(rule?.Area, Is.EqualTo(InvoiceArea.Tax));
+    }
+
+    [TestCase("[BR-IP-05]-In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"IGIC\" the invoiced item VAT rate (BT-152) shall be greater than 0 (zero).", "größer als null")]
+    [TestCase("[BR-IG-05]-In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"IGIC\" the invoiced item VAT rate (BT-152) shall be 0 (zero) or greater than zero.", "nicht negativ")]
+    public void TheRateOfACanaryIslandsLineFollowsTheMessage(string message, string expected)
+    {
+        Assert.That(Catalog.Find(message.Substring(1, 8), message)?.German, Does.Contain(expected));
+    }
+
+    [TestCase("FX-SCH-R-001520", "Element 'ram:BasisAmount' is marked as not used in the given context.", "„ram:BasisAmount“")]
+    [TestCase("FX-SCH-R-001607", "Element variant 'ram:ID[@schemeID]' is marked as not used in the given context.", "„ram:ID[@schemeID]“")]
+    [TestCase("FX-SCH-R-001608", "Attribute @schemeID' marked as not used in the given context.", "„schemeID“")]
+    public void AnElementThatTheProfileDoesNotUseGetsAnExplanation(string ruleId, string message, string expected)
+    {
+        RuleInfo? rule = Catalog.Find(ruleId, message);
+
+        Assert.That(rule?.German, Does.Contain(expected).And.Contain("bleibt die Rechnung gültig"));
+        Assert.That(rule?.Link, Does.StartWith("https://www.ferd-net.de/"));
+    }
+
+    [TestCase("BR-FXEXT-13")]
+    [TestCase("BR-FXEXT-14")]
+    [TestCase("BR-FXEXT-27")]
+    [TestCase("BR-FXEXT-CO-32")]
+    [TestCase("BR-FXEXT-IG-01")]
+    [TestCase("BR-FXEXT-IP-01")]
+    public void ANewRuleOfZugferd26HasAText(string ruleId)
+    {
+        Assert.That(Catalog.Find(ruleId, null)?.German, Is.Not.Null.And.Not.Empty);
+    }
+
     [Test]
     public void AnUnknownRuleGivesNothing()
     {

@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using En16931.Model;
+using En16931.Model.Extended;
 using static En16931.Parsing.Namespaces;
 
 namespace En16931.Parsing;
@@ -224,14 +225,7 @@ public sealed partial class CiiInvoiceParser : IInvoiceParser
 
         foreach (var reference in settlement.Els(Ram + "InvoiceReferencedDocument"))
         {
-            invoice.PrecedingInvoiceReferences.Add(new PrecedingInvoiceReference
-            {
-                InvoiceNumber = reference.El(Ram + "IssuerAssignedID").Text(),
-                IssueDate = reference
-                    .Path(Ram + "FormattedIssueDateTime", Qdt + "DateTimeString").CiiDate()
-                    ?? reference.Path(Ram + "FormattedIssueDateTime", Udt + "DateTimeString").CiiDate(),
-                Extensions = ReadPrecedingInvoiceExtensions(reference)
-            });
+            invoice.PrecedingInvoiceReferences.Add(ReadPrecedingInvoice(reference));
         }
 
         ReadTotals(settlement.El(Ram + "SpecifiedTradeSettlementHeaderMonetarySummation"), invoice);
@@ -374,10 +368,28 @@ public sealed partial class CiiInvoiceParser : IInvoiceParser
         return result;
     }
 
+    /// <summary>A preceding invoice of the document (BG-3) or of a position (BG-X-48).</summary>
+    private static PrecedingInvoiceReference ReadPrecedingInvoice(XElement reference) => new()
+    {
+        InvoiceNumber = reference.El(Ram + "IssuerAssignedID").Text(),
+        IssueDate = reference
+            .Path(Ram + "FormattedIssueDateTime", Qdt + "DateTimeString").CiiDate()
+            ?? reference.Path(Ram + "FormattedIssueDateTime", Udt + "DateTimeString").CiiDate(),
+        Extensions = ReadPrecedingInvoiceExtensions(reference)
+    };
+
+    /// <summary>
+    /// The applied price of a position: the gross price or the net price without a price
+    /// type. From ZUGFeRD 2.6 on, a position of EXTENDED can also give the old and the new
+    /// price, each with a price type (BT-X-617, BT-X-618; rules BR-FXEXT-13 and BR-FXEXT-14).
+    /// </summary>
+    private static XElement? AppliedPrice(XElement? agreement, XName name) =>
+        agreement.Els(name).FirstOrDefault(price => price.El(Ram + "TypeCode") is null);
+
     private static PriceDetails ReadPrice(XElement? agreement)
     {
-        var gross = agreement.El(Ram + "GrossPriceProductTradePrice");
-        var net = agreement.El(Ram + "NetPriceProductTradePrice");
+        var gross = AppliedPrice(agreement, Ram + "GrossPriceProductTradePrice");
+        var net = AppliedPrice(agreement, Ram + "NetPriceProductTradePrice");
         return new PriceDetails
         {
             GrossPrice = gross.El(Ram + "ChargeAmount").Dec(),
@@ -431,6 +443,13 @@ public sealed partial class CiiInvoiceParser : IInvoiceParser
             Reason = element.El(Ram + "Reason").Text(),
             ReasonCode = element.El(Ram + "ReasonCode").Text()
         };
+
+        /* The amount including VAT. ZUGFeRD 2.6 (BT-X-620, BT-X-622, BT-X-625 to BT-X-628). */
+        decimal? amountIncludingVat = element.Path(Ram + "CategoryTradeTax", Ram + "GrandTotalAmount").Dec();
+        if (amountIncludingVat is not null)
+        {
+            result.Extensions = new AllowanceChargeExtensions { AmountIncludingVat = amountIncludingVat };
+        }
 
         if (documentLevel)
         {

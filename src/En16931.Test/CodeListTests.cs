@@ -17,9 +17,17 @@ public class CodeListTests
     private static IEnumerable<CodeList> AllLists => CodeLists.All;
 
     [Test]
-    public void TheClassHolds24Lists()
+    public void TheClassHolds25Lists()
     {
-        Assert.That(CodeLists.All, Has.Count.EqualTo(24));
+        /* 24 lists up to ZUGFeRD 2.5.2; ZUGFeRD 2.6 adds the price type (UNTDID 5387). */
+        Assert.That(CodeLists.All, Has.Count.EqualTo(25));
+    }
+
+    [Test]
+    public void ThePriceTypeGivesTheOldAndTheNewPrice()
+    {
+        Assert.That(CodeLists.PriceType.GetName("AAL", CodeLanguage.German), Is.EqualTo("Alter Preis"));
+        Assert.That(CodeLists.PriceType.GetName("AAK"), Is.EqualTo("New price"));
     }
 
     [TestCaseSource(nameof(AllLists))]

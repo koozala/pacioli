@@ -1,15 +1,15 @@
-# Generated from the reports of Mustang 2.26.1-SNAPSHOT (commit b04466af). Columns: file, XML status, XML findings, PDF findings, file findings. A finding is severity|section|rule ID.
+# Generated from the results of Pacioli with the rules of ZUGFeRD 2.6 (Factur-X 1.10.0), 2026-12-09. The line of corruptedV2PDF.pdf comes from the former file (generated from the reports of Mustang 2.26.1-SNAPSHOT (commit b04466af)), because it is a known difference to Mustang (MustangComparisonTests.KnownDifferences). Each change against the former file was examined, see Issues.md. Columns: file, XML status, XML findings, PDF findings, file findings. A finding is severity|section|rule ID.
 01.01a-INVOICE_ubl.xml	valid			
 01.01a-INVOICE_uncefact.xml	invalid	error|18|;warning|24|CII-SR-351		
 103767-Invoice-2026-03-24-1.pdf	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21		
 CII_XRechnung_with_Peppol_violation.xml	valid			
 EN16931_Einfach.ubl.xml	valid			
-FAIL_zugferd_2p1_MINIMUM_Rechnung_380.xml	invalid	error|18|		
+FAIL_zugferd_2p1_MINIMUM_Rechnung_380.xml	invalid	error|18|;notice|4|FX-SCH-R-001535		
 Facture_F20180027.pdf	valid	notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R111		
 ORDER-X_EX01_ORDER_FULL_DATA-COMFORT.pdf	valid			
 UC10_F202600004_EXTENDED_FX_CII_Commentee.xml	valid			
 X03_01_Abschlagsrechnung_SubInvoiceLine_u_LV_Nr.xml	valid			
-XMLinvalidV2PDF.pdf	invalid	error|18|;error|25|;error|4|FX-SCH-A-000636;warning|4|PEPPOL-EN16931-R008		
+XMLinvalidV2PDF.pdf	invalid	error|18|;error|25|;error|4|FX-SCH-A-000636;notice|4|FX-SCH-R-001568;notice|4|FX-SCH-R-001569;notice|4|FX-SCH-R-001581;notice|4|FX-SCH-R-001660;notice|4|FX-SCH-R-001661;notice|4|FX-SCH-R-001702;notice|4|FX-SCH-R-001703;notice|4|FX-SCH-R-001704;notice|4|FX-SCH-R-001740;notice|4|FX-SCH-R-001746;notice|4|FX-SCH-R-001764;warning|4|PEPPOL-EN16931-R008		
 XRechnung_internalRecalcBug.xml	valid	warning|10|;warning|27|PEPPOL-EN16931-R120		
 ZUGFeRD-invoice_rabatte_3_abschlag_duepayableamount.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-8;notice|27|BR-DE-9;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
 ZUGFeRD-invoice_rabatte_4_abschlag_taxbasistotalamount.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-8;notice|27|BR-DE-9;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
@@ -23,7 +23,7 @@ invalidV1.xml	invalid	error|18|;warning|10|
 invalidV1ExtraTags.xml	invalid	error|18|		
 invalidV1TooMinimal.xml	invalid	error|18|;error|26|		
 invalidV1addition.xml	invalid	error|4|;warning|10|		
-invalidV2.xml	invalid	error|18|;error|25|;error|4|BR-07;error|4|BR-12;error|4|BR-FXEXT-CO-10;error|4|BR-FXEXT-CO-13;error|4|BR-FXEXT-CO-15;error|4|FX-SCH-A-000030;error|4|FX-SCH-A-000189;error|4|FX-SCH-A-000636;error|4|FX-SCH-A-001076;warning|4|PEPPOL-EN16931-R008		
+invalidV2.xml	invalid	error|18|;error|25|;error|4|BR-07;error|4|BR-12;error|4|BR-FXEXT-CO-10;error|4|BR-FXEXT-CO-13;error|4|BR-FXEXT-CO-15;error|4|FX-SCH-A-000030;error|4|FX-SCH-A-000189;error|4|FX-SCH-A-000636;error|4|FX-SCH-A-001076;notice|4|FX-SCH-R-001568;notice|4|FX-SCH-R-001569;notice|4|FX-SCH-R-001581;notice|4|FX-SCH-R-001660;notice|4|FX-SCH-R-001661;notice|4|FX-SCH-R-001702;notice|4|FX-SCH-R-001703;notice|4|FX-SCH-R-001740;notice|4|FX-SCH-R-001746;notice|4|FX-SCH-R-001764;warning|4|PEPPOL-EN16931-R008		
 invalidV2Profile.xml	invalid	error|25|		
 invalidV2Root.xml	invalid	error|3|		
 invalidXMP-ParseError.pdf	invalid	error|25|;error|4|FX-SCH-A-000556;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008	error|23|;error|28|	
@@ -38,7 +38,7 @@ ubl-tc434-creditnote1.xml	valid
 validAvoir_FR_type380_BASICWL.pdf	valid			
 validV1.xml	valid			
 validV1WithAdditionalData.pdf	valid	warning|10|		
-validV2.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+validV2.xml	valid	notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|4|FX-SCH-R-001765;warning|4|PEPPOL-EN16931-R008		
 validV2Basic.xml	valid	notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020		
 validV2FR.xml	valid			
 validV2PDF.pdf	invalid	error|25|;error|4|FX-SCH-A-000556;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R008;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
@@ -46,8 +46,8 @@ validXRV23.xml	valid
 validXRV30.xml	valid	notice|27|BR-DE-TMP-32		
 validXRechnung.pdf	valid			
 validXRv2.xml	valid	warning|10|		
-validZREtestZugferd.xml	invalid	error|4|BR-CO-25;error|4|BR-CO-26;warning|10|;warning|4|PEPPOL-EN16931-R008		
-valid_Avoir_FR_type380_minimum_factur-x.xml	invalid	error|18|		
-valid_with_VAT_O.xml	invalid	error|24|BR-CO-26;error|4|BR-CO-26;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-3;notice|27|BR-DE-4;notice|27|BR-DE-8;notice|27|BR-DE-9;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;warning|4|PEPPOL-EN16931-R008		
+validZREtestZugferd.xml	invalid	error|4|BR-CO-26;notice|4|FX-SCH-R-001569;notice|4|FX-SCH-R-001581;warning|10|;warning|4|BR-CO-25;warning|4|BR-FXEXT-CO-32;warning|4|PEPPOL-EN16931-R008		
+valid_Avoir_FR_type380_minimum_factur-x.xml	invalid	error|18|;notice|4|FX-SCH-R-001535;notice|4|FX-SCH-R-001540		
+valid_with_VAT_O.xml	invalid	error|24|BR-CO-26;error|4|BR-CO-26;notice|27|BR-DE-1;notice|27|BR-DE-15;notice|27|BR-DE-2;notice|27|BR-DE-21;notice|27|BR-DE-3;notice|27|BR-DE-4;notice|27|BR-DE-8;notice|27|BR-DE-9;notice|27|BR-DE-TMP-32;notice|27|PEPPOL-EN16931-R001;notice|27|PEPPOL-EN16931-R010;notice|27|PEPPOL-EN16931-R020;notice|4|FX-SCH-R-001750;warning|4|BR-CO-25;warning|4|PEPPOL-EN16931-R008		
 xrechnung-ubl.xml	valid	warning|10|		
 zugferd_2p1_EXTENDED_PDFA-3A.pdf	valid	warning|4|PEPPOL-EN16931-R008		

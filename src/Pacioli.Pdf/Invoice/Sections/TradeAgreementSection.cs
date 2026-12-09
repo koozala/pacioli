@@ -238,6 +238,13 @@ namespace Pacioli.Pdf.Invoice.Sections
                 count++;
             }
 
+            /* BT-X-204, for example the number of the member at a central settlement office. */
+            if (extensions?.InvoiceIssuerReference != null)
+            {
+                AddItem($"{Resources.ReferenzRechnungssteller}: {extensions.InvoiceIssuerReference}");
+                count++;
+            }
+
             if (invoice.BuyerAccountingReference != null || extensions?.AccountingAccountTypeCode != null)
             {
                 AddItem($"{Resources.Buchungsreferenz}: {invoice.BuyerAccountingReference} " +
@@ -251,15 +258,8 @@ namespace Pacioli.Pdf.Invoice.Sections
 
                 foreach (PrecedingInvoiceReference reference in invoice.PrecedingInvoiceReferences)
                 {
-                    AddItem(CoreText.FormatReferencedDocument(new ReferencedDocument
-                    {
-                        Reference = reference.InvoiceNumber,
-                        Name = reference.Extensions?.Name,
-                        IssueDate = reference.IssueDate,
-                        Uri = reference.Extensions?.Uri,
-                        ReferenceTypeCode = reference.Extensions?.ReferenceTypeCode,
-                        LineId = reference.Extensions?.LineId
-                    }, hasAttachment: false));
+                    AddItem(CoreText.FormatReferencedDocument(
+                        CoreText.AsReferencedDocument(reference), hasAttachment: false));
                     count++;
                 }
             }

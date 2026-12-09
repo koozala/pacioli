@@ -43,8 +43,10 @@ namespace Pacioli.Pdf.Invoice.Sections
                 lineCount++;
                 tab.AddCell(new ItemCell($"{line.Id ?? $"({lineCount})"}"));
                 tab.AddCell(new ItemCell(BuildDescription(line)));
+                /* Since ZUGFeRD 2.6 a line of EXTENDED (for example a group) can be without tax. */
+                string rate = line.Vat.Rate.HasValue ? $"{line.Vat.Rate.Value:0.00}%" : string.Empty;
                 tab.AddCell(new ItemCell(
-                    $"{line.Vat.Rate?.ToString("0.00")}% {lineTax?.TypeCode.ToTaxTypeName()} {line.Vat.CategoryCode.ToTaxCategoryName()}"));
+                    $"{rate} {lineTax?.TypeCode.ToTaxTypeName()} {line.Vat.CategoryCode.ToTaxCategoryName()}"));
                 tab.AddCell(new ItemCellRight(
                     $"{CoreText.FormatQuantity(line.InvoicedQuantity)} {line.InvoicedQuantity?.UnitCode.ToUnit()}"));
                 tab.AddCell(new ItemCellRight($"{Fmt.ToString(line.Price.NetPrice, "#,0.00")}"));
@@ -144,10 +146,11 @@ namespace Pacioli.Pdf.Invoice.Sections
 
                 Identifier classification = item.ClassificationIdentifiers[index];
 
-                /* A customs tariff number (scheme "HS", UNTDID 7143) gets a fixed label.
-                 * The label replaces the class name, which is usually "Zolltarifnummer". */
+                /* A customs tariff number (scheme "HS", UNTDID 7143) has the class name as its
+                 * label, for example "Zolltarifnummer" or the name of the goods.
+                 * Without a class name, the label is the fixed text "Zolltarifnr.". */
                 string text = string.Equals(classification.SchemeId, "HS", StringComparison.OrdinalIgnoreCase)
-                    ? $"{Resources.customsTariffNumber}: {classification.Value}"
+                    ? $"{(string.IsNullOrWhiteSpace(className) ? Resources.customsTariffNumber : className)}: {classification.Value}"
                     : CoreText.FormatGroup(className, classification.Value);
                 if (text.Length > 0)
                 {
@@ -230,8 +233,77 @@ namespace Pacioli.Pdf.Invoice.Sections
                 CoreText.AppendAllowanceCharge(s1, charge);
             }
 
+            AppendPriceExtensions(s1, line.Price.Extensions);
+
+            foreach (PrecedingInvoiceReference reference in extensions?.PrecedingInvoices ?? [])
+            {
+                CoreText.AppendReference(s1, Resources.Rechnungsreferenz, CoreText.AsReferencedDocument(reference));
+            }
+
             return s1.ToString();
         }
+
+        /*
+         * The prices of ZUGFeRD 2.6 (Factur-X 1.10.0) that the price columns do not show:
+         * the applied prices including VAT (BT-X-621, BT-X-619), the effective net price
+         * (BT-X-623), and the prices with a price type, for example the old and the new
+         * price of a price change (BT-X-617, BT-X-618).
+         */
+        private static void AppendPriceExtensions(StringBuilder sb, PriceExtensions? price)
+        {
+            if (price == null)
+            {
+                return;
+            }
+
+            if (price.GrossPriceIncludingVat != null)
+            {
+                sb.AppendLine($"{Resources.Bruttopreis} {Resources.inklUSt}: {price.GrossPriceIncludingVat.Value.ToString("#,0.00")}");
+            }
+
+            if (price.NetPriceIncludingVat != null)
+            {
+                sb.AppendLine($"{Resources.Nettopreis} {Resources.inklUSt}: {price.NetPriceIncludingVat.Value.ToString("#,0.00")}");
+            }
+
+            if (price.EffectiveNetPrice != null || price.EffectiveNetBaseQuantity != null)
+            {
+                sb.AppendLine(CoreText.FormatGroup(
+                    $"{Resources.EffektiverNettopreis}:",
+                    price.EffectiveNetPrice?.ToString("#,0.00"),
+                    PerQuantity(price.EffectiveNetBaseQuantity)));
+            }
+
+            foreach (TypedPrice typed in price.TypedPrices)
+            {
+                sb.AppendLine(CoreText.FormatGroup(
+                    $"{TypedPriceCaption(typed)}:",
+                    typed.Amount?.ToString("#,0.00"),
+                    PerQuantity(typed.BaseQuantity)));
+            }
+        }
+
+        /* "/ 100 Anz." for a base quantity, or an empty text. */
+        private static string PerQuantity(Quantity? quantity)
+        {
+            string text = CoreText.FormatQuantityWithUnit(quantity);
+            return text.Length == 0 ? string.Empty : $"/ {text}";
+        }
+
+        /*
+         * The caption of a price with a price type (UNTDID 5387). The specification names
+         * AAL for the old price and AAK for the new price. Another code stands in brackets.
+         */
+        private static string TypedPriceCaption(TypedPrice price) =>
+            (price.TypeCode?.Trim().ToUpperInvariant(), price.IsGross) switch
+            {
+                ("AAL", true) => Resources.AlterBruttopreis,
+                ("AAL", false) => Resources.AlterNettopreis,
+                ("AAK", true) => Resources.NeuerBruttopreis,
+                ("AAK", false) => Resources.NeuerNettopreis,
+                (_, true) => $"{Resources.Bruttopreis} ({CodeText.Name(CodeLists.PriceType, price.TypeCode)})",
+                (_, false) => $"{Resources.Nettopreis} ({CodeText.Name(CodeLists.PriceType, price.TypeCode)})"
+            };
 
         /*
          * The notes of a position. The extension holds each one; if it holds none, the

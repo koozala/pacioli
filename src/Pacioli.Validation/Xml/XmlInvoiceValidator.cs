@@ -19,7 +19,7 @@ internal sealed class XmlInvoiceValidator
     private const string En16931UblXslt = "en16931schematron/EN16931-UBL-validation.xslt";
     private const string En16931CiiXslt = "en16931schematron/EN16931-CII-validation.xslt";
     private const string OrderX10ComfortXslt = "OX_10/comfort/SCRDMCCBDACIOMessageStructure_100pD20B_COMFORT.xslt";
-    private const string CurrentZfVersionDir = "ZF_250";
+    private const string CurrentZfVersionDir = "ZF_260";
     private const string CurrentXpZ12VersionDir = "XP_Z12_014";
 
     private static readonly string[] ValidZf1Profiles =
@@ -424,7 +424,22 @@ internal sealed class XmlInvoiceValidator
                 continue;
             }
 
-            Severity severity = defaultSeverity == Severity.Notice
+            /*
+             * From ZUGFeRD 2.6 (Factur-X 1.10.0) on, the Factur-X stylesheets give a report
+             * with the flag "warning" for each element and attribute that the profile does
+             * not use ("... is marked as not used in the given context"). The XSD permits
+             * these parts, and the specification permits them in a document of a lower
+             * profile. Thus they are notices and not warnings. Only these reports of
+             * the bundled stylesheets have a flag.
+             */
+            bool isUnusedPart = finding.IsSuccessfulReport && finding.Flag == "warning";
+
+            if (isUnusedPart && options.DisableNotices)
+            {
+                continue;
+            }
+
+            Severity severity = defaultSeverity == Severity.Notice || isUnusedPart
                 ? Severity.Notice
                 : finding.Flag switch
                 {

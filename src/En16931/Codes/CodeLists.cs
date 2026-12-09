@@ -11,8 +11,8 @@ namespace En16931.Codes;
 /// <c>Umkehrung der Steuerschuldnerschaft</c>.
 /// </para>
 /// <para>
-/// The English entries come from the official code list workbook of Factur-X 1.09.2
-/// (ZUGFeRD 2.5.2). The specification gives no German code list. The German names are
+/// The English entries come from the official code list workbook of Factur-X 1.10.0
+/// (ZUGFeRD 2.6). The specification gives no German code list. The German names are
 /// therefore kept by hand and they cover the lists and the codes that a German invoice
 /// really shows. A code without a German name falls back to the English name, thus
 /// <see cref="CodeList.GetName(string?, CodeLanguage)"/> always gives a result for a known
@@ -25,7 +25,9 @@ namespace En16931.Codes;
 /// does not hold.
 /// </para>
 /// <para>
-/// The lists come from the project <c>Vit.FeRD.ExtendedDocument</c>. Some of them belong to
+/// The lists come from the workbook; <c>generate-codelists.py</c> makes
+/// <c>CodeListData.g.cs</c>. The first version came from the project
+/// <c>Vit.FeRD.ExtendedDocument</c>. Some of them belong to
 /// a business term that the core model does not hold; the doc comment names them. These
 /// lists stay, because a document of the EXTENDED profile holds such a code.
 /// </para>
@@ -211,6 +213,14 @@ public static class CodeLists
     public static CodeList TransportMode { get; } =
         new("Rec 19", "Transport mode code", CodeListData.TransportMode, CodeListDataDe.TransportMode);
 
+    /// <summary>
+    /// Price type codes (UNTDID 5387) for BT-X-617 and BT-X-618, the type of a gross price
+    /// and of a net price of a position (from Factur-X 1.10.0 / ZUGFeRD 2.6 on). The core
+    /// model does not hold this term.
+    /// </summary>
+    public static CodeList PriceType { get; } =
+        new("5387", "Price type code", CodeListData.PriceType, CodeListDataDe.PriceType);
+
     /// <summary>All code lists of this class.</summary>
     public static IReadOnlyList<CodeList> All { get; } =
     [
@@ -218,7 +228,7 @@ public static class CodeLists
         PaymentMeans, NoteSubject, AllowanceReason, ChargeReason, ItemTypeIdentification,
         ProductCharacteristic, LineStatus, LineStatusReason, DateFormat, UnitOfMeasure,
         Country, Currency, Language, ElectronicAddressScheme, IdentifierScheme, MimeCode,
-        Incoterms, TransportMode
+        Incoterms, TransportMode, PriceType
     ];
 
     /// <summary>

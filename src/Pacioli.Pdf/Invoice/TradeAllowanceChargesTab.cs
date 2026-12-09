@@ -31,7 +31,7 @@ namespace Pacioli.Pdf.Invoice
                 var text = charge.IsCharge ? Resources.Zuschlag : Resources.Abschlag;
                 tab.AddCell(new ItemCell(text));
                 tab.AddCell(new ItemCell($"{charge.Reason}"));
-                tab.AddCell(new ItemCellRight($"{Fmt.ToString(charge.Amount, "#,0.00")}"));
+                tab.AddCell(new ItemCellRight(AmountText(charge)));
                 tab.AddCell(new ItemCellRight($"{charge.Percentage}%"));
                 tab.AddCell(new ItemCellRight($"{Fmt.ToString(charge.BaseAmount, "#,0.00")}"));
 
@@ -42,6 +42,17 @@ namespace Pacioli.Pdf.Invoice
                 }
                 tab.AddCell(taxText.ToString());
             }
+        }
+
+        /* The amount, and below it the amount including VAT (ZUGFeRD 2.6, BT-X-627 / BT-X-628). */
+        private static string AmountText(AllowanceCharge charge)
+        {
+            string amount = Fmt.ToString(charge.Amount, "#,0.00");
+            decimal? includingVat = charge.Extensions?.AmountIncludingVat;
+
+            return includingVat == null
+                ? amount
+                : $"{amount}\n({Resources.inklUSt}: {includingVat.Value.ToString("#,0.00")})";
         }
 
         public Table GetTab()

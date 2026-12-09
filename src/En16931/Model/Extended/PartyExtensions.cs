@@ -31,6 +31,12 @@ public sealed class PartyExtensions
 
     /// <summary>The number of the electronic address, beside its identifier (BT-34).</summary>
     public string? ElectronicAddressNumber { get; set; }
+
+    /// <summary>
+    /// The role of the party (UNTDID 3035), for example <c>BU</c> for a service bureau or
+    /// <c>PR</c> for the payer. CII EXTENDED only.
+    /// </summary>
+    public string? RoleCode { get; set; }
 }
 
 /// <summary>
@@ -95,6 +101,9 @@ public sealed class PrecedingInvoiceExtensions
 
     /// <summary>The position of the invoice that the document belongs to.</summary>
     public string? LineId { get; set; }
+
+    /// <summary>BT-X-332 The type of the preceding invoice (UNTDID 1001).</summary>
+    public string? TypeCode { get; set; }
 }
 
 /// <summary>

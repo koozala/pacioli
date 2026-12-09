@@ -13,7 +13,7 @@ For the processing and the archiving of invoices, the XML file is the valid docu
 
 Pacioli also reads ZUGFeRD files. A ZUGFeRD file is a PDF file that contains the XML file as an attachment. Pacioli can make an independent PDF file from the XML attachment. Thus, you can examine the data in the ZUGFeRD PDF.
 
-Pacioli also validates each invoice when it opens. It examines the invoice against the XML schema and the rules of EN 16931, ZUGFeRD/Factur-X and XRechnung. Pacioli shows the errors and warnings that it finds, each with an easy-to-understand explanation (see [Validation](#validation)).
+Pacioli also validates each invoice when it opens. It examines the invoice against the XML schema and the rules of EN 16931, ZUGFeRD/Factur-X and XRechnung. Pacioli validates ZUGFeRD invoices according to **ZUGFeRD 2.6** (Factur-X 1.10.0). Pacioli shows the errors and warnings that it finds, each with an easy-to-understand explanation (see [Validation](#validation)).
 
 Do you have feedback, ideas or questions? Send them to [pacioli@silent-pulse.com](mailto:pacioli@silent-pulse.com).
 
@@ -66,12 +66,14 @@ pacioli-cmd.exe -in <file> [-output-folder <folder>] [-genpdf [-pdfname <file>]]
  -xmlname <file>           If given, the XML file will be copied/extracted
  -validate                 Validate the input file (XSD, Schematron of EN 16931, Factur-X/ZUGFeRD, XRechnung)
  -report <file>            Write the validation report as XML (the form of the Mustang report); implies -validate
- -no-notices               Do not report XRechnung findings of a BASIC or EN 16931 invoice as notices
+ -no-notices               Do not report notices (XRechnung findings of a BASIC or EN 16931 invoice, unused elements)
 
 Exit code with -validate: 0 = valid, 1 = invalid, 2 = the file cannot be read.
 ```
 
 ## Validation
+
+> **Note:** Pacioli validates according to **ZUGFeRD 2.6** (Factur-X 1.10.0). The schemas and the rules come from the specification of FeRD. ZUGFeRD 2.6 applies from 4 January 2027. ZUGFeRD 2.6 is backward compatible: an invoice that is valid according to ZUGFeRD 2.x stays valid. New are notices about data that the profile of the invoice does not use (option `-no-notices` or "Show notices"), and some warnings, for example BR-CO-25 (the payment due date or the payment terms are missing).
 
 Pacioli validates each invoice when it opens. The button beside "XML" shows the result (green: valid, orange: warnings, red: invalid) and opens the list of findings. You can switch off the automatic validation in the settings. The button then validates on request.
 
@@ -79,7 +81,7 @@ For each finding, Pacioli shows a short explanation of the rule in German. Where
 
 The button "Copy report" copies the result as structured text to the clipboard, for example for a text editor or an e-mail. The report contains the notices only if "Show notices" is selected. Ctrl+C copies the selected findings. Without a selection, Ctrl+C copies the full report.
 
-The validation is a port of the validator of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) and uses its rules. Pacioli does not check the PDF/A conformance itself (Mustang uses veraPDF for this). It checks the XMP metadata and the PDF/A identification. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
+The validation is a port of the validator of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) and uses its rules. The rules for ZUGFeRD/Factur-X come directly from the specification ZUGFeRD 2.6 of FeRD. Pacioli does not check the PDF/A conformance itself (Mustang uses veraPDF for this). It checks the XMP metadata and the PDF/A identification. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
 
 
 ## Platform
@@ -93,7 +95,7 @@ This program is for use on Windows. It uses .NET 10. The user interface uses Win
 * The preview uses [PDFtoimage](https://github.com/sungaila/PDFtoImage).
 * Pacioli uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) to show the PDF documents.
 * Pacioli uses [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/) to save the settings and the list of recent files.
-* The validation applies the Schematron stylesheets of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) (Apache 2.0) with [SaxonCS-HE](https://www.saxonica.com/) (MPL 2.0). See `src/Pacioli.Validation/Resources/SOURCES.md`.
+* The validation applies the Schematron stylesheets of the [Mustang project](https://github.com/ZUGFeRD/mustangproject) (Apache 2.0) and of ZUGFeRD 2.6 ([FeRD](https://www.ferd-net.de/)) with [SaxonCS-HE](https://www.saxonica.com/) (MPL 2.0). See `src/Pacioli.Validation/Resources/SOURCES.md`.
 
 ## Multi-language support
 

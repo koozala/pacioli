@@ -29,7 +29,7 @@
 
   <!--
     Samples/Mustang: the test files of the Mustang validator (Apache 2.0).
-    Golden: the findings that Mustang gives for each sample. See README.md.
+    Golden: the findings for each sample, from Mustang or from Pacioli. See README.md.
   -->
   <ItemGroup>
     <None Update="Samples\**\*" CopyToOutputDirectory="PreserveNewest" />

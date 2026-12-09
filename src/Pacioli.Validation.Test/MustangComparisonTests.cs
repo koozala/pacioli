@@ -1,11 +1,14 @@
 namespace Pacioli.Validation.Tests;
 
 /*
- * Compares the findings of Pacioli with the findings of Mustang for each sample.
+ * Compares the findings of Pacioli with the golden files for each sample.
  *
- * The golden files hold the result of Mustang (see README.md). For each sample, the
- * status of the XML part and the sets of findings of the XML part, the PDF part, and
- * the file must be equal. A known difference has a reason in KnownDifferences.
+ * The golden files held the result of Mustang. Since ZUGFeRD 2.6 (December 2026) they
+ * hold the examined result of Pacioli, because Mustang does not have the rules of
+ * ZUGFeRD 2.6 yet (see README.md). The lines of the known differences still hold the
+ * result of Mustang. For each sample, the status of the XML part and the sets of
+ * findings of the XML part, the PDF part, and the file must be equal. A known
+ * difference has a reason in KnownDifferences.
  */
 [TestFixture]
 public class MustangComparisonTests

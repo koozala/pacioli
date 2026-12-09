@@ -88,6 +88,9 @@ public sealed class AllowanceCharge
 
     /// <summary>BT-96 / BT-103 VAT rate. Document level only.</summary>
     public decimal? VatRate { get; set; }
+
+    /// <summary>Data that goes over the core. Null if the document gives none.</summary>
+    public Extended.AllowanceChargeExtensions? Extensions { get; set; }
 }
 
 /// <summary>BG-22 Document totals.</summary>

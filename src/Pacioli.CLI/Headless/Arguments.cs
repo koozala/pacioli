@@ -22,7 +22,10 @@ namespace Pacioli.CLI.Headless
         /* The file for the validation report in XML (the form of the Mustang report). */
         public string? ReportName { get; set; } = null;
 
-        /* Do not report the XRechnung findings of a BASIC or EN 16931 invoice as notices. */
+        /*
+         * Do not report notices: the XRechnung findings of a BASIC or EN 16931 invoice, and
+         * the elements that the profile does not use.
+         */
         public bool NoNotices { get; set; } = false;
 
         public Arguments(string[] args)

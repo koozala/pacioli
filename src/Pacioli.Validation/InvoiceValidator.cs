@@ -8,7 +8,10 @@ namespace Pacioli.Validation;
 /* The options of the validation. The defaults are the defaults of Mustang. */
 public sealed class InvoiceValidatorOptions
 {
-    /* Do not report the XRechnung findings of a BASIC or EN 16931 invoice as notices. */
+    /*
+     * Do not report notices: the XRechnung findings of a BASIC or EN 16931 invoice, and the
+     * elements and attributes that the profile does not use (Factur-X stylesheets).
+     */
     public bool DisableNotices { get; init; }
 
     /* Do not do the arithmetic check. */
@@ -33,9 +36,9 @@ public sealed class InvoiceValidator
     {
         "en16931schematron/EN16931-CII-validation.xslt",
         "XR_30/XRechnung-CII-validation.xsl",
-        "ZF_250/FACTUR-X_EN16931.xslt",
-        "ZF_250/FACTUR-X_BASIC.xslt",
-        "ZF_250/FACTUR-X_EXTENDED.xslt",
+        "ZF_260/FACTUR-X_EN16931.xslt",
+        "ZF_260/FACTUR-X_BASIC.xslt",
+        "ZF_260/FACTUR-X_EXTENDED.xslt",
         "en16931schematron/EN16931-UBL-validation.xslt",
         "XR_30/XRechnung-UBL-validation.xsl"
     };

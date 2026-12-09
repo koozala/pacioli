@@ -42,7 +42,7 @@ public class InvoiceValidatorTests
         Assert.That(result.IsValid, Is.True);
         Assert.That(result.Xml!.AppliedStylesheets, Is.EqualTo(new[]
         {
-            "ZF_250/FACTUR-X_EN16931.xslt",
+            "ZF_260/FACTUR-X_EN16931.xslt",
             "en16931schematron/EN16931-CII-validation.xslt",
             "XR_30/XRechnung-CII-validation.xsl"
         }));
@@ -60,6 +60,30 @@ public class InvoiceValidatorTests
 
         Assert.That(result.Xml!.AppliedStylesheets, Does.Not.Contain("XR_30/XRechnung-CII-validation.xsl"));
         Assert.That(result.Xml.Findings.Where(f => f.Severity == Severity.Notice), Is.Empty);
+    }
+
+    /*
+     * ZUGFeRD 2.6 reports each element that the profile does not use, with the flag
+     * "warning". The invoice is valid all the same; Pacioli gives notices.
+     */
+    [Test]
+    public void AnElementThatTheProfileDoesNotUseGivesANotice()
+    {
+        ValidationResult result = new InvoiceValidator().Validate(Sample("validV2.xml"));
+
+        var unused = result.Xml!.Findings.Where(f => f.RuleId?.StartsWith("FX-SCH-R-", StringComparison.Ordinal) == true).ToList();
+        Assert.That(unused, Is.Not.Empty);
+        Assert.That(unused.Select(f => f.Severity), Is.All.EqualTo(Severity.Notice));
+        Assert.That(unused.Select(f => Rules.RuleCatalog.Default.Find(f)?.German), Is.All.Not.Null);
+    }
+
+    [Test]
+    public void DisableNoticesLeavesOutTheElementsThatTheProfileDoesNotUse()
+    {
+        ValidationResult result = new InvoiceValidator(new InvoiceValidatorOptions { DisableNotices = true })
+            .Validate(Sample("validV2.xml"));
+
+        Assert.That(result.Xml!.Findings.Where(f => f.RuleId?.StartsWith("FX-SCH-R-", StringComparison.Ordinal) == true), Is.Empty);
     }
 
     [Test]

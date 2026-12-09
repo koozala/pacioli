@@ -26,6 +26,16 @@
       "pattern": "^PEPPOL-EN16931-R",
       "name": "Peppol BIS Billing 3.0",
       "link": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/"
+    },
+    {
+      "pattern": "^BR-FXEXT-",
+      "name": "Factur-X / ZUGFeRD EXTENDED",
+      "link": "https://www.ferd-net.de/"
+    },
+    {
+      "pattern": "^FX-SCH-R-",
+      "name": "Factur-X / ZUGFeRD, elements not used by the profile",
+      "link": "https://www.ferd-net.de/"
     }
   ],
   "patterns": [
@@ -48,6 +58,126 @@
       "pattern": "^UBL-CR-",
       "message": "^A UBL (?:invoice|credit note) (?:should|shall) not include (?:the |an? )?(?<name>(?:(?! or | unless | when |simultaneously|,).)+?)\\.?$",
       "de": "Die UBL-Rechnung enthält die Angabe „{name}“. EN 16931 sieht diese Angabe nicht vor; der Rechnungssteller sollte sie weglassen."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-01$",
+      "message": "\"IGIC\"",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-01$",
+      "message": "\"IPSI\"",
+      "de": "Positionen, Nachlässe oder Zuschläge der Rechnung haben die Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht. Der Rechnungssteller muss die Aufschlüsselung korrigieren."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-02$",
+      "message": "\"IGIC\"",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-02$",
+      "message": "\"IPSI\"",
+      "de": "In der Rechnung hat eine Position die Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-03$",
+      "message": "\"IGIC\"",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-03$",
+      "message": "\"IPSI\"",
+      "de": "In der Rechnung hat ein Nachlass auf Rechnungsebene die Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-04$",
+      "message": "\"IGIC\"",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-04$",
+      "message": "\"IPSI\"",
+      "de": "In der Rechnung hat ein Zuschlag auf Rechnungsebene die Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“, aber es fehlt die Umsatzsteuer-Identifikationsnummer (BT-31) oder die Steuernummer des Verkäufers (BT-32) oder die Umsatzsteuer-Identifikationsnummer des Steuervertreters (BT-63). Der Rechnungssteller muss eine davon angeben."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-06$",
+      "message": "\"IGIC\"",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ ist falsch. Er darf nicht negativ sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-06$",
+      "message": "\"IPSI\"",
+      "de": "Der Steuersatz eines Nachlasses auf Rechnungsebene (BT-96) mit der Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“ ist falsch. Er darf nicht negativ sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-07$",
+      "message": "\"IGIC\"",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ ist falsch. Er darf nicht negativ sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-07$",
+      "message": "\"IPSI\"",
+      "de": "Der Steuersatz eines Zuschlags auf Rechnungsebene (BT-103) mit der Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“ ist falsch. Er darf nicht negativ sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-08$",
+      "message": "\"IGIC\"",
+      "de": "Der Nettobetrag der Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ (BT-116) je Steuersatz stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-08$",
+      "message": "\"IPSI\"",
+      "de": "Der Nettobetrag der Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“ (BT-116) je Steuersatz stimmt nicht. Er muss gleich der Summe der Positions-Nettobeträge minus Nachlässe plus Zuschläge dieser Kategorie sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-09$",
+      "message": "\"IGIC\"",
+      "de": "Der Steuerbetrag der Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ (BT-117) stimmt nicht. Er muss gleich dem Nettobetrag der Kategorie (BT-116) mal Steuersatz (BT-119) sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-09$",
+      "message": "\"IPSI\"",
+      "de": "Der Steuerbetrag der Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“ (BT-117) stimmt nicht. Er muss gleich dem Nettobetrag der Kategorie (BT-116) mal Steuersatz (BT-119) sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-10$",
+      "message": "\"IGIC\"",
+      "de": "Die Aufschlüsselung der Umsatzsteuer mit der Kategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ enthält einen Grund für eine Steuerbefreiung (BT-120 oder BT-121). Bei dieser Kategorie darf kein Befreiungsgrund angegeben sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-10$",
+      "message": "\"IPSI\"",
+      "de": "Die Aufschlüsselung der Umsatzsteuer mit der Kategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“ enthält einen Grund für eine Steuerbefreiung (BT-120 oder BT-121). Bei dieser Kategorie darf kein Befreiungsgrund angegeben sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-05$",
+      "message": "\"IGIC\".*greater than 0 \\(zero\\)\\.?$",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ ist falsch. Er muss größer als null sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-05$",
+      "message": "\"IGIC\"",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“ ist falsch. Er darf nicht negativ sein."
+    },
+    {
+      "pattern": "^BR-(IG|IP)-05$",
+      "message": "\"IPSI\"",
+      "de": "Der Steuersatz einer Position (BT-152) mit der Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“ ist falsch. Er darf nicht negativ sein."
+    },
+    {
+      "pattern": "^FX-SCH-R-",
+      "message": "^Element variant '(?<name>.+)' is marked as not used in the given context\\.?$",
+      "de": "Die Angabe „{name}“ ist im Profil dieser Rechnung nicht vorgesehen. Das XML-Schema erlaubt sie, deshalb bleibt die Rechnung gültig. Ein Empfänger, der nur das Profil auswertet, übergeht die Angabe."
+    },
+    {
+      "pattern": "^FX-SCH-R-",
+      "message": "^Element '(?<name>[^']+)' is marked as not used in the given context\\.?$",
+      "de": "Die Angabe „{name}“ ist im Profil dieser Rechnung nicht vorgesehen. Das XML-Schema erlaubt sie, deshalb bleibt die Rechnung gültig. Ein Empfänger, der nur das Profil auswertet, übergeht die Angabe."
+    },
+    {
+      "pattern": "^FX-SCH-R-",
+      "message": "^Attribute @?(?<name>[A-Za-z]+)'? marked as not used in the given context\\.?$",
+      "de": "Das Attribut „{name}“ ist an dieser Stelle im Profil dieser Rechnung nicht vorgesehen. Das XML-Schema erlaubt es, deshalb bleibt die Rechnung gültig. Ein Empfänger, der nur das Profil auswertet, übergeht das Attribut."
     }
   ],
   "rules": [
@@ -1494,6 +1624,36 @@
       "id": "CII-SR-476",
       "de": "Eine rechnungsbegründende Unterlage (Typ 916) hat mehr als ein angehängtes Dokument (BT-125). Erlaubt ist nur eines.",
       "part": "Attachments"
+    },
+    {
+      "id": "BR-FXEXT-13",
+      "de": "Eine Position hat mehr als einen Bruttopreis ohne Preisart (BT-148 ohne BT-X-617). Nur ein Bruttopreis darf ohne Preisart stehen: der angewandte Preis. Ein alter oder neuer Preis braucht die Preisart (AAL oder AAK).",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-FXEXT-14",
+      "de": "Eine Position hat mehr als einen Nettopreis ohne Preisart (BT-146 ohne BT-X-618). Nur ein Nettopreis darf ohne Preisart stehen: der angewandte Preis. Ein alter oder neuer Preis braucht die Preisart (AAL oder AAK).",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-FXEXT-27",
+      "de": "Der Code eines Artikelmerkmals passt nicht zu seiner Codeliste. Ohne Angabe der Liste (listID) sind nur Codes aus UNTDID 6313 oder der Factur-X-Erweiterung erlaubt. Erlaubte Listen sind 6313, 6063, 7143, 7405 und FACTUR-X.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-FXEXT-CO-32",
+      "de": "Der Nettobetrag einer Position (BT-131) passt nicht zum Preis. Er sollte gleich Nettopreis (BT-146, ohne Preisart) durch Basismenge (BT-149) mal Menge (BT-129) plus Zuschläge minus Nachlässe der Position sein.",
+      "part": "Lines"
+    },
+    {
+      "id": "BR-FXEXT-IG-01",
+      "de": "Positionen, Nachlässe, Zuschläge oder Logistikkosten der Rechnung haben die Steuerkategorie „Allgemeine indirekte Steuer der Kanarischen Inseln (IGIC, L)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht. Der Rechnungssteller muss die Aufschlüsselung korrigieren.",
+      "part": "Tax"
+    },
+    {
+      "id": "BR-FXEXT-IP-01",
+      "de": "Positionen, Nachlässe, Zuschläge oder Logistikkosten der Rechnung haben die Steuerkategorie „Steuer auf Produktion, Dienstleistungen und Einfuhr in Ceuta und Melilla (IPSI, M)“, aber die Aufschlüsselung der Umsatzsteuer (BG-23) enthält diese Kategorie nicht. Der Rechnungssteller muss die Aufschlüsselung korrigieren.",
+      "part": "Tax"
     }
   ]
 }

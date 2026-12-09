@@ -111,17 +111,23 @@ The port of `XMLValidator.validate()`. "Section" is the code in the report.
 
 | Syntax | Profile (BT-24 contains) | XSD | Main stylesheet (section 4) | EN 16931 (section 24) | XRechnung (section 27) |
 |---|---|---|---|---|---|
-| CII | `minimum` | `ZF_250/MINIMUM` | `FACTUR-X_MINIMUM` | no | no |
-| CII | `basicwl` | `ZF_250/BASIC-WL` | `FACTUR-X_BASIC-WL` | no | no |
-| CII | `basic` | `ZF_250/BASIC` | `FACTUR-X_BASIC` | CII | as notice |
-| CII | `urn:cen.eu:en16931:2017` exactly | `ZF_250/EN16931` | `FACTUR-X_EN16931` | CII | as notice |
-| CII | `xrechnung` | `ZF_250/EN16931` | none | CII | as error |
-| CII | `extended` | `ZF_250/EXTENDED` | `FACTUR-X_EXTENDED` | no | no |
-| CII | `extended-ctc-fr` | `ZF_250/EXTENDED` | `EXTENDED-CTC-FR` (+ `BR-FR-Flux2` if seller and buyer are in FR) | no | no |
+| CII | `minimum` | `ZF_260/MINIMUM` | `FACTUR-X_MINIMUM` | no | no |
+| CII | `basicwl` | `ZF_260/BASIC-WL` | `FACTUR-X_BASIC-WL` | no | no |
+| CII | `basic` | `ZF_260/BASIC` | `FACTUR-X_BASIC` | CII | as notice |
+| CII | `urn:cen.eu:en16931:2017` exactly | `ZF_260/EN16931` | `FACTUR-X_EN16931` | CII | as notice |
+| CII | `xrechnung` | `ZF_260/EN16931` | none | CII | as error |
+| CII | `extended` | `ZF_260/EXTENDED` | `FACTUR-X_EXTENDED` | no | no |
+| CII | `extended-ctc-fr` | `ZF_260/EXTENDED` | `EXTENDED-CTC-FR` (+ `BR-FR-Flux2` if seller and buyer are in FR) | no | no |
 | UBL | any | `UBL_21` | `EN16931-UBL` (section 24) | — | no |
 | UBL | `xrechnung` | `UBL_21` | `XR_<version>` UBL (section 27) | UBL | — |
 | ZUGFeRD 1.0 (`CrossIndustryDocument`) | any | `ZF_10` | `ZUGFeRD_1p0` | no | no |
 | Order-X | any | `OX_10/comfort` (section 99) | `OX_10` COMFORT | no | no |
+
+Since 2026-12-09 the folders `ZF_260` hold the XSD and the rules of ZUGFeRD 2.6 =
+Factur-X 1.10.0 from the specification of FeRD. Mustang had `ZF_250` (ZUGFeRD 2.5.2).
+ZUGFeRD 2.6 reports each element and attribute that the profile does not use
+(`successful-report`, flag `warning`, rule IDs `FX-SCH-R-...`). Pacioli gives these
+findings as notices; `-no-notices` and "Show notices" hide them.
 
 The XRechnung version of a CII document comes from the text (`:xrechnung_1.`,
 `:xrechnung_2.0` … `:xrechnung_2.3`, else 3.x). The "as notice" mode makes each
@@ -160,13 +166,16 @@ report in the form of Mustang.
 
 ## The tests
 
-`Pacioli.Validation.Test` compares the findings with golden files of Mustang. A finding
-is `severity|section|rule ID`; the test compares sets. See the README of the project.
+`Pacioli.Validation.Test` compares the findings with golden files. A finding is
+`severity|section|rule ID`; the test compares sets. See the README of the project.
+The golden files came from Mustang. Since ZUGFeRD 2.6 (2026-12-09) they hold the
+examined result of Pacioli, because Mustang does not have ZUGFeRD 2.6 yet.
 
-| Samples | Count | Equal | Known difference |
+| Samples | Count | Equal | Known difference to Mustang |
 |---|---|---|---|
 | Mustang test files (in the repository) | 52 | 51 | 1 |
 | FeRD 2.5.2 examples (outside, optional) | 131 | 131 | 0 |
+| FeRD 2.6 examples (outside, optional) | 140 | 140 | not compared |
 | ZUGFeRD corpus (outside, optional) | 239 | 238 | 1 |
 
 Also 21 unit tests of single rules, and 2 new tests of `ConfigDb`.
@@ -194,6 +203,9 @@ Also 21 unit tests of single rules, and 2 new tests of `ConfigDb`.
    section.
 7. **Duplicate.** Mustang reports "Unsupported profile type" two times for ZUGFeRD 1.0.
    Pacioli reports it one time.
+8. **ZUGFeRD 2.6.** Pacioli validates with the rules of ZUGFeRD 2.6. Mustang (2026-12)
+   validates with the rules of ZUGFeRD 2.5.2. The elements that the profile does not use
+   are notices in Pacioli, and warnings in a Mustang with ZUGFeRD 2.6.
 
 ## Costs
 

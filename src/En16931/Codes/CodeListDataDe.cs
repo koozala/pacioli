@@ -543,4 +543,10 @@ internal static class CodeListDataDe
         VN|Vietnam
         ZA|Südafrika
         """;
+
+    internal const string PriceType =
+        """
+        AAK|Neuer Preis
+        AAL|Alter Preis
+        """;
 }

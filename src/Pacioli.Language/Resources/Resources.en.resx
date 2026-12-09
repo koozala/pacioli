@@ -1133,4 +1133,37 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="Standardbreiten" xml:space="preserve">
     <value>Default widths</value>
   </data>
+  <data name="AlterBruttopreis" xml:space="preserve">
+    <value>Old gross price</value>
+  </data>
+  <data name="AlterNettopreis" xml:space="preserve">
+    <value>Old net price</value>
+  </data>
+  <data name="Bruttopreis" xml:space="preserve">
+    <value>Gross price</value>
+  </data>
+  <data name="EffektiverNettopreis" xml:space="preserve">
+    <value>Effective net price</value>
+  </data>
+  <data name="inklUSt" xml:space="preserve">
+    <value>incl. VAT</value>
+  </data>
+  <data name="NeuerBruttopreis" xml:space="preserve">
+    <value>New gross price</value>
+  </data>
+  <data name="NeuerNettopreis" xml:space="preserve">
+    <value>New net price</value>
+  </data>
+  <data name="Nettopreis" xml:space="preserve">
+    <value>Net price</value>
+  </data>
+  <data name="payer" xml:space="preserve">
+    <value>Payer</value>
+  </data>
+  <data name="Rolle" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="ReferenzRechnungssteller" xml:space="preserve">
+    <value>Reference of the invoice issuer</value>
+  </data>
 </root>

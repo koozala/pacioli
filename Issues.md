@@ -92,6 +92,131 @@ Status of 2026-11-20. Done. See `doc/Validation-Migration.md`.
    vulnerability in `SQLitePCLRaw.lib.e_sqlite3` 2.1.11 (dependency of
    `Microsoft.Data.Sqlite`). Update the package.
 
+## ZUGFeRD 2.6 / Factur-X 1.10.0
+
+Status of 2026-12-09. Pacioli validates according to ZUGFeRD 2.6.
+
+Source: `E:\_wrk\Projekte\E-Rechnungsdruck_AS400_PDF\FeRD Spezifikation\Version 2.6`.
+Release date 2026-12-08, effective date 2027-01-04 (header of the XSLT files).
+Mustang (`main`, 2026-12-04) still uses `ZF_250`.
+
+### Done
+
+1. **Rules and XSD.** `Resources/xslt/ZF_260` and `Resources/schema/ZF_260` come from
+   FeRD 2.6 (files renamed to the names of Mustang, `schemaLocation` changed). `ZF_250` is
+   removed. `CurrentZfVersionDir = "ZF_260"`, stylesheet names in `InvoiceValidator.cs`,
+   `SOURCES.md` and `doc/Validation-Migration.md` changed. The old `ZF_250` folders were
+   also removed from the `bin` folders (the build does not delete them).
+2. **Unused elements are notices.** `XmlInvoiceValidator.ValidateSchematron` gives a
+   successful report with the flag `warning` (`FX-SCH-R-*`, "Element ... is marked as not
+   used in the given context") as a notice. `-no-notices` (CLI) and `DisableNotices` leave
+   them out. Help text of the CLI and both READMEs changed. Tests:
+   `InvoiceValidatorTests.AnElementThatTheProfileDoesNotUseGivesANotice` and
+   `DisableNoticesLeavesOutTheElementsThatTheProfileDoesNotUse`.
+3. **Parser (EXTENDED).** The applied price is the price without `TypeCode`
+   (`CiiInvoiceParser.AppliedPrice`). New in the model: `PriceExtensions.TypedPrices`
+   (old/new gross and net prices with BT-X-617/618), `EffectiveNetPrice` and
+   `EffectiveNetBaseQuantity` (BT-X-623/624), the prices including VAT (BT-X-619/621),
+   `AllowanceCharge.Extensions.AmountIncludingVat`, `TaxDetail.GrandTotalAmount`,
+   `InvoiceLineExtensions.PrecedingInvoices` (line level `InvoiceReferencedDocument`,
+   unbounded) with `PrecedingInvoiceExtensions.TypeCode` (BT-X-332). Tests:
+   `En16931.Test/Zugferd26Tests.cs`.
+4. **PDF.** The line table shows the typed prices (with the name of the price type code
+   list), the effective net price, the prices including VAT and each preceding invoice of
+   the line. The tax summary, the allowances and charges and the services show the
+   amounts including VAT. A line without tax (for example a group without
+   `SpecifiedLineTradeSettlement`) showed a single "%"; now the cell stays empty. An
+   invoice without `ApplicableHeaderTradeDelivery` renders.
+5. **Code lists v18.** `src/En16931/Codes/generate-codelists.py` (new, in the repository)
+   makes `CodeListData.g.cs` from the workbook. With v17b it gives the same file as
+   before. With v18: new list `PriceType` (UNTDID 5387, German names in
+   `CodeListDataDe.cs`), 25 lists.
+6. **Rule catalog.** Texts for `BR-FXEXT-13`, `-14`, `-27`, `-CO-32`, `-IG-01`, `-IP-01`;
+   message patterns for `BR-IG-*` and `BR-IP-*` and for the `FX-SCH-R-*` reports; new
+   families `^BR-FXEXT-` and `^FX-SCH-R-` (link to FeRD).
+7. **Golden files.** `WriteGoldenFileFromPacioli` (explicit test) writes a golden file
+   from the results of Pacioli. `mustang.tsv`, `ferd-2.5.2.tsv` and `zugferd-corpus.tsv`
+   were made again; the lines of the two known differences to Mustang
+   (`corruptedV2PDF.pdf`, `wrongFilename.pdf`) stay from Mustang. New: `ferd-2.6.tsv`
+   (140 files: 130 invoices, all valid; 10 attachments in `attachments` folders, invalid
+   as no invoices). Each change against Mustang was examined (status of no sample
+   changed):
+   - `notice|4|FX-SCH-R-*`: new notices for unused elements (28 in the Mustang samples,
+     216 in the corpus).
+   - `BR-CO-25`: error in EXTENDED of 2.5.2 (no flag), warning in 2.6, and new in BASIC
+     and EN 16931 (`validZREtestZugferd.xml`, `valid_with_VAT_O.xml`). The CEN
+     stylesheet 1.3.17 does not contain BR-CO-25.
+   - `BR-FXEXT-CO-32`: new warning of EXTENDED (`validZREtestZugferd.xml`, two
+     `Kostenrechnung` samples of the corpus).
+   - `PEPPOL-EN16931-R008`: removed from BASIC in 2.6 (6 corpus files).
+   - `ferd-2.5.2.tsv`: no change.
+8. **Test settings.** `Version 2.6\Beispiele` is in `testsettings.json` of
+   `Pacioli.Validation.Test`, `En16931.Test` and `Pacioli.CLI.Test`.
+9. **READMEs.** `README.md` and `README_en.md` say that Pacioli validates according to
+   ZUGFeRD 2.6 (Factur-X 1.10.0). The README of `Pacioli.Validation.Test` describes the
+   golden files of Pacioli.
+10. **Example X22 (central settlement).** The new FeRD example is the first one with the
+    reference of the invoice issuer (BT-X-204, `InvoiceIssuerReference`), the payer
+    (`PayerTradeParty`) and the role of a party (`RoleCode`, UNTDID 3035). These elements
+    were already in ZUGFeRD 2.5, but Pacioli did not read them. New:
+    `InvoiceExtensions.InvoiceIssuerReference`, `InvoiceExtensions.Payer`,
+    `PartyExtensions.RoleCode`. The PDF shows a box "Zahler", the line "Rolle" in each
+    party box (code only, Pacioli has no names for UNTDID 3035) and the line "Referenz des
+    Rechnungsstellers". Test: `Zugferd26Tests.ReadsThePayerTheRoleOfAPartyAndTheReferenceOfTheIssuer`.
+
+### Findings
+
+1. **XSD changes (only relaxations and EXTENDED additions).**
+   - All profiles: `ApplicableHeaderTradeDelivery` is optional.
+   - All profiles: new named simple types for `currencyID`, date strings and `unitCode`.
+     BASIC, EN 16931 and EXTENDED limit `unitCode` to 1 to 3 characters.
+   - EXTENDED: `SpecifiedLineTradeSettlement` is optional; up to 3
+     `GrossPriceProductTradePrice` and 3 `NetPriceProductTradePrice` with a new
+     `TypeCode` (BT-X-617/618); new `EffectiveNetProductTradePrice`; line level
+     `InvoiceReferencedDocument` unbounded; new `GrandTotalAmount` in `TradeTaxType`.
+   - All FeRD 2.6 and 2.5.2 examples are valid against both XSD sets.
+2. **Schematron changes.**
+   - IGIC (L) and IPSI (M) rules: `BR-AF-*` and `BR-AG-*` are now `BR-IG-*` and
+     `BR-IP-*` (EXTENDED: `BR-FXEXT-AF/AG-*` are now `BR-FXEXT-IG/IP-*`).
+   - New: `BR-CO-25` (warning) in BASIC WL, BASIC, EN 16931. In EXTENDED: `BR-FXEXT-13`,
+     `BR-FXEXT-14`, `BR-FXEXT-27`, `BR-FXEXT-CO-32`.
+   - Removed: `CII-SR-464`, `CII-SR-471` (all profiles), `CII-SR-465`, `CII-SR-466`,
+     `BR-FXEXT-04` (EXTENDED), `PEPPOL-EN16931-R008` (BASIC).
+   - Changed: `CII-SR-472` (new text and test), many `BR-*` rules with a corrected
+     XPath (`=false()` instead of `='false'`, `[upper-case(ram:TypeCode)='VAT']`).
+3. **BR-IG and BR-IP have opposite meanings.** In the CEN Schematron 1.3.17, `BR-IG-*`
+   is IPSI (code M) and `BR-IP-*` is IGIC (code L). In ZUGFeRD 2.6, `BR-IG-*` is IGIC (L)
+   and `BR-IP-*` is IPSI (M). The messages name the correct category in both. Thus an
+   IGIC error of a ZUGFeRD invoice can come as `BR-IG-01` (section 4) and as `BR-IP-01`
+   (section 24) at the same time. Also: CEN `BR-IP-05` asks for an IGIC rate greater
+   than 0, ZUGFeRD `BR-IG-05` for a rate of 0 or more. The catalog uses message patterns
+   for these rules, thus the text follows the category in the message. Report the
+   difference to FeRD or CEN?
+4. **Flags (severity).** In 2.5.2, the rules had no `flag`. In 2.6, each assertion has
+   `flag="fatal"` or `flag="warning"`; the 932 structure reports of the five profiles have `flag="warning"`.
+5. **Profile URNs and XMP.** No change. `fx:Version` stays `1.0`.
+6. **MINIMUM and BASIC WL.** FeRD marks the examples as "nicht mehr unterstützt"
+   (historical). The schemas and stylesheets are still in the delivery and in Pacioli.
+7. **Failure that was there before (corrected).** `Pacioli.CLI.Test`,
+   `XmlSample_AllValuesAreVisible` of the FeRD sample X08 (2.5.2 and 2.6) failed already
+   before the change to 2.6. For a customs tariff number (`listID="HS"`) the PDF showed
+   the fixed label "Zolltarifnr." in place of `ClassName`, thus a real class name was
+   lost. Now the class name is the label, for example "Zolltarifnummer: 23456789123";
+   only without a class name the label is "Zolltarifnr." (`LineItemsSection`).
+
+### Open
+
+1. **Comparison with Mustang.** When Mustang has ZUGFeRD 2.6, make the golden files with
+   Mustang again (`WriteGoldenFile`) and compare them with the files of Pacioli. Mustang
+   will probably give the unused elements as warnings (Pacioli: notices).
+2. **Texts of the rule catalog.** A tax expert should read the new texts (BR-IG/BR-IP,
+   BR-FXEXT-27, BR-FXEXT-CO-32). `CII-SR-465`, `CII-SR-466` and `PEPPOL-EN16931-R008`
+   stay in the catalog, because the CEN Schematron and other profiles still use them.
+3. **Not tested in the GUI.** The notices for unused elements can be many (up to some
+   dozens per invoice). Check that the validation view stays clear with "Hinweise
+   zeigen".
+4. **Release notes.** Not written. The released version is not visible in git.
+
 ## Load of documents in the background
 
 The main window stopped while a document loaded, and for a drop of many files it did not
@@ -286,11 +411,9 @@ the part of the invoice, and a search box filters the list.
 1. **Not tested in the GUI.** Nobody ran the view. Check the layout of the six columns,
    the groups, the search row and the detail box at 100 %, 150 % and 200 % scaling and in
    a small window, and that Esc in the search box does not close something else.
-2. **No text for these rules.** BR-IG-* and BR-IP-* (Canary Islands IGIC and Ceuta/Melilla
-   IPSI): in the EN 16931 stylesheets, the message of BR-IG names "IPSI" and the CII test
-   checks the code "M" (IPSI), but the UBL test of BR-IG checks "L" (IGIC). The meaning is
-   not clear, thus the catalog has no text. The same for BR-AF-* and BR-AG-* of the
-   Factur-X stylesheets (not examined). Also without a text: all BR-FXEXT-* and
+2. **No text for these rules.** BR-IG-* and BR-IP-* have texts since ZUGFeRD 2.6 (message
+   patterns, see the section ZUGFeRD 2.6, finding 3). Without a text: the BR-FXEXT-* rules
+   other than BR-FXEXT-13, -14, -27, -CO-32, -IG-01 and -IP-01, and
    FX-SCH-A-* rules of Factur-X (the FX-SCH-A messages are generic, for example "Value of
    '@schemeID' is not allowed."), the rules BR-FR-* of the French CTC stylesheets, and 61
    syntax rules with a special message (for example UBL-CR-002, CII-SR-470).

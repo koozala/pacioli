@@ -48,6 +48,11 @@ public sealed class InvoiceLineExtensions
     /// an attachment, for example a bill of quantities.
     /// </summary>
     public List<SupportingDocument> Documents { get; } = [];
+
+    /// <summary>
+    /// BG-X-48 The preceding invoices of the position. ZUGFeRD 2.6 permits more than one.
+    /// </summary>
+    public List<PrecedingInvoiceReference> PrecedingInvoices { get; } = [];
 }
 
 /// <summary>
@@ -128,4 +133,63 @@ public sealed class PriceExtensions
     /// The core holds the amount alone (BT-147).
     /// </summary>
     public List<AllowanceCharge> GrossPriceAllowances { get; } = [];
+
+    /// <summary>
+    /// BT-X-621 The applied gross price including VAT. ZUGFeRD 2.6 (Factur-X 1.10.0).
+    /// </summary>
+    public decimal? GrossPriceIncludingVat { get; set; }
+
+    /// <summary>
+    /// BT-X-619 The applied net price including VAT. ZUGFeRD 2.6 (Factur-X 1.10.0).
+    /// </summary>
+    public decimal? NetPriceIncludingVat { get; set; }
+
+    /// <summary>
+    /// BT-X-623 The effective net price: the line net amount (BT-131) divided by the
+    /// invoiced quantity, after the allowances and charges of the position.
+    /// ZUGFeRD 2.6 (Factur-X 1.10.0).
+    /// </summary>
+    public decimal? EffectiveNetPrice { get; set; }
+
+    /// <summary>BT-X-624 The base quantity of the effective net price.</summary>
+    public Quantity? EffectiveNetBaseQuantity { get; set; }
+
+    /// <summary>
+    /// The prices with a price type (BT-X-617, BT-X-618), for example the old and the new
+    /// price of a position that invoices a price change. The applied gross and net price
+    /// have no price type; the core holds them (BT-148, BT-146). ZUGFeRD 2.6 permits up to
+    /// three gross prices and three net prices.
+    /// </summary>
+    public List<TypedPrice> TypedPrices { get; } = [];
+}
+
+/// <summary>A gross price or a net price with a price type (UNTDID 5387).</summary>
+public sealed class TypedPrice
+{
+    /// <summary><c>true</c> for a gross price (BT-148), <c>false</c> for a net price (BT-146).</summary>
+    public bool IsGross { get; set; }
+
+    /// <summary>
+    /// BT-X-617 / BT-X-618 The price type (UNTDID 5387), for example <c>AAL</c> for the
+    /// old price and <c>AAK</c> for the new price.
+    /// </summary>
+    public string? TypeCode { get; set; }
+
+    /// <summary>The price.</summary>
+    public decimal? Amount { get; set; }
+
+    /// <summary>The base quantity of the price.</summary>
+    public Quantity? BaseQuantity { get; set; }
+}
+
+/// <summary>
+/// Data of an allowance or a charge that goes over the core of EN 16931.
+/// </summary>
+public sealed class AllowanceChargeExtensions
+{
+    /// <summary>
+    /// The amount including VAT: BT-X-620 / BT-X-622 (price), BT-X-625 / BT-X-626
+    /// (position), BT-X-627 / BT-X-628 (document). ZUGFeRD 2.6 (Factur-X 1.10.0).
+    /// </summary>
+    public decimal? AmountIncludingVat { get; set; }
 }

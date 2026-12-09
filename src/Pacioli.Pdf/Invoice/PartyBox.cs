@@ -34,6 +34,12 @@ namespace Pacioli.Pdf.Invoice
                 AddText($"{party.Name}\n");
             }
 
+            /* The role of the party (UNTDID 3035), CII EXTENDED. Pacioli has no names for these codes. */
+            if (!string.IsNullOrWhiteSpace(party.Extensions?.RoleCode))
+            {
+                AddText($"{Resources.Rolle}: {party.Extensions.RoleCode}\n");
+            }
+
             /*
              * The full data of each contact person: the name, the department, the mail
              * address, the telephone, and the fax. EN 16931 gives one contact per party

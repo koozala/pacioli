@@ -6,7 +6,7 @@ namespace Pacioli.Pdf.Invoice.Sections
     /*
      * The parties of the invoice, each one in a box.
      *
-     * The order is: seller, invoicee, payee, goods sender, goods receiver, buyer.
+     * The order is: seller, invoicee, payee, payer, goods sender, goods receiver, buyer.
      * A party that the invoice does not give gets no box.
      */
     internal sealed class PartiesSection : IInvoiceSection
@@ -31,6 +31,11 @@ namespace Pacioli.Pdf.Invoice.Sections
             if (invoice.Payee != null)
             {
                 doc.Add(new PartyBox(Resources.payee, invoice.Payee));
+            }
+
+            if (extensions?.Payer != null)
+            {
+                doc.Add(new PartyBox(Resources.payer, extensions.Payer));
             }
 
             if (extensions?.ShipFrom != null)

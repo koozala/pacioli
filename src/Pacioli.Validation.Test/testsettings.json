@@ -2,6 +2,10 @@
   "//corpora": "Sample folders outside the repository. Each entry names the golden file in the folder Golden and the folder with the samples. The test of a corpus is skipped if its folder does not exist.",
   "corpora": [
     {
+      "golden": "ferd-2.6.tsv",
+      "directory": "E:\\_wrk\\Projekte\\E-Rechnungsdruck_AS400_PDF\\FeRD Spezifikation\\Version 2.6\\Beispiele"
+    },
+    {
       "golden": "ferd-2.5.2.tsv",
       "directory": "E:\\_wrk\\Projekte\\E-Rechnungsdruck_AS400_PDF\\FeRD Spezifikation\\Version-2.5.2\\Beispiele"
     },

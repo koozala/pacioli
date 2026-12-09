@@ -20,7 +20,7 @@ public static class ValidationResources
     internal static string XsltPath(string relativePath) =>
         Path.Combine(RootDirectory, "xslt", relativePath.Replace('/', Path.DirectorySeparatorChar));
 
-    /* The full path of an XSD file, for example "ZF_250/EN16931/FACTUR-X_EN16931.xsd". */
+    /* The full path of an XSD file, for example "ZF_260/EN16931/FACTUR-X_EN16931.xsd". */
     internal static string SchemaPath(string relativePath) =>
         Path.Combine(RootDirectory, "schema", relativePath.Replace('/', Path.DirectorySeparatorChar));
 

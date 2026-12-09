@@ -14,7 +14,7 @@ Massgeblich für die Verarbeitung und Archivierung von Rechnungen ist die XML-Da
 Neben den "einfachen" XML-Dateien verarbeitet Pacioli auch die sogenannten ZUGFeRD-Dateien. Das sind PDFs, die die XML-Datei als Anhang mitbringen. Mit Pacioli lässt sich eine unabhängige PDF-Datei erstellen, so dass man die 
 Angaben in der ZUGFeRD-PDF überprüfen kann.
 
-Außerdem prüft Pacioli jede Rechnung beim Öffnen auf Gültigkeit: gegen das XML-Schema und die Regeln von EN 16931, ZUGFeRD/Factur-X und XRechnung. Gefundene Fehler und Warnungen werden mit einer verständlichen Erklärung angezeigt (siehe [Prüfung](#prüfung-validierung)).
+Außerdem prüft Pacioli jede Rechnung beim Öffnen auf Gültigkeit: gegen das XML-Schema und die Regeln von EN 16931, ZUGFeRD/Factur-X und XRechnung. ZUGFeRD-Rechnungen prüft Pacioli nach **ZUGFeRD 2.6** (Factur-X 1.10.0). Gefundene Fehler und Warnungen werden mit einer verständlichen Erklärung angezeigt (siehe [Prüfung](#prüfung-validierung)).
 
 Feedback, Ideen, Anfragen an [pacioli@silent-pulse.com](mailto:pacioli@silent-pulse.com).
 
@@ -67,12 +67,14 @@ pacioli-cmd.exe -in <file> [-output-folder <folder>] [-genpdf [-pdfname <file>]]
  -xmlname <file>           If given, the XML file will be copied/extracted
  -validate                 Validate the input file (XSD, Schematron of EN 16931, Factur-X/ZUGFeRD, XRechnung)
  -report <file>            Write the validation report as XML (the form of the Mustang report); implies -validate
- -no-notices               Do not report XRechnung findings of a BASIC or EN 16931 invoice as notices
+ -no-notices               Do not report notices (XRechnung findings of a BASIC or EN 16931 invoice, unused elements)
 
 Exit code with -validate: 0 = valid, 1 = invalid, 2 = the file cannot be read.
 ```
 
 ## Prüfung (Validierung)
+
+> **Hinweis:** Pacioli prüft nach **ZUGFeRD 2.6** (Factur-X 1.10.0). Die Schemata und Prüfregeln stammen aus der Spezifikation des FeRD; ZUGFeRD 2.6 gilt ab dem 4. Januar 2027. ZUGFeRD 2.6 ist abwärtskompatibel: eine gültige Rechnung nach ZUGFeRD 2.x bleibt gültig. Neu sind Hinweise zu Angaben, die das Profil der Rechnung nicht vorsieht (Option `-no-notices` bzw. „Hinweise zeigen“), sowie einige Warnungen, zum Beispiel BR-CO-25 (Fälligkeitsdatum oder Zahlungsbedingungen fehlen).
 
 Pacioli prüft jede E-Rechnung beim Öffnen. Die Schaltfläche neben "XML" zeigt das Ergebnis (grün: gültig, orange: Warnungen, rot: ungültig) und öffnet die Liste der Meldungen. Die automatische Prüfung lässt sich in den Einstellungen abschalten; die Schaltfläche prüft dann auf Anforderung.
 
@@ -80,7 +82,7 @@ Zu jeder Meldung zeigt Pacioli eine kurze Erklärung der Prüfregel in verständ
 
 Die Schaltfläche „Bericht kopieren“ kopiert das Ergebnis als gegliederten Text in die Zwischenablage, zum Beispiel für einen Texteditor oder eine E-Mail. Der Bericht enthält die Hinweise nur, wenn „Hinweise zeigen“ gewählt ist. Strg+C kopiert die gewählten Meldungen; ohne Auswahl kopiert Strg+C den ganzen Bericht.
 
-Die Prüfung ist eine Portierung des Validators des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) und verwendet dessen Prüfregeln. Die PDF/A-Konformität selbst prüft Pacioli nicht (Mustang nutzt dafür veraPDF); geprüft werden die XMP-Metadaten und die PDF/A-Kennung. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
+Die Prüfung ist eine Portierung des Validators des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) und verwendet dessen Prüfregeln; die Regeln für ZUGFeRD/Factur-X kommen direkt aus der Spezifikation ZUGFeRD 2.6 des FeRD. Die PDF/A-Konformität selbst prüft Pacioli nicht (Mustang nutzt dafür veraPDF); geprüft werden die XMP-Metadaten und die PDF/A-Kennung. Details: [doc/Validation-Migration.md](doc/Validation-Migration.md).
 
 
 ## Plattform
@@ -94,7 +96,7 @@ Das Programm ist für Windows gedacht. Es basiert auf .NET 10; die Benutzeroberf
 * Die Vorschau nutzt [PDFtoimage](https://github.com/sungaila/PDFtoImage).
 * Die PDF-Dokumente zeigt Pacioli mit [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) an.
 * Die Einstellungen und die Liste der zuletzt geöffneten Dateien speichert Pacioli mit [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/).
-* Die Prüfung wendet die Schematron-Stylesheets des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) (Apache 2.0) mit [SaxonCS-HE](https://www.saxonica.com/) (MPL 2.0) an. Siehe `src/Pacioli.Validation/Resources/SOURCES.md`.
+* Die Prüfung wendet die Schematron-Stylesheets des [Mustang-Projekts](https://github.com/ZUGFeRD/mustangproject) (Apache 2.0) und von ZUGFeRD 2.6 ([FeRD](https://www.ferd-net.de/)) mit [SaxonCS-HE](https://www.saxonica.com/) (MPL 2.0) an. Siehe `src/Pacioli.Validation/Resources/SOURCES.md`.
 
 ## Mehrsprachigkeit
 

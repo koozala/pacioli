@@ -46,7 +46,10 @@ namespace Pacioli.Pdf.Invoice.Sections
                     $"{vat.TaxableAmount}",
                     detail?.LineTotalBasisAmount == null
                         ? null
-                        : $"({Resources.Positionen}: {detail.LineTotalBasisAmount.Value})")));
+                        : $"({Resources.Positionen}: {detail.LineTotalBasisAmount.Value})",
+                    detail?.GrandTotalAmount == null
+                        ? null
+                        : $"({Resources.inklUSt}: {detail.GrandTotalAmount.Value})")));
 
                 taxTab.AddCell(new ItemCellRight($"{vat.TaxAmount}"));
                 taxTab.AddCell(new ItemCellRight(

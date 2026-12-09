@@ -3097,5 +3097,104 @@ namespace Pacioli.Language.Resources {
                 return ResourceManager.GetString("Zuschlag", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alter Bruttopreis.
+        /// </summary>
+        public static string AlterBruttopreis {
+            get {
+                return ResourceManager.GetString("AlterBruttopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alter Nettopreis.
+        /// </summary>
+        public static string AlterNettopreis {
+            get {
+                return ResourceManager.GetString("AlterNettopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bruttopreis.
+        /// </summary>
+        public static string Bruttopreis {
+            get {
+                return ResourceManager.GetString("Bruttopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zahler.
+        /// </summary>
+        public static string payer {
+            get {
+                return ResourceManager.GetString("payer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rolle.
+        /// </summary>
+        public static string Rolle {
+            get {
+                return ResourceManager.GetString("Rolle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Referenz des Rechnungsstellers.
+        /// </summary>
+        public static string ReferenzRechnungssteller {
+            get {
+                return ResourceManager.GetString("ReferenzRechnungssteller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Effektiver Nettopreis.
+        /// </summary>
+        public static string EffektiverNettopreis {
+            get {
+                return ResourceManager.GetString("EffektiverNettopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to inkl. USt.
+        /// </summary>
+        public static string inklUSt {
+            get {
+                return ResourceManager.GetString("inklUSt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Bruttopreis.
+        /// </summary>
+        public static string NeuerBruttopreis {
+            get {
+                return ResourceManager.GetString("NeuerBruttopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Nettopreis.
+        /// </summary>
+        public static string NeuerNettopreis {
+            get {
+                return ResourceManager.GetString("NeuerNettopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nettopreis.
+        /// </summary>
+        public static string Nettopreis {
+            get {
+                return ResourceManager.GetString("Nettopreis", resourceCulture);
+            }
+        }
     }
 }

@@ -78,6 +78,8 @@ public sealed partial class CiiInvoiceParser
         var extensions = Ext(invoice);
 
         extensions.Invoicee = ReadParty(settlement.El(Ram + "InvoiceeTradeParty"));
+        extensions.Payer = ReadParty(settlement.El(Ram + "PayerTradeParty"));
+        extensions.InvoiceIssuerReference = settlement.El(Ram + "InvoiceIssuerReference").Text();
         extensions.AccountingAccountTypeCode = settlement
             .Path(Ram + "ReceivableSpecifiedTradeAccountingAccount", Ram + "TypeCode").Text();
 
@@ -229,11 +231,14 @@ public sealed partial class CiiInvoiceParser
         extensions.ElectronicAddressNumber = party
             .Path(Ram + "URIUniversalCommunication", Ram + "CompleteNumber").Text();
 
+        extensions.RoleCode = party.El(Ram + "RoleCode").Text();
+
         bool used = extensions.Contacts.Count > 1
                     || extensions.GlobalIdentifiers.Count > 0
                     || extensions.TaxRegistrations.Count > 0
                     || extensions.LegalOrganizationAddress is not null
-                    || extensions.ElectronicAddressNumber is not null;
+                    || extensions.ElectronicAddressNumber is not null
+                    || extensions.RoleCode is not null;
 
         return used ? extensions : null;
     }
@@ -293,12 +298,14 @@ public sealed partial class CiiInvoiceParser
             Name = document.El(Ram + "Name").Text(),
             Uri = document.El(Ram + "URIID").Text(),
             ReferenceTypeCode = document.El(Ram + "ReferenceTypeCode").Text(),
-            LineId = document.El(Ram + "LineID").Text()
+            LineId = document.El(Ram + "LineID").Text(),
+            TypeCode = document.El(Ram + "TypeCode").Text()
         };
 
         return extensions.Name is null && extensions.Uri is null
                                        && extensions.ReferenceTypeCode is null
                                        && extensions.LineId is null
+                                       && extensions.TypeCode is null
             ? null
             : extensions;
     }
@@ -316,7 +323,8 @@ public sealed partial class CiiInvoiceParser
         AllowanceChargeBasisAmount = ReadAmount(tax.El(Ram + "AllowanceChargeBasisAmount")),
         ExemptionReason = tax.El(Ram + "ExemptionReason").Text(),
         ExemptionReasonCode = tax.El(Ram + "ExemptionReasonCode").Text(),
-        TaxPointDate = tax.Path(Ram + "TaxPointDate", Udt + "DateString").CiiDate()
+        TaxPointDate = tax.Path(Ram + "TaxPointDate", Udt + "DateString").CiiDate(),
+        GrandTotalAmount = ReadAmount(tax.El(Ram + "GrandTotalAmount"))
     };
 
     // --- position -------------------------------------------------------------
@@ -369,6 +377,12 @@ public sealed partial class CiiInvoiceParser
             extensions.Documents.Add(ReadSupportingDocument(document2));
         }
 
+        /* The preceding invoices of the position. ZUGFeRD 2.6 permits more than one. */
+        foreach (var reference in settlement.Els(Ram + "InvoiceReferencedDocument"))
+        {
+            extensions.PrecedingInvoices.Add(ReadPrecedingInvoice(reference));
+        }
+
         bool used = extensions.ActualDeliveryDate is not null
                     || extensions.PackageQuantity is not null
                     || extensions.ChargeFreeQuantity is not null
@@ -380,7 +394,8 @@ public sealed partial class CiiInvoiceParser
                     || extensions.DeliveryNote is not null
                     || extensions.Notes.Count > 0
                     || extensions.Tax.Count > 0
-                    || extensions.Documents.Count > 0;
+                    || extensions.Documents.Count > 0
+                    || extensions.PrecedingInvoices.Count > 0;
 
         return used ? extensions : null;
     }
@@ -444,13 +459,18 @@ public sealed partial class CiiInvoiceParser
 
     private static PriceExtensions? ReadPriceExtensions(XElement? agreement)
     {
-        var gross = agreement.El(Ram + "GrossPriceProductTradePrice");
-        var net = agreement.El(Ram + "NetPriceProductTradePrice");
+        var gross = AppliedPrice(agreement, Ram + "GrossPriceProductTradePrice");
+        var net = AppliedPrice(agreement, Ram + "NetPriceProductTradePrice");
+        var effective = agreement.El(Ram + "EffectiveNetProductTradePrice");
 
         var extensions = new PriceExtensions
         {
             NetBaseQuantity = ReadQuantity(net.El(Ram + "BasisQuantity")),
-            GrossBaseQuantity = ReadQuantity(gross.El(Ram + "BasisQuantity"))
+            GrossBaseQuantity = ReadQuantity(gross.El(Ram + "BasisQuantity")),
+            GrossPriceIncludingVat = gross.Path(Ram + "IncludedTradeTax", Ram + "GrandTotalAmount").Dec(),
+            NetPriceIncludingVat = net.Path(Ram + "IncludedTradeTax", Ram + "GrandTotalAmount").Dec(),
+            EffectiveNetPrice = effective.El(Ram + "ChargeAmount").Dec(),
+            EffectiveNetBaseQuantity = ReadQuantity(effective.El(Ram + "BasisQuantity"))
         };
 
         foreach (var allowance in gross.Els(Ram + "AppliedTradeAllowanceCharge"))
@@ -458,9 +478,33 @@ public sealed partial class CiiInvoiceParser
             extensions.GrossPriceAllowances.Add(ReadAllowanceCharge(allowance, documentLevel: false));
         }
 
+        /* The prices with a price type, for example the old and the new price (ZUGFeRD 2.6). */
+        foreach (var (name, isGross) in new[]
+                 {
+                     (Ram + "GrossPriceProductTradePrice", true),
+                     (Ram + "NetPriceProductTradePrice", false)
+                 })
+        {
+            foreach (var price in agreement.Els(name).Where(price => price.El(Ram + "TypeCode") is not null))
+            {
+                extensions.TypedPrices.Add(new TypedPrice
+                {
+                    IsGross = isGross,
+                    TypeCode = price.El(Ram + "TypeCode").Text(),
+                    Amount = price.El(Ram + "ChargeAmount").Dec(),
+                    BaseQuantity = ReadQuantity(price.El(Ram + "BasisQuantity"))
+                });
+            }
+        }
+
         bool used = extensions.NetBaseQuantity is not null
                     || extensions.GrossBaseQuantity is not null
-                    || extensions.GrossPriceAllowances.Count > 0;
+                    || extensions.GrossPriceAllowances.Count > 0
+                    || extensions.GrossPriceIncludingVat is not null
+                    || extensions.NetPriceIncludingVat is not null
+                    || extensions.EffectiveNetPrice is not null
+                    || extensions.EffectiveNetBaseQuantity is not null
+                    || extensions.TypedPrices.Count > 0;
 
         return used ? extensions : null;
     }
