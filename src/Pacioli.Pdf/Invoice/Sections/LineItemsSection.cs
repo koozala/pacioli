@@ -2,6 +2,7 @@ using En16931.Model;
 using En16931.Model.Extended;
 using iText.Layout;
 using iText.Layout.Element;
+using iText.Layout.Properties;
 using Pacioli.Language.Resources;
 using System;
 using System.Collections.Generic;
@@ -25,7 +26,13 @@ namespace Pacioli.Pdf.Invoice.Sections
 
         public void Write(Document doc, InvoiceContext context)
         {
-            Table tab = new Table(8).SetWidth(context.FullWidth);
+            /*
+             * The description gets the most room; the numbers need little. The description
+             * must hold a long number without a break, for example a metering point ID of
+             * 33 digits.
+             */
+            Table tab = new Table(UnitValue.CreatePercentArray(new float[] { 7, 38, 8, 9, 9, 9, 8, 12 }))
+                .SetWidth(context.FullWidth);
             tab.AddHeaderCell(new ItemCell($"{Resources.pos}"));
             tab.AddHeaderCell(new ItemCell($"{Resources.description}"));
             tab.AddHeaderCell(new ItemCell($"{Resources.tax}"));
@@ -42,7 +49,7 @@ namespace Pacioli.Pdf.Invoice.Sections
 
                 lineCount++;
                 tab.AddCell(new ItemCell($"{line.Id ?? $"({lineCount})"}"));
-                tab.AddCell(new ItemCell(BuildDescription(line)));
+                tab.AddCell(BuildDescription(line, context));
                 /* Since ZUGFeRD 2.6 a line of EXTENDED (for example a group) can be without tax. */
                 string rate = line.Vat.Rate.HasValue ? $"{line.Vat.Rate.Value:0.00}%" : string.Empty;
                 tab.AddCell(new ItemCell(
@@ -85,56 +92,51 @@ namespace Pacioli.Pdf.Invoice.Sections
             return $"{net}\n{gross}";
         }
 
-        /* Builds the text of the description column of one position. */
-        private static string BuildDescription(InvoiceLine line)
+        /*
+         * The description of one position: the name of the article, its description, and
+         * the details. Each detail is one line. The order of the details:
+         *
+         *   1. the numbers of the article (seller, buyer, standard, classification, serial),
+         *   2. the data of the article (origin, attributes, articles of a set),
+         *   3. the dates (delivery, billing period),
+         *   4. the references (order, contract, delivery note, quotation, documents,
+         *      preceding invoices) and the account,
+         *   5. the delivery address,
+         *   6. the notes,
+         *   7. the allowances, charges, taxes and prices.
+         *
+         * The unit and a tax that the other columns show already are not repeated.
+         */
+        private static DescriptionCell BuildDescription(InvoiceLine line, InvoiceContext context)
         {
             LineItem item = line.Item;
             InvoiceLineExtensions? extensions = line.Extensions;
             LineItemExtensions? itemExtensions = item.Extensions;
 
             StringBuilder s1 = new StringBuilder();
-            s1.AppendLine(item.Name);
 
-            if (!string.IsNullOrEmpty(item.Description))
+            void Add(string? text)
             {
-                s1.AppendLine(item.Description);
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    s1.AppendLine(text.Trim());
+                }
             }
 
-            if (extensions?.ActualDeliveryDate != null)
-            {
-                s1.AppendLine($"{Resources.deliveryDate}: {extensions.ActualDeliveryDate.Value.ToString("d")}");
-            }
-
+            /* 1. The numbers of the article. */
             if (!string.IsNullOrWhiteSpace(item.SellerIdentifier))
             {
-                s1.AppendLine($"{Resources.sellerAssignedId}: {item.SellerIdentifier}");
+                Add($"{Resources.sellerAssignedId}: {item.SellerIdentifier}");
             }
 
-            if (item.CountryOfOrigin != null)
+            if (!string.IsNullOrWhiteSpace(item.BuyerIdentifier))
             {
-                s1.AppendLine($"{Resources.countryOfOrigin}: {item.CountryOfOrigin}");
+                Add($"{Resources.buyerAssignedId}: {item.BuyerIdentifier}");
             }
 
             if (item.StandardIdentifier != null)
             {
-                s1.AppendLine(
-                    $"{CodeText.Name(CodeLists.IdentifierScheme, item.StandardIdentifier.SchemeId)} {item.StandardIdentifier.Value}");
-            }
-
-            if (line.Period?.StartDate != null && line.Period?.EndDate != null)
-            {
-                s1.AppendLine($"{Resources.billingPeriod}: " +
-                              $"{line.Period.StartDate.Value.ToString("d")} - {line.Period.EndDate.Value.ToString("d")}");
-            }
-
-            if (!string.IsNullOrWhiteSpace(line.InvoicedQuantity?.UnitCode))
-            {
-                s1.AppendLine($"{Resources.unitQuantity}: {line.InvoicedQuantity!.UnitCode.ToUnit()}");
-            }
-
-            foreach (ItemAttribute attribute in item.Attributes)
-            {
-                s1.AppendLine($"{attribute.Name}: {attribute.Value}");
+                Add($"{ShortSchemeName(item.StandardIdentifier.SchemeId)}: {item.StandardIdentifier.Value}");
             }
 
             /* The classification of the article, for example a tariff number. */
@@ -149,13 +151,11 @@ namespace Pacioli.Pdf.Invoice.Sections
                 /* A customs tariff number (scheme "HS", UNTDID 7143) has the class name as its
                  * label, for example "Zolltarifnummer" or the name of the goods.
                  * Without a class name, the label is the fixed text "Zolltarifnr.". */
-                string text = string.Equals(classification.SchemeId, "HS", StringComparison.OrdinalIgnoreCase)
+                Add(string.Equals(classification.SchemeId, "HS", StringComparison.OrdinalIgnoreCase)
                     ? $"{(string.IsNullOrWhiteSpace(className) ? Resources.customsTariffNumber : className)}: {classification.Value}"
-                    : CoreText.FormatGroup(className, classification.Value);
-                if (text.Length > 0)
-                {
-                    s1.AppendLine(text);
-                }
+                    : string.IsNullOrWhiteSpace(className)
+                        ? classification.Value
+                        : $"{className}: {classification.Value}");
             }
 
             /* The serial number of the article. */
@@ -164,8 +164,19 @@ namespace Pacioli.Pdf.Invoice.Sections
                 string text = CoreText.FormatGroup(instance.SerialId, instance.BatchId);
                 if (text.Length > 0)
                 {
-                    s1.AppendLine($"{Resources.Seriennummer}: {text}");
+                    Add($"{Resources.Seriennummer}: {text}");
                 }
+            }
+
+            /* 2. The data of the article. */
+            if (item.CountryOfOrigin != null)
+            {
+                Add($"{Resources.countryOfOrigin}: {item.CountryOfOrigin}");
+            }
+
+            foreach (ItemAttribute attribute in item.Attributes)
+            {
+                Add($"{attribute.Name}: {attribute.Value}");
             }
 
             /* The articles in a set, for example the parts of a bundle. */
@@ -182,42 +193,60 @@ namespace Pacioli.Pdf.Invoice.Sections
 
                 if (text.Length > 0)
                 {
-                    s1.AppendLine($"{Resources.EnthaltenesProdukt}: {text}");
+                    Add($"{Resources.EnthaltenesProdukt}: {text}");
                 }
             }
 
-            foreach (InvoiceNote note in NotesOf(line))
+            /* 3. The dates. */
+            if (extensions?.ActualDeliveryDate != null)
             {
-                s1.AppendLine($"{CodeText.Describe(CodeLists.NoteSubject, note.SubjectCode)} " +
-                              $"{CodeText.Describe(CodeLists.NoteSubject, note.Extensions?.ContentCode)} {note.Text}");
+                Add($"{Resources.deliveryDate}: {extensions.ActualDeliveryDate.Value.ToString("d")}");
             }
 
+            if (line.Period?.StartDate != null && line.Period?.EndDate != null)
+            {
+                Add($"{Resources.billingPeriod}: " +
+                    $"{line.Period.StartDate.Value.ToString("d")} - {line.Period.EndDate.Value.ToString("d")}");
+            }
+
+            /* 4. The references and the account. */
             CoreText.AppendReference(s1, Resources.refOrderDocument, extensions?.PurchaseOrder);
             CoreText.AppendReference(s1, Resources.refContractdocument, extensions?.Contract);
             CoreText.AppendReference(s1, Resources.refDeliveryNote, extensions?.DeliveryNote);
             CoreText.AppendReference(s1, Resources.Angebot, extensions?.Quotation);
-
-            if (extensions?.ShipTo != null)
-            {
-                s1.AppendLine($"{Resources.shipTo}: {CoreText.FormatParty(extensions.ShipTo)}");
-            }
 
             foreach (SupportingDocument document in extensions?.Documents ?? [])
             {
                 CoreText.AppendReference(s1, Resources.ZusaetzlichesDokument, AsReference(document));
             }
 
-            if (!string.IsNullOrWhiteSpace(item.BuyerIdentifier))
+            foreach (PrecedingInvoiceReference reference in extensions?.PrecedingInvoices ?? [])
             {
-                s1.AppendLine($"{Resources.buyerAssignedId}: {item.BuyerIdentifier}");
+                CoreText.AppendReference(s1, Resources.Rechnungsreferenz, CoreText.AsReferencedDocument(reference));
             }
 
             if (line.BuyerAccountingReference != null || extensions?.AccountingAccountTypeCode != null)
             {
-                s1.AppendLine($"{Resources.account}: {line.BuyerAccountingReference} " +
-                              $"{extensions?.AccountingAccountTypeCode}");
+                Add($"{Resources.account}: " +
+                    CoreText.FormatGroup(line.BuyerAccountingReference, extensions?.AccountingAccountTypeCode));
             }
 
+            /* 5. The delivery address, in one line. */
+            if (extensions?.ShipTo != null)
+            {
+                Add($"{Resources.shipTo}: {OneLine(CoreText.FormatParty(extensions.ShipTo))}");
+            }
+
+            /* 6. The notes. */
+            foreach (InvoiceNote note in NotesOf(line))
+            {
+                Add(CoreText.FormatGroup(
+                    CodeText.Describe(CodeLists.NoteSubject, note.SubjectCode),
+                    CodeText.Describe(CodeLists.NoteSubject, note.Extensions?.ContentCode),
+                    note.Text));
+            }
+
+            /* 7. The allowances, charges, taxes and prices. */
             foreach (AllowanceCharge charge in line.Allowances.Concat(line.Charges))
             {
                 CoreText.AppendAllowanceCharge(s1, charge);
@@ -225,7 +254,10 @@ namespace Pacioli.Pdf.Invoice.Sections
 
             foreach (TaxDetail tax in extensions?.Tax ?? [])
             {
-                s1.Append(CoreText.FormatTax(tax));
+                if (!IsShownInTaxColumn(tax, line))
+                {
+                    s1.Append(CoreText.FormatTax(tax));
+                }
             }
 
             foreach (AllowanceCharge charge in line.Price.Extensions?.GrossPriceAllowances ?? [])
@@ -235,13 +267,43 @@ namespace Pacioli.Pdf.Invoice.Sections
 
             AppendPriceExtensions(s1, line.Price.Extensions);
 
-            foreach (PrecedingInvoiceReference reference in extensions?.PrecedingInvoices ?? [])
-            {
-                CoreText.AppendReference(s1, Resources.Rechnungsreferenz, CoreText.AsReferencedDocument(reference));
-            }
-
-            return s1.ToString();
+            return new DescriptionCell(context.Bold, item.Name, item.Description, s1.ToString().TrimEnd());
         }
+
+        /*
+         * True if the tax of the position has no data apart from the rate, the type and the
+         * category, and these agree with the tax column. Then a detail line only repeats it.
+         */
+        private static bool IsShownInTaxColumn(TaxDetail tax, InvoiceLine line) =>
+            tax.CalculatedAmount == null
+            && tax.BasisAmount == null
+            && tax.LineTotalBasisAmount == null
+            && tax.AllowanceChargeBasisAmount == null
+            && string.IsNullOrWhiteSpace(tax.ExemptionReason)
+            && string.IsNullOrWhiteSpace(tax.ExemptionReasonCode)
+            && tax.TaxPointDate == null
+            && tax.GrandTotalAmount == null
+            && tax.RatePercent == line.Vat.Rate
+            && string.Equals(tax.CategoryCode, line.Vat.CategoryCode, StringComparison.OrdinalIgnoreCase)
+            && ReferenceEquals(tax, line.Extensions?.Tax.FirstOrDefault());
+
+        /*
+         * The short name of an identifier scheme: "GTIN" for "GTIN - Global Trade Item
+         * Number" or "GTIN (Global Trade Item Number)". A name without such a part stays
+         * as it is.
+         */
+        private static string ShortSchemeName(string? schemeId)
+        {
+            string name = CodeText.Name(CodeLists.IdentifierScheme, schemeId);
+            int dash = name.IndexOf(" - ", StringComparison.Ordinal);
+            int bracket = name.IndexOf(" (", StringComparison.Ordinal);
+            int cut = new[] { dash, bracket }.Where(index => index > 0).DefaultIfEmpty(-1).Min();
+            return cut > 0 ? name[..cut] : name;
+        }
+
+        /* The lines of a text, joined with commas. */
+        private static string OneLine(string text) =>
+            string.Join(", ", text.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries));
 
         /*
          * The prices of ZUGFeRD 2.6 (Factur-X 1.10.0) that the price columns do not show:

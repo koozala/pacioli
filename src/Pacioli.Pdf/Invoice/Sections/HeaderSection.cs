@@ -26,15 +26,27 @@ namespace Pacioli.Pdf.Invoice.Sections
 
             // Überschrift
 
-            string? title = invoice.Extensions?.Title;
-            if (!string.IsNullOrWhiteSpace(title))
-            {
-                doc.Add(new Paragraph($"{title}")
-                    .SetTextAlignment(TextAlignment.CENTER).SetFontSize(14).SetFont(context.Bold).SetMarginTop(10.0f));
-            }
+            /*
+             * The heading is the type of the document in the language of Pacioli. The title
+             * of the document (for example "KOSTENRECHNUNG") comes in the language of the
+             * issuer; it stands below the heading as a smaller line. A title that only
+             * repeats the type (for example "RECHNUNG") is left out, thus the word stands
+             * only once, in the selected language. Without a known type, the title is the
+             * heading.
+             */
+            string typeName = TypeCodeMapping.Map(invoice.InvoiceTypeCode);
+            string? title = invoice.Extensions?.Title?.Trim();
+            bool showTitle = !string.IsNullOrEmpty(title) && !DocumentTitle.RepeatsTheType(title, invoice.InvoiceTypeCode);
 
-            doc.Add(new Paragraph($"{TypeCodeMapping.Map(invoice.InvoiceTypeCode)}")
-                .SetTextAlignment(TextAlignment.CENTER).SetFontSize(12).SetFont(context.Bold).SetMarginTop(10.0f));
+            string heading = typeName.Length > 0 ? typeName : (showTitle ? title! : string.Empty);
+            doc.Add(new Paragraph(heading)
+                .SetTextAlignment(TextAlignment.CENTER).SetFontSize(14).SetFont(context.Bold).SetMarginTop(10.0f));
+
+            if (showTitle && typeName.Length > 0)
+            {
+                doc.Add(new Paragraph(title)
+                    .SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetMarginTop(0));
+            }
 
             // Datum usw.
 

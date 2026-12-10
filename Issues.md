@@ -217,6 +217,50 @@ Mustang (`main`, 2026-12-04) still uses `ZF_250`.
    zeigen".
 4. **Release notes.** Not written. The released version is not visible in git.
 
+## Layout of the position text
+
+The description column of the line table showed all data of a position in one plain
+text of 10 pt: the name, the numbers, the references and the address had the same weight,
+and some data was repeated.
+
+### Done
+
+1. **Hierarchy.** `DescriptionCell` (in `ItemCell.cs`): the name of the article in bold,
+   the description in normal text, the other data in 8.5 pt dark gray.
+2. **No repetition.** The line "Unit" is removed (the column "Amount" shows the unit).
+   The tax line is shown only if it holds more than the tax column (amount, basis,
+   exemption reason, date, amount including VAT, or another rate or category).
+3. **Shorter lines.** The name of an identifier scheme is short ("GTIN: 0000876543212"
+   in place of "GTIN - Global Trade Item Number" on two lines). The classification has a
+   colon ("UNSPSC: 98765432109"). The delivery address is one line. References and
+   allowances have no double spaces (`CoreText.AppendReference`, `AppendAllowanceCharge`;
+   also used in the header of the document).
+4. **Order.** Numbers of the article, data of the article, dates, references and account,
+   delivery address, notes, allowances, charges, taxes and prices.
+5. **Column widths.** 7, 38, 8, 9, 9, 9, 8 and 12 % (before: automatic widths). The
+   description holds a metering point ID of 33 digits without a break (X11). The headers
+   of the price columns break into two or three lines.
+6. **Position on one page.** `DescriptionCell` keeps its row together: a position moves to
+   the next page and is not divided, if it is not longer than a page (X05_06).
+
+7. **Title only once.** `HeaderSection` showed the title of the XML (`ExchangedDocument/Name`,
+   for example "RECHNUNG") and below it the type of the document in the selected
+   language ("Invoice"). Now a title that only repeats the type is left out: "RECHNUNG",
+   "INVOICE", "FACTURE", or the German or English name of the type code (case and signs
+   do not count). The type is the heading (14 pt bold). A title with more content, for
+   example "KOSTENRECHNUNG" or "Nebenkostenabrechnung", stands below it as a smaller line
+   (10 pt). Without a known type code, the title is the heading. The visibility test of
+   `Pacioli.CLI.Test` excludes these titles (`XmlValueExclusions`, NotRendered). Renderer
+   and test use the same rule (`Pacioli.Pdf.Invoice.DocumentTitle`).
+
+### Open
+
+1. **Sub-positions.** A sub-position (BT-X-304, parent line) is not indented, because the
+   model does not hold the parent line. Add `ParentLineId` to the model to indent them.
+2. **Resource `unitQuantity`.** Not used any more by the PDF; examine if other code uses it.
+3. **Other tables.** The tables of the tax sums and of the allowances and charges have
+   other font sizes and paddings than the line table.
+
 ## Load of documents in the background
 
 The main window stopped while a document loaded, and for a drop of many files it did not

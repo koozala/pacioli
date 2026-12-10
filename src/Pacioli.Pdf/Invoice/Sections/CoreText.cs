@@ -84,26 +84,22 @@ namespace Pacioli.Pdf.Invoice.Sections
                 return;
             }
 
-            string pos = document.LineId == null ? string.Empty : $" ({document.LineId})";
-            string t = $"{caption}: {document.Reference} {pos}";
+            string? pos = document.LineId == null ? null : $"({document.LineId})";
 
-            if (document.IssueDate != null)
-            {
-                t += $" {document.IssueDate.Value.ToString("d")}";
-            }
-
-            sb.AppendLine(t);
+            sb.AppendLine($"{caption}: " +
+                          FormatGroup(document.Reference, pos, document.IssueDate?.ToString("d")));
         }
 
         /* One line for an allowance or a charge. */
         public static void AppendAllowanceCharge(StringBuilder sb, AllowanceCharge charge)
         {
             string zuschlag = charge.IsCharge ? Resources.Zuschlag : Resources.Abschlag;
-            sb.AppendLine(
-                $"{zuschlag}: {Fmt.ToStringWithUnit(charge.Percentage, "0.0", "%")} " +
-                $"{Fmt.ToString(charge.Amount, "#,#0.00")} " +
-                $"{Fmt.ToStringWithName($"{Resources.basis}:", charge.BaseAmount, "#,#0.00")} {charge.Reason}" +
-                $"{Fmt.ToStringWithName($" {Resources.inklUSt}:", charge.Extensions?.AmountIncludingVat, "#,#0.00")}");
+            sb.AppendLine($"{zuschlag}: " + FormatGroup(
+                Fmt.ToStringWithUnit(charge.Percentage, "0.0", "%").Trim(),
+                Fmt.ToString(charge.Amount, "#,#0.00").Trim(),
+                Fmt.ToStringWithName($"{Resources.basis}:", charge.BaseAmount, "#,#0.00").Trim(),
+                charge.Reason?.Trim(),
+                Fmt.ToStringWithName($"{Resources.inklUSt}:", charge.Extensions?.AmountIncludingVat, "#,#0.00").Trim()));
         }
 
         /*

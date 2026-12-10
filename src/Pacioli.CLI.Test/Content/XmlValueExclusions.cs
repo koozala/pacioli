@@ -74,6 +74,11 @@ namespace Pacioli.CLI.Test.Content
                 ExclusionKind.NotRendered,
                 "The ID of the business process."),
 
+            new("/ExchangedDocument/Name", ExclusionKind.NotRendered,
+                "A title that only says \"invoice\", for example \"RECHNUNG\". The page shows the " +
+                "type of the document in the selected language in its place (DocumentTitle).",
+                value => Pacioli.Pdf.Invoice.DocumentTitle.RepeatsAnyType(value)),
+
             /*
              * The names below belong to UBL. The two syntaxes give the same business term
              * a different name, thus a CII entry above does not apply to a UBL document.
