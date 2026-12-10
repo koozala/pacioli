@@ -19,6 +19,8 @@ namespace Pacioli.WindowsApp.Controls
         private static readonly Color TextContentColor = Color.Black;
         private static readonly Color PunctuationColor = Color.Black;
         private const float ContentFontSizeIncrease = 2f;
+        private const string LineBreakMark = " ↵ ";
+        private static readonly string[] LineBreaks = { "\r\n", "\r", "\n" };
 
         /* The font of the names and the attributes, and the larger bold font of a content. */
         private readonly Font _nameFont;
@@ -230,7 +232,7 @@ namespace Pacioli.WindowsApp.Controls
                 if (!string.IsNullOrWhiteSpace(childNode.InnerText) && childNode.ChildNodes.Count == 0)
                 {
                     segments ??= new List<XmlTextSegment>();
-                    segments.Add(new XmlTextSegment($" {childNode.InnerText}", TextContentColor, true));
+                    AddTextContent(segments, childNode.InnerText);
 
                     if (xmlNode.Attributes != null)
                     {
@@ -246,6 +248,25 @@ namespace Pacioli.WindowsApp.Controls
             }
 
             return segments;
+        }
+
+        /*
+         * A node of the tree view has the height of one line. A text with line breaks was
+         * drawn on more lines, and the nodes below covered these lines. Thus the text
+         * stays on one line, and a grey mark shows each line break.
+         */
+        private static void AddTextContent(List<XmlTextSegment> segments, string text)
+        {
+            string[] lines = text.Split(LineBreaks, StringSplitOptions.None);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (i > 0)
+                {
+                    segments.Add(new XmlTextSegment(LineBreakMark, ElementNameColor, false));
+                }
+                string line = lines[i].Replace('\t', ' ');
+                segments.Add(new XmlTextSegment(i == 0 ? $" {line}" : line, TextContentColor, true));
+            }
         }
 
         private string? GetTextContent(XmlNode xmlNode)
