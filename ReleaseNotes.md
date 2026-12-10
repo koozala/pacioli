@@ -1,5 +1,16 @@
 # Pacioli RELEASE NOTES
 
+## 1.41.0 (10.12.2026)
+- Validation according to ZUGFeRD 2.6 (Factur-X 1.10.0). The rules and XSD files of version 2.6 replace those of version 2.5. Elements that the profile does not use give notices
+- EXTENDED profile: the program reads and shows more data, for example the applied price without price type, the old and new prices, the effective net price, the amounts including VAT, more than one preceding invoice per line, the payer, the role of a party and the reference of the invoice issuer
+- Code lists of version 18, with the new list of price types
+- The findings show explanations also for the rules BR-IG, BR-IP, the new EXTENDED rules and the notices for elements that are not used
+- PDF: the article name is bold. Its details are in a smaller grey font below the name, in a fixed order and without repetitions
+- PDF: the description column is wider, and each position stays on one page
+- PDF: the heading shows the document type in the selected language. A specific document title shows as a smaller line below it. A title that only repeats the type does not show
+- PDF: a line without tax does not show a single "%". The class name is the label of a customs tariff number
+- XML view: a text with line breaks stays on one line. A grey mark shows each line break. Before, the text covered the nodes below it
+
 ## 1.40.0 (29.11.2026)
 - The start screen has a button "Open file…"
 - Tab of an invalid document: a red solid circle before the name, not a cross
