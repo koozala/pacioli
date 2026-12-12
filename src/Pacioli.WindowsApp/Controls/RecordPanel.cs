@@ -582,13 +582,74 @@ namespace Pacioli.WindowsApp.Controls
             return string.IsNullOrWhiteSpace(name) ? Resources.Anlage : name;
         }
 
-        private void AttachmentLink_Clicked(object? sender, LinkLabelLinkClickedEventArgs e)
+        /*
+         * Writes the attachment to the download folder, and opens it.
+         *
+         * Before the application opens the file, it makes two checks:
+         * 1. EN 16931 permits six media types only (BT-125-1). A file of a different type
+         *    can be a program.
+         * 2. Microsoft Defender examines the file.
+         * If a check fails, the user decides if the application opens the file. The file
+         * stays in the download folder in each case.
+         */
+        private async void AttachmentLink_Clicked(object? sender, LinkLabelLinkClickedEventArgs e)
         {
-            var att = (AttachmentDescriptor)((LinkLabel)sender!).Tag!;
+            var link = (LinkLabel)sender!;
+            var att = (AttachmentDescriptor)link.Tag!;
+
+            /* A second click during the scan must not start a second scan. */
+            link.Enabled = false;
+            UseWaitCursor = true;
 
             try
             {
                 string path = AttachmentStore.Save(att);
+                string fileName = Path.GetFileName(path);
+
+                if (!att.HasPermittedMimeType)
+                {
+                    string type = AttachmentDescriptor.NormalizeMimeType(att.MimeType);
+                    string message = string.Format(
+                        Resources.AnlageTypNichtZulaessig,
+                        type.Length > 0 ? type : Resources.MedientypFehlt,
+                        path);
+
+                    if (!AskToOpen(message))
+                    {
+                        return;
+                    }
+                }
+
+                ScanResult scan = await DefenderScanner.ScanAsync(path);
+
+                switch (scan.Outcome)
+                {
+                    case ScanOutcome.Clean:
+                        break;
+
+                    case ScanOutcome.ThreatFound:
+                        string threat = scan.Detail.Length > 0 ? scan.Detail : Resources.BedrohungOhneName;
+                        if (!AskToOpen(string.Format(Resources.AnlageBedrohung, fileName, threat, path)))
+                        {
+                            return;
+                        }
+                        break;
+
+                    case ScanOutcome.Removed:
+                        /* There is no file, thus there is nothing to open. */
+                        MessageBox.Show(
+                            string.Format(Resources.AnlageEntfernt, fileName),
+                            Resources.invoice, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+
+                    default:
+                        if (!AskToOpen(string.Format(Resources.AnlagePruefungFehlgeschlagen, fileName, scan.Detail, path)))
+                        {
+                            return;
+                        }
+                        break;
+                }
+
                 AttachmentStore.Open(path);
             }
             catch (Exception ex)
@@ -598,6 +659,19 @@ namespace Pacioli.WindowsApp.Controls
                     $"{Resources.AnlageNichtGeoeffnet}{Environment.NewLine}{Environment.NewLine}{ex.Message}",
                     Resources.invoice, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+            finally
+            {
+                UseWaitCursor = false;
+                link.Enabled = true;
+            }
+        }
+
+        /* Asks the user if the application opens the attachment. The safe answer "No" is the default. */
+        private static bool AskToOpen(string message)
+        {
+            return MessageBox.Show(
+                message, Resources.invoice, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2) == DialogResult.Yes;
         }
 
         private void UpdateImage()

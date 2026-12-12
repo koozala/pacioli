@@ -149,7 +149,88 @@ namespace Pacioli.Language.Resources {
                 return ResourceManager.GetString("AnlageNichtGeoeffnet", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Anlage hat den Medientyp &quot;{0}&quot;. EN 16931 lässt diesen Typ für Anlagen nicht zu. [...].
+        /// </summary>
+        public static string AnlageTypNichtZulaessig {
+            get {
+                return ResourceManager.GetString("AnlageTypNichtZulaessig", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Microsoft Defender hat in der Anlage &quot;{0}&quot; eine Bedrohung gefunden: {1} [...].
+        /// </summary>
+        public static string AnlageBedrohung {
+            get {
+                return ResourceManager.GetString("AnlageBedrohung", resourceCulture);
+            }
+        }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Microsoft Defender kann die Anlage &quot;{0}&quot; nicht prüfen. [...].
+        /// </summary>
+        public static string AnlagePruefungFehlgeschlagen {
+            get {
+                return ResourceManager.GetString("AnlagePruefungFehlgeschlagen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Microsoft Defender hat die Anlage &quot;{0}&quot; entfernt. [...].
+        /// </summary>
+        public static string AnlageEntfernt {
+            get {
+                return ResourceManager.GetString("AnlageEntfernt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ohne Namen.
+        /// </summary>
+        public static string BedrohungOhneName {
+            get {
+                return ResourceManager.GetString("BedrohungOhneName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Microsoft Defender ist nicht installiert oder nicht verfügbar..
+        /// </summary>
+        public static string DefenderNichtGefunden {
+            get {
+                return ResourceManager.GetString("DefenderNichtGefunden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Prüfung war nach {0} Sekunden nicht beendet..
+        /// </summary>
+        public static string DefenderZeitueberschreitung {
+            get {
+                return ResourceManager.GetString("DefenderZeitueberschreitung", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Prüfung ist mit dem Fehlercode {0} fehlgeschlagen..
+        /// </summary>
+        public static string DefenderFehlercode {
+            get {
+                return ResourceManager.GetString("DefenderFehlercode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to nicht angegeben.
+        /// </summary>
+        public static string MedientypFehlt {
+            get {
+                return ResourceManager.GetString("MedientypFehlt", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Anteil.
         /// </summary>

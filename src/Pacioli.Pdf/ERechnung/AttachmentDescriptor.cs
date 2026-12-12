@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using En16931.Codes;
 
 namespace Pacioli.Pdf.ERechnung
 {
@@ -39,5 +40,43 @@ namespace Pacioli.Pdf.ERechnung
 
         /* The media type, for example "application/pdf". */
         public string? MimeType { get; set; }
+
+        /*
+         * Tells if EN 16931 permits the media type of the attachment (BT-125-1).
+         *
+         * The specification permits six types only: PDF, PNG, JPEG, CSV, XLSX and ODS.
+         * An attachment without a media type does not agree with the specification.
+         */
+        public bool HasPermittedMimeType => IsPermittedMimeType(MimeType);
+
+        /*
+         * Tells if EN 16931 permits a media type for an attachment.
+         *
+         * The comparison ignores the case of the letters and parameters such as
+         * "; charset=utf-8", because RFC 2045 permits them.
+         */
+        public static bool IsPermittedMimeType(string? mimeType)
+        {
+            string normalized = NormalizeMimeType(mimeType);
+            return normalized.Length > 0 && CodeLists.MimeCode.Contains(normalized);
+        }
+
+        /* The media type without parameters, in lower case. Empty if there is no type. */
+        public static string NormalizeMimeType(string? mimeType)
+        {
+            if (string.IsNullOrWhiteSpace(mimeType))
+            {
+                return string.Empty;
+            }
+
+            string value = mimeType!;
+            int separator = value.IndexOf(';');
+            if (separator >= 0)
+            {
+                value = value.Substring(0, separator);
+            }
+
+            return value.Trim().ToLowerInvariant();
+        }
     }
 }

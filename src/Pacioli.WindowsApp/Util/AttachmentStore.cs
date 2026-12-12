@@ -9,6 +9,9 @@ namespace Pacioli.WindowsApp.Util
      * Writes an attachment of an invoice to the download folder of the user, and opens
      * it with the program for its file type.
      *
+     * The class writes each attachment that has content. It opens only an attachment
+     * with a media type that EN 16931 permits (BT-125-1).
+     *
      * An invoice can hold a document as a reference only, without the data of the file.
      * Such an attachment has no content, and this class cannot write it. The caller must
      * test HasContent before it calls Save.
@@ -91,7 +94,13 @@ namespace Pacioli.WindowsApp.Util
             return target;
         }
 
-        /* Opens a file with the program for its file type. */
+        /*
+         * Opens a file with the program for its file type.
+         *
+         * The caller must test AttachmentDescriptor.HasPermittedMimeType before it calls
+         * this method. EN 16931 permits six media types only. A file of a different type
+         * can be a program, thus the application does not open it.
+         */
         public static void Open(string path)
         {
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
@@ -114,18 +123,44 @@ namespace Pacioli.WindowsApp.Util
                 name = Resources.Anlage;
             }
 
-            if (Path.GetExtension(name).Length == 0)
+            string extension = Path.GetExtension(name);
+
+            if (extension.Length == 0)
             {
+                name += ExtensionFor(attachment.MimeType);
+            }
+            else if (attachment.HasPermittedMimeType && !ExtensionFits(extension, attachment.MimeType))
+            {
+                /*
+                 * Windows selects the program from the ending of the name, and not from
+                 * the media type. A file "Rechnung.exe" with the type "application/pdf"
+                 * thus starts a program. The method adds the correct ending, then the
+                 * file opens as the type that the invoice gives: "Rechnung.exe.pdf".
+                 */
                 name += ExtensionFor(attachment.MimeType);
             }
 
             return name;
         }
 
+        /* Tells if the ending of a file name agrees with the media type. */
+        private static bool ExtensionFits(string extension, string? mimeType)
+        {
+            string expected = ExtensionFor(mimeType);
+            string actual = extension.ToLowerInvariant();
+
+            if (actual == expected)
+            {
+                return true;
+            }
+
+            return expected == ".jpg" && (actual == ".jpeg" || actual == ".jpe" || actual == ".jfif");
+        }
+
         /* The usual ending of a file of this media type. */
         public static string ExtensionFor(string? mimeType)
         {
-            switch (mimeType?.Trim().ToLowerInvariant())
+            switch (AttachmentDescriptor.NormalizeMimeType(mimeType))
             {
                 case "application/pdf":
                     return ".pdf";

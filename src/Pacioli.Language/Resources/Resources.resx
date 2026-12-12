@@ -1166,4 +1166,52 @@ Mehr Informationen im Internet: https://github.com/koozala/pacioli</value>
   <data name="ReferenzRechnungssteller" xml:space="preserve">
     <value>Referenz des Rechnungsstellers</value>
   </data>
+  <data name="AnlageTypNichtZulaessig" xml:space="preserve">
+    <value>Die Anlage hat den Medientyp "{0}". EN 16931 lässt diesen Typ für Anlagen nicht zu. Eine solche Datei kann ein Programm sein.
+
+Zulässig sind PDF, PNG, JPEG, CSV, XLSX und ODS.
+
+Die Datei ist gespeichert unter:
+{1}
+
+Wollen Sie die Anlage trotzdem öffnen?</value>
+  </data>
+  <data name="MedientypFehlt" xml:space="preserve">
+    <value>nicht angegeben</value>
+  </data>
+  <data name="AnlageBedrohung" xml:space="preserve">
+    <value>Microsoft Defender hat in der Anlage "{0}" eine Bedrohung gefunden: {1}
+
+Wenn Sie die Datei öffnen, kann sie Ihren Computer beschädigen.
+
+Die Datei ist gespeichert unter:
+{2}
+
+Wollen Sie die Anlage trotzdem öffnen?</value>
+  </data>
+  <data name="AnlagePruefungFehlgeschlagen" xml:space="preserve">
+    <value>Microsoft Defender kann die Anlage "{0}" nicht prüfen.
+
+Grund: {1}
+
+Die Datei ist gespeichert unter:
+{2}
+
+Wollen Sie die Anlage ohne Prüfung öffnen?</value>
+  </data>
+  <data name="AnlageEntfernt" xml:space="preserve">
+    <value>Microsoft Defender hat die Anlage "{0}" entfernt. Darum kann Pacioli die Anlage nicht öffnen.</value>
+  </data>
+  <data name="BedrohungOhneName" xml:space="preserve">
+    <value>ohne Namen</value>
+  </data>
+  <data name="DefenderNichtGefunden" xml:space="preserve">
+    <value>Microsoft Defender ist nicht installiert oder nicht verfügbar.</value>
+  </data>
+  <data name="DefenderZeitueberschreitung" xml:space="preserve">
+    <value>Die Prüfung war nach {0} Sekunden nicht beendet.</value>
+  </data>
+  <data name="DefenderFehlercode" xml:space="preserve">
+    <value>Die Prüfung ist mit dem Fehlercode {0} fehlgeschlagen.</value>
+  </data>
 </root>

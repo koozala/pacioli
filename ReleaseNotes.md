@@ -1,5 +1,11 @@
 # Pacioli RELEASE NOTES
 
+## 1.42.0 (12.12.2026)
+- Attachments: Microsoft Defender examines each attachment before the program opens it. If Defender finds a threat or cannot examine the file, the program asks you before it opens the file. If Defender removes the file, the program tells you
+- Attachments: EN 16931 permits six file types only (PDF, PNG, JPEG, CSV, XLSX, ODS). For an attachment of a different type, or without a type, the program shows a warning and asks you before it opens the file. Such a file can be a program
+- Attachments: if the file name has an ending that does not agree with a permitted type, the program adds the correct ending, for example "Rechnung.exe.pdf". Thus Windows opens the file as the type that the invoice gives
+- The program always saves the attachment in the download folder, also if you do not open it
+
 ## 1.41.0 (10.12.2026)
 - Validation according to ZUGFeRD 2.6 (Factur-X 1.10.0). The rules and XSD files of version 2.6 replace those of version 2.5. Elements that the profile does not use give notices
 - EXTENDED profile: the program reads and shows more data, for example the applied price without price type, the old and new prices, the effective net price, the amounts including VAT, more than one preceding invoice per line, the payer, the role of a party and the reference of the invoice issuer

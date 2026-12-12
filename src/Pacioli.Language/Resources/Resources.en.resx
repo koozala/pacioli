@@ -1166,4 +1166,52 @@ More information on the Internet: https://github.com/koozala/pacioli</value>
   <data name="ReferenzRechnungssteller" xml:space="preserve">
     <value>Reference of the invoice issuer</value>
   </data>
+  <data name="AnlageTypNichtZulaessig" xml:space="preserve">
+    <value>The attachment has the media type "{0}". EN 16931 does not permit this type for attachments. Such a file can be a program.
+
+The permitted types are PDF, PNG, JPEG, CSV, XLSX and ODS.
+
+The file is saved here:
+{1}
+
+Do you want to open the attachment?</value>
+  </data>
+  <data name="MedientypFehlt" xml:space="preserve">
+    <value>not given</value>
+  </data>
+  <data name="AnlageBedrohung" xml:space="preserve">
+    <value>Microsoft Defender found a threat in the attachment "{0}": {1}
+
+If you open the file, it can cause damage to your computer.
+
+The file is saved here:
+{2}
+
+Do you want to open the attachment?</value>
+  </data>
+  <data name="AnlagePruefungFehlgeschlagen" xml:space="preserve">
+    <value>Microsoft Defender cannot examine the attachment "{0}".
+
+Reason: {1}
+
+The file is saved here:
+{2}
+
+Do you want to open the attachment without an examination?</value>
+  </data>
+  <data name="AnlageEntfernt" xml:space="preserve">
+    <value>Microsoft Defender removed the attachment "{0}". Thus, Pacioli cannot open the attachment.</value>
+  </data>
+  <data name="BedrohungOhneName" xml:space="preserve">
+    <value>name not given</value>
+  </data>
+  <data name="DefenderNichtGefunden" xml:space="preserve">
+    <value>Microsoft Defender is not installed or not available.</value>
+  </data>
+  <data name="DefenderZeitueberschreitung" xml:space="preserve">
+    <value>The examination did not end in {0} seconds.</value>
+  </data>
+  <data name="DefenderFehlercode" xml:space="preserve">
+    <value>The examination stopped with the error code {0}.</value>
+  </data>
 </root>
