@@ -1,6 +1,7 @@
 ﻿using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 using Pacioli.Preview.ImageGeneration;
+using Pacioli.WindowsApp.Util;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -32,6 +33,7 @@ namespace Pacioli.WindowsApp.Controls
             InitializeComponent();
 
             F_TopLabel.Text = title;
+            RoundedCorners.Apply(F_TitlePanel);
         }
 
         private static Task<CoreWebView2Environment> GetEnvironmentAsync()

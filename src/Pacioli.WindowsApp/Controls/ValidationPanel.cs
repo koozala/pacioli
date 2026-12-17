@@ -1,6 +1,7 @@
 using Pacioli.Language.Resources;
 using Pacioli.Validation;
 using Pacioli.Validation.Rules;
+using Pacioli.WindowsApp.Util;
 using System.Diagnostics;
 using System.Drawing;
 using System.Text;
@@ -102,6 +103,7 @@ namespace Pacioli.WindowsApp.Controls
             summaryLabel.Margin = new Padding(3);
             summaryLabel.ForeColor = Color.White;
             summaryLabel.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            RoundedCorners.Apply(summaryLabel);
 
             var tools = new FlowLayoutPanel
             {

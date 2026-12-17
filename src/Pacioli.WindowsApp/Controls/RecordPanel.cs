@@ -43,6 +43,7 @@ namespace Pacioli.WindowsApp.Controls
 
             InitializeViewArea();
             InitializeValidationButton();
+            InitializeRoundedCorners();
             F_TablePanel.ControlAdded += TablePanel_ControlAdded;
             viewArea.Host(DocumentView.Validation).ControlAdded += TablePanel_ControlAdded;
 
@@ -185,6 +186,24 @@ namespace Pacioli.WindowsApp.Controls
 
             FF_ButtonPanel.Controls.Add(validationButton);
             FF_ButtonPanel.Controls.SetChildIndex(validationButton, FF_ButtonPanel.Controls.GetChildIndex(FF_CloseButton));
+        }
+
+        /*
+         * The boxes get slightly rounded corners. The panels with a border get a small
+         * inset, because their contents would otherwise cover the painted border.
+         */
+        private void InitializeRoundedCorners()
+        {
+            int inset = LogicalToDeviceUnits(RoundedCorners.Inset);
+            F_AttachmentsPanel.Padding = new Padding(inset);
+            F_DragDropPanel.Padding = new Padding(inset);
+
+            RoundedCorners.Apply(F_AttachmentsPanel, border: true);
+            RoundedCorners.Apply(F_DragDropPanel, border: true);
+            RoundedCorners.Apply(FF_ShowXmlButton);
+            RoundedCorners.Apply(FF_CloseButton);
+            RoundedCorners.Apply(validationButton);
+            RoundedCorners.Apply(loadingLabel, border: true);
         }
 
         public TableLayoutPanel FF_TablePanel
@@ -354,7 +373,6 @@ namespace Pacioli.WindowsApp.Controls
             loadingLabel.Font = LoadingFont;
             loadingLabel.ForeColor = SystemColors.GrayText;
             loadingLabel.BackColor = SystemColors.Window;
-            loadingLabel.BorderStyle = BorderStyle.FixedSingle;
             loadingLabel.TextAlign = ContentAlignment.MiddleCenter;
             loadingLabel.Dock = DockStyle.Fill;
             loadingLabel.UseWaitCursor = true;

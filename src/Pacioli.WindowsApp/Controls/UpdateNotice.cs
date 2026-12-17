@@ -33,7 +33,6 @@ namespace Pacioli.WindowsApp.Controls
 
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            BorderStyle = BorderStyle.FixedSingle;
             BackColor = SystemColors.Info;
             ForeColor = SystemColors.InfoText;
             ColumnCount = 1;
@@ -80,6 +79,9 @@ namespace Pacioli.WindowsApp.Controls
             Controls.Add(titleLabel, 0, 0);
             Controls.Add(textLabel, 0, 1);
             Controls.Add(buttons, 0, 2);
+
+            /* The box floats above the other controls, thus it removes its corners. */
+            RoundedCorners.Apply(this, border: true, clip: true);
         }
 
         private string NoticeText => string.Format(Resources.UpdateHinweis, VersionInformation.GetVersion(), check.LatestVersion);
