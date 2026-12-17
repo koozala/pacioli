@@ -224,6 +224,40 @@ namespace Pacioli.Config.Persistence.Test
             Assert.That(new ConfigDb(databasePath).ReadPreferences().ValidateOnOpen, Is.False);
         }
 
+        /*
+         * The table of version 1.42 has no column Theme. The settings of the user must
+         * stay, and the appearance takes its default (light).
+         */
+        [Test]
+        public void ATableWithoutTheThemeColumnKeepsTheSettings()
+        {
+            Execute(databasePath,
+                "CREATE TABLE UserPreferences (User TEXT, Folder TEXT, AttachmentFolder TEXT, Language TEXT, OpenAfterSave BOOLEAN, PerformUpdateCheck BOOLEAN, SendRatingData BOOLEAN, ValidateOnOpen BOOLEAN)");
+            Execute(databasePath,
+                $"INSERT INTO UserPreferences VALUES ('{Environment.UserName}', 'C:\\old', '{folder}', 'en', 0, 0, 0, 0)");
+
+            var db = new ConfigDb(databasePath);
+            var preferences = db.ReadPreferences();
+
+            Assert.That(db.UsedDefaults, Is.False);
+            Assert.That(preferences.DefaultFolder, Is.EqualTo("C:\\old"), "The settings of the user stay.");
+            Assert.That(preferences.ValidateOnOpen, Is.False);
+            Assert.That(preferences.Theme, Is.EqualTo("Light"), "The new column takes its default.");
+        }
+
+        [Test]
+        public void TheThemeComesBackAfterASave()
+        {
+            var db = new ConfigDb(databasePath);
+            var preferences = db.ReadPreferences();
+            Assert.That(preferences.Theme, Is.EqualTo("Light"), "The default is light.");
+
+            preferences.Theme = "Blue";
+            db.SavePreferences(preferences);
+
+            Assert.That(new ConfigDb(databasePath).ReadPreferences().Theme, Is.EqualTo("Blue"));
+        }
+
         static void Execute(string databasePath, string sql)
         {
             using var connection = new SqliteConnection($"Data Source={databasePath}");

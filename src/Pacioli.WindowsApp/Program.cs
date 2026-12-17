@@ -25,6 +25,10 @@ namespace Pacioli.WindowsApp
              * opens. See MainForm.CheckForUpdateAsync.
              */
             ApplicationConfiguration.Initialize();
+
+            /* The appearance must come before the first window. See Theme. */
+            Theme.Initialize(Theme.Parse(new ConfigDb().ReadPreferences().Theme));
+
             Application.Run(new MainForm(args));
         }
     }

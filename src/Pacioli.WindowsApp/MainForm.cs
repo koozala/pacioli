@@ -52,6 +52,7 @@ namespace Pacioli.WindowsApp
         {
             InitializeComponent();
             InitializePacioli();
+            Theme.Apply(this);
 
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Refresh();
@@ -66,6 +67,7 @@ namespace Pacioli.WindowsApp
         {
             InitializeComponent();
             InitializePacioli();
+            Theme.Apply(this);
 
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Refresh();

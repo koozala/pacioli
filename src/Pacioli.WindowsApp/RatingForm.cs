@@ -1,4 +1,5 @@
 ﻿using Pacioli.WindowsApp.Controls.Rating;
+using Pacioli.WindowsApp.Util;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,6 +23,7 @@ namespace Pacioli.WindowsApp
         public RatingForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
 
             panel1.AutoSize = true;
 

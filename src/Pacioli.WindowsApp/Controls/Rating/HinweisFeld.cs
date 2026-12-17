@@ -1,4 +1,5 @@
 ﻿using Pacioli.Language.Resources;
+using Pacioli.WindowsApp.Util;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +17,7 @@ namespace Pacioli.WindowsApp.Controls.Rating
         public HinweisFeld()
         {
             InitializeComponent();
+            flowLayoutPanel1.BackColor = Theme.Colors.FeedbackBar;
             AddDisclaimer();
         }
 
@@ -34,7 +36,7 @@ namespace Pacioli.WindowsApp.Controls.Rating
                 Dock = DockStyle.Right,
                 TextAlign = ContentAlignment.TopRight,
                 Padding = new Padding(0, label1.Margin.Top, 10, 0),
-                ForeColor = Color.DimGray
+                ForeColor = Theme.Colors.FeedbackText
             };
 
             /* The label is not as high as the bar, thus the bar itself gets the color of the panel. */

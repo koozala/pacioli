@@ -1214,4 +1214,22 @@ Wollen Sie die Anlage ohne Prüfung öffnen?</value>
   <data name="DefenderFehlercode" xml:space="preserve">
     <value>Die Prüfung ist mit dem Fehlercode {0} fehlgeschlagen.</value>
   </data>
+  <data name="settingThemeLabel" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="themeSystem" xml:space="preserve">
+    <value>Wie Windows</value>
+  </data>
+  <data name="themeLight" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="themeDark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="themeBlue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="msgThemeRestart" xml:space="preserve">
+    <value>Die neue Darstellung gilt nach einem Neustart von Pacioli. Möchten Sie Pacioli jetzt neu starten?</value>
+  </data>
 </root>

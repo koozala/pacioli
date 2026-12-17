@@ -33,8 +33,8 @@ namespace Pacioli.WindowsApp.Controls
 
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            BackColor = SystemColors.Info;
-            ForeColor = SystemColors.InfoText;
+            BackColor = Theme.Colors.Info;
+            ForeColor = Theme.Colors.InfoText;
             ColumnCount = 1;
             RowCount = 3;
             Anchor = AnchorStyles.Top | AnchorStyles.Right;

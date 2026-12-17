@@ -97,7 +97,7 @@ namespace Pacioli.WindowsApp.Controls
         {
             DoubleBuffered = true;
             ResizeRedraw = true;
-            BackColor = SystemColors.Window;
+            BackColor = Theme.Colors.Content;
 
             logo = SvgImage.FromResource(LogoResourceName);
 
@@ -237,7 +237,7 @@ namespace Pacioli.WindowsApp.Controls
 
             ScreenLayout layout = CalculateLayout();
 
-            TextRenderer.DrawText(e.Graphics, Hint, TextFont, layout.Text, SystemColors.GrayText, TextLayout);
+            TextRenderer.DrawText(e.Graphics, Hint, TextFont, layout.Text, Theme.Colors.SubtleText, TextLayout);
 
             Bitmap? picture = layout.Logo.IsEmpty ? null : logo?.Render(layout.Logo.Width, layout.Logo.Height);
             if (picture != null)
@@ -275,7 +275,7 @@ namespace Pacioli.WindowsApp.Controls
                 Resources.RecentFilesHeading,
                 HeadingFont,
                 new Rectangle(left, top, columnWidth, HeadingFont.Height),
-                SystemColors.GrayText,
+                Theme.Colors.SubtleText,
                 NameLayout);
 
             int y = top + HeadingFont.Height + EntrySpacing;
@@ -291,7 +291,7 @@ namespace Pacioli.WindowsApp.Controls
 
                 if (hover)
                 {
-                    using var brush = new SolidBrush(SystemColors.Control);
+                    using var brush = new SolidBrush(Theme.Colors.Hover);
                     graphics.FillRectangle(brush, bounds);
                 }
 
@@ -300,7 +300,7 @@ namespace Pacioli.WindowsApp.Controls
                     NameOf(path),
                     hover ? HoverNameFont : NameFont,
                     new Rectangle(left, y, columnWidth, NameFont.Height),
-                    SystemColors.HotTrack,
+                    Theme.Colors.Link,
                     NameLayout);
 
                 TextRenderer.DrawText(
@@ -308,7 +308,7 @@ namespace Pacioli.WindowsApp.Controls
                     FolderOf(path),
                     FolderFont,
                     new Rectangle(left, y + NameFont.Height, columnWidth, FolderFont.Height),
-                    SystemColors.GrayText,
+                    Theme.Colors.SubtleText,
                     FolderLayout);
 
                 y += EntryHeight + EntrySpacing;

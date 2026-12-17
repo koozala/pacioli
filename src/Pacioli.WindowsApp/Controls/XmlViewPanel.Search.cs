@@ -1,5 +1,6 @@
 ﻿using Pacioli.Language.Resources;
 using Pacioli.Validation;
+using Pacioli.WindowsApp.Util;
 using System.Drawing;
 using System.Windows.Forms;
 using System.Xml;
@@ -27,7 +28,7 @@ namespace Pacioli.WindowsApp.Controls
         private const int SearchRow = 2;
 
         /* The background of the search box when nothing matches. */
-        private static readonly Color NoMatchColor = Color.MistyRose;
+        private static Color NoMatchColor => Theme.Colors.NoMatch;
 
         private TableLayoutPanel? searchBar;
         private TextBox? searchBox;

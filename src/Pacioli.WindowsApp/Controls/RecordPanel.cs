@@ -194,6 +194,10 @@ namespace Pacioli.WindowsApp.Controls
          */
         private void InitializeRoundedCorners()
         {
+            FF_ShowXmlButton.BackColor = Theme.Colors.XmlButton;
+            FF_CloseButton.BackColor = Theme.Colors.NeutralButton;
+            F_DragDropPanel.BackColor = Theme.Colors.DropZone;
+
             int inset = LogicalToDeviceUnits(RoundedCorners.Inset);
             F_AttachmentsPanel.Padding = new Padding(inset);
             F_DragDropPanel.Padding = new Padding(inset);
@@ -346,7 +350,7 @@ namespace Pacioli.WindowsApp.Controls
             docPanelDerived = new DocViewPanel(Resources.title_Content);
             docPanelOriginal = new DocViewPanel("ZUGFeRD PDF");
             docPanelXml = new XmlViewPanel();
-            docPanelOriginal.FF_TitlePanel.BackColor = Color.Lavender;
+            docPanelOriginal.FF_TitlePanel.BackColor = Theme.Colors.OriginalTitle;
             docPanelDerived.Dock = DockStyle.Fill;
             docPanelOriginal.Dock = DockStyle.Fill;
 
@@ -371,8 +375,8 @@ namespace Pacioli.WindowsApp.Controls
         {
             loadingLabel.Text = Resources.DokumentWirdGeladen;
             loadingLabel.Font = LoadingFont;
-            loadingLabel.ForeColor = SystemColors.GrayText;
-            loadingLabel.BackColor = SystemColors.Window;
+            loadingLabel.ForeColor = Theme.Colors.SubtleText;
+            loadingLabel.BackColor = Theme.Colors.Content;
             loadingLabel.TextAlign = ContentAlignment.MiddleCenter;
             loadingLabel.Dock = DockStyle.Fill;
             loadingLabel.UseWaitCursor = true;

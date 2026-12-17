@@ -1214,4 +1214,22 @@ Do you want to open the attachment without an examination?</value>
   <data name="DefenderFehlercode" xml:space="preserve">
     <value>The examination stopped with the error code {0}.</value>
   </data>
+  <data name="settingThemeLabel" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="themeSystem" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="themeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="themeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="themeBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="msgThemeRestart" xml:space="preserve">
+    <value>The new appearance applies after a restart of Pacioli. Do you want to restart Pacioli now?</value>
+  </data>
 </root>

@@ -21,6 +21,13 @@ namespace Pacioli.Config.Persistence
         /* Validate each document when it opens. The user can switch it off in the settings. */
         public bool ValidateOnOpen { get; set; }
 
+        /*
+         * The appearance of the windows: "System" (the setting of Windows), "Light",
+         * "Dark" or "Blue". The Windows app reads the value at the start. A value that the
+         * app does not know gives "Light".
+         */
+        public string Theme { get; set; }
+
         public static UserPreferences LoadPreferences()
         {
             ConfigDb cdb = new ConfigDb();
@@ -39,6 +46,7 @@ namespace Pacioli.Config.Persistence
             PerformUpdateCheck = true;
             SendRatingData = true;
             ValidateOnOpen = true;
+            Theme = "Light";
         }
 
         /*

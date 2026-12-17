@@ -1,4 +1,5 @@
 ﻿using System;
+using Pacioli.WindowsApp.Util;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,11 +14,11 @@ namespace Pacioli.WindowsApp.Controls
 {
     public partial class XmlViewPanel : UserControl
     {
-        private static readonly Color ElementNameColor = Color.Gray;
-        private static readonly Color AttributeNameColor = Color.FromArgb(255, 0, 0);
-        private static readonly Color AttributeValueColor = Color.FromArgb(0, 0, 255);
-        private static readonly Color TextContentColor = Color.Black;
-        private static readonly Color PunctuationColor = Color.Black;
+        private static Color ElementNameColor => Theme.Colors.XmlElementName;
+        private static Color AttributeNameColor => Theme.Colors.XmlAttributeName;
+        private static Color AttributeValueColor => Theme.Colors.XmlAttributeValue;
+        private static Color TextContentColor => Theme.Colors.XmlText;
+        private static Color PunctuationColor => Theme.Colors.XmlText;
         private const float ContentFontSizeIncrease = 2f;
         private const string LineBreakMark = " ↵ ";
         private static readonly string[] LineBreaks = { "\r\n", "\r", "\n" };

@@ -106,6 +106,24 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Alter Bruttopreis.
+        /// </summary>
+        public static string AlterBruttopreis {
+            get {
+                return ResourceManager.GetString("AlterBruttopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alter Nettopreis.
+        /// </summary>
+        public static string AlterNettopreis {
+            get {
+                return ResourceManager.GetString("AlterNettopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Menge.
         /// </summary>
         public static string amount {
@@ -142,25 +160,14 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Die Anlage kann nicht geöffnet werden..
-        /// </summary>
-        public static string AnlageNichtGeoeffnet {
-            get {
-                return ResourceManager.GetString("AnlageNichtGeoeffnet", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Die Anlage hat den Medientyp &quot;{0}&quot;. EN 16931 lässt diesen Typ für Anlagen nicht zu. [...].
-        /// </summary>
-        public static string AnlageTypNichtZulaessig {
-            get {
-                return ResourceManager.GetString("AnlageTypNichtZulaessig", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Microsoft Defender hat in der Anlage &quot;{0}&quot; eine Bedrohung gefunden: {1} [...].
+        ///   Looks up a localized string similar to Microsoft Defender hat in der Anlage &quot;{0}&quot; eine Bedrohung gefunden: {1}
+        ///
+        ///Wenn Sie die Datei öffnen, kann sie Ihren Computer beschädigen.
+        ///
+        ///Die Datei ist gespeichert unter:
+        ///{2}
+        ///
+        ///Wollen Sie die Anlage trotzdem öffnen?.
         /// </summary>
         public static string AnlageBedrohung {
             get {
@@ -169,16 +176,7 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Microsoft Defender kann die Anlage &quot;{0}&quot; nicht prüfen. [...].
-        /// </summary>
-        public static string AnlagePruefungFehlgeschlagen {
-            get {
-                return ResourceManager.GetString("AnlagePruefungFehlgeschlagen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Microsoft Defender hat die Anlage &quot;{0}&quot; entfernt. [...].
+        ///   Looks up a localized string similar to Microsoft Defender hat die Anlage &quot;{0}&quot; entfernt. Darum kann Pacioli die Anlage nicht öffnen..
         /// </summary>
         public static string AnlageEntfernt {
             get {
@@ -187,50 +185,46 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ohne Namen.
+        ///   Looks up a localized string similar to Die Anlage kann nicht geöffnet werden..
         /// </summary>
-        public static string BedrohungOhneName {
+        public static string AnlageNichtGeoeffnet {
             get {
-                return ResourceManager.GetString("BedrohungOhneName", resourceCulture);
+                return ResourceManager.GetString("AnlageNichtGeoeffnet", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Microsoft Defender ist nicht installiert oder nicht verfügbar..
+        ///   Looks up a localized string similar to Microsoft Defender kann die Anlage &quot;{0}&quot; nicht prüfen.
+        ///
+        ///Grund: {1}
+        ///
+        ///Die Datei ist gespeichert unter:
+        ///{2}
+        ///
+        ///Wollen Sie die Anlage ohne Prüfung öffnen?.
         /// </summary>
-        public static string DefenderNichtGefunden {
+        public static string AnlagePruefungFehlgeschlagen {
             get {
-                return ResourceManager.GetString("DefenderNichtGefunden", resourceCulture);
+                return ResourceManager.GetString("AnlagePruefungFehlgeschlagen", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Die Prüfung war nach {0} Sekunden nicht beendet..
+        ///   Looks up a localized string similar to Die Anlage hat den Medientyp &quot;{0}&quot;. EN 16931 lässt diesen Typ für Anlagen nicht zu. Eine solche Datei kann ein Programm sein.
+        ///
+        ///Zulässig sind PDF, PNG, JPEG, CSV, XLSX und ODS.
+        ///
+        ///Die Datei ist gespeichert unter:
+        ///{1}
+        ///
+        ///Wollen Sie die Anlage trotzdem öffnen?.
         /// </summary>
-        public static string DefenderZeitueberschreitung {
+        public static string AnlageTypNichtZulaessig {
             get {
-                return ResourceManager.GetString("DefenderZeitueberschreitung", resourceCulture);
+                return ResourceManager.GetString("AnlageTypNichtZulaessig", resourceCulture);
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Die Prüfung ist mit dem Fehlercode {0} fehlgeschlagen..
-        /// </summary>
-        public static string DefenderFehlercode {
-            get {
-                return ResourceManager.GetString("DefenderFehlercode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to nicht angegeben.
-        /// </summary>
-        public static string MedientypFehlt {
-            get {
-                return ResourceManager.GetString("MedientypFehlt", resourceCulture);
-            }
-        }
-
         /// <summary>
         ///   Looks up a localized string similar to Anteil.
         /// </summary>
@@ -322,6 +316,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ohne Namen.
+        /// </summary>
+        public static string BedrohungOhneName {
+            get {
+                return ResourceManager.GetString("BedrohungOhneName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bestellnummer.
         /// </summary>
         public static string Bestellnummer {
@@ -345,6 +348,15 @@ namespace Pacioli.Language.Resources {
         public static string billingPeriod {
             get {
                 return ResourceManager.GetString("billingPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bruttopreis.
+        /// </summary>
+        public static string Bruttopreis {
+            get {
+                return ResourceManager.GetString("Bruttopreis", resourceCulture);
             }
         }
         
@@ -484,6 +496,33 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Die Prüfung ist mit dem Fehlercode {0} fehlgeschlagen..
+        /// </summary>
+        public static string DefenderFehlercode {
+            get {
+                return ResourceManager.GetString("DefenderFehlercode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Microsoft Defender ist nicht installiert oder nicht verfügbar..
+        /// </summary>
+        public static string DefenderNichtGefunden {
+            get {
+                return ResourceManager.GetString("DefenderNichtGefunden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Prüfung war nach {0} Sekunden nicht beendet..
+        /// </summary>
+        public static string DefenderZeitueberschreitung {
+            get {
+                return ResourceManager.GetString("DefenderZeitueberschreitung", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lieferdatum.
         /// </summary>
         public static string deliveryDate {
@@ -561,6 +600,15 @@ namespace Pacioli.Language.Resources {
         public static string dueDate {
             get {
                 return ResourceManager.GetString("dueDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Effektiver Nettopreis.
+        /// </summary>
+        public static string EffektiverNettopreis {
+            get {
+                return ResourceManager.GetString("EffektiverNettopreis", resourceCulture);
             }
         }
         
@@ -673,6 +721,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to inkl. USt.
+        /// </summary>
+        public static string inklUSt {
+            get {
+                return ResourceManager.GetString("inklUSt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Rechnung.
         /// </summary>
         public static string invoice {
@@ -741,6 +798,15 @@ namespace Pacioli.Language.Resources {
         public static string LieferungAb {
             get {
                 return ResourceManager.GetString("LieferungAb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to nicht angegeben.
+        /// </summary>
+        public static string MedientypFehlt {
+            get {
+                return ResourceManager.GetString("MedientypFehlt", resourceCulture);
             }
         }
         
@@ -822,6 +888,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Die neue Darstellung gilt nach einem Neustart von Pacioli. Möchten Sie Pacioli jetzt neu starten?.
+        /// </summary>
+        public static string msgThemeRestart {
+            get {
+                return ResourceManager.GetString("msgThemeRestart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Neue Pacioli-Version verfügbar.
         /// </summary>
         public static string msgUpdateAnnounce {
@@ -867,11 +942,38 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nettopreis.
+        /// </summary>
+        public static string Nettopreis {
+            get {
+                return ResourceManager.GetString("Nettopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Einzelpreis (netto).
         /// </summary>
         public static string netUnitPrice {
             get {
                 return ResourceManager.GetString("netUnitPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Bruttopreis.
+        /// </summary>
+        public static string NeuerBruttopreis {
+            get {
+                return ResourceManager.GetString("NeuerBruttopreis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Nettopreis.
+        /// </summary>
+        public static string NeuerNettopreis {
+            get {
+                return ResourceManager.GetString("NeuerNettopreis", resourceCulture);
             }
         }
         
@@ -935,6 +1037,15 @@ namespace Pacioli.Language.Resources {
         public static string payee {
             get {
                 return ResourceManager.GetString("payee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zahler.
+        /// </summary>
+        public static string payer {
+            get {
+                return ResourceManager.GetString("payer", resourceCulture);
             }
         }
         
@@ -1119,6 +1230,15 @@ namespace Pacioli.Language.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Referenz des Rechnungsstellers.
+        /// </summary>
+        public static string ReferenzRechnungssteller {
+            get {
+                return ResourceManager.GetString("ReferenzRechnungssteller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bestellreferenz.
         /// </summary>
         public static string refOrder {
@@ -1151,6 +1271,15 @@ namespace Pacioli.Language.Resources {
         public static string remarks {
             get {
                 return ResourceManager.GetString("remarks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rolle.
+        /// </summary>
+        public static string Rolle {
+            get {
+                return ResourceManager.GetString("Rolle", resourceCulture);
             }
         }
         
@@ -1205,6 +1334,15 @@ namespace Pacioli.Language.Resources {
         public static string Seriennummer {
             get {
                 return ResourceManager.GetString("Seriennummer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung.
+        /// </summary>
+        public static string settingThemeLabel {
+            get {
+                return ResourceManager.GetString("settingThemeLabel", resourceCulture);
             }
         }
         
@@ -1376,6 +1514,42 @@ namespace Pacioli.Language.Resources {
         public static string test {
             get {
                 return ResourceManager.GetString("test", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blau.
+        /// </summary>
+        public static string themeBlue {
+            get {
+                return ResourceManager.GetString("themeBlue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dunkel.
+        /// </summary>
+        public static string themeDark {
+            get {
+                return ResourceManager.GetString("themeDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hell.
+        /// </summary>
+        public static string themeLight {
+            get {
+                return ResourceManager.GetString("themeLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wie Windows.
+        /// </summary>
+        public static string themeSystem {
+            get {
+                return ResourceManager.GetString("themeSystem", resourceCulture);
             }
         }
         
@@ -3176,105 +3350,6 @@ namespace Pacioli.Language.Resources {
         public static string Zuschlag {
             get {
                 return ResourceManager.GetString("Zuschlag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Alter Bruttopreis.
-        /// </summary>
-        public static string AlterBruttopreis {
-            get {
-                return ResourceManager.GetString("AlterBruttopreis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Alter Nettopreis.
-        /// </summary>
-        public static string AlterNettopreis {
-            get {
-                return ResourceManager.GetString("AlterNettopreis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bruttopreis.
-        /// </summary>
-        public static string Bruttopreis {
-            get {
-                return ResourceManager.GetString("Bruttopreis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zahler.
-        /// </summary>
-        public static string payer {
-            get {
-                return ResourceManager.GetString("payer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rolle.
-        /// </summary>
-        public static string Rolle {
-            get {
-                return ResourceManager.GetString("Rolle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Referenz des Rechnungsstellers.
-        /// </summary>
-        public static string ReferenzRechnungssteller {
-            get {
-                return ResourceManager.GetString("ReferenzRechnungssteller", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Effektiver Nettopreis.
-        /// </summary>
-        public static string EffektiverNettopreis {
-            get {
-                return ResourceManager.GetString("EffektiverNettopreis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to inkl. USt.
-        /// </summary>
-        public static string inklUSt {
-            get {
-                return ResourceManager.GetString("inklUSt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Neuer Bruttopreis.
-        /// </summary>
-        public static string NeuerBruttopreis {
-            get {
-                return ResourceManager.GetString("NeuerBruttopreis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Neuer Nettopreis.
-        /// </summary>
-        public static string NeuerNettopreis {
-            get {
-                return ResourceManager.GetString("NeuerNettopreis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nettopreis.
-        /// </summary>
-        public static string Nettopreis {
-            get {
-                return ResourceManager.GetString("Nettopreis", resourceCulture);
             }
         }
     }

@@ -35,7 +35,7 @@ namespace Pacioli.WindowsApp.Controls
         public static readonly Color ValidColor = Color.FromArgb(46, 125, 50);
         public static readonly Color WarningColor = Color.FromArgb(230, 126, 0);
         public static readonly Color InvalidColor = Color.FromArgb(198, 40, 40);
-        public static readonly Color NeutralColor = Color.SlateGray;
+        public static Color NeutralColor => Theme.Colors.NeutralButton;
 
         private readonly Label titleLabel = new();
         private readonly Label summaryLabel = new();
@@ -571,7 +571,7 @@ namespace Pacioli.WindowsApp.Controls
 
         private static Color SeverityColor(Severity severity) => severity switch
         {
-            Severity.Notice => Color.DimGray,
+            Severity.Notice => Theme.Colors.SubtleText,
             Severity.Warning => WarningColor,
             _ => InvalidColor
         };

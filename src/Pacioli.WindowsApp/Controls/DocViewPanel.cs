@@ -33,6 +33,9 @@ namespace Pacioli.WindowsApp.Controls
             InitializeComponent();
 
             F_TopLabel.Text = title;
+            F_TopLabel.ForeColor = Theme.Colors.TitleText;
+            F_TitlePanel.BackColor = Theme.Colors.ContentTitle;
+            F_WebView.DefaultBackgroundColor = Color.FromArgb(Theme.Colors.Content.ToArgb());
             RoundedCorners.Apply(F_TitlePanel);
         }
 
@@ -84,6 +87,11 @@ namespace Pacioli.WindowsApp.Controls
             {
                 return;
             }
+
+            /* The bar and the background of the PDF viewer follow the appearance. */
+            F_WebView.CoreWebView2.Profile.PreferredColorScheme = Theme.IsDark
+                ? CoreWebView2PreferredColorScheme.Dark
+                : CoreWebView2PreferredColorScheme.Light;
 
             F_WebView.Source = new Uri(fileName);
         }

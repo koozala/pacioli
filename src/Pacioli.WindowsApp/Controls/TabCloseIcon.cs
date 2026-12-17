@@ -1,3 +1,4 @@
+using Pacioli.WindowsApp.Util;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -49,6 +50,12 @@ namespace Pacioli.WindowsApp.Controls
 
             tabs.DrawItem += OnDrawItem;
             tabs.MouseDown += OnMouseDown;
+
+            if (Theme.IsColored)
+            {
+                _ = new FramePainter(tabs);
+            }
+
             tabs.MouseMove += OnMouseMove;
             tabs.MouseLeave += OnMouseLeave;
         }
@@ -89,7 +96,7 @@ namespace Pacioli.WindowsApp.Controls
             Rectangle tab = tabs.GetTabRect(e.Index);
             bool selected = e.Index == tabs.SelectedIndex;
 
-            using (SolidBrush back = new SolidBrush(selected ? SystemColors.Window : SystemColors.Control))
+            using (SolidBrush back = new SolidBrush(selected ? Theme.Colors.Content : Theme.Colors.Tab))
             {
                 e.Graphics.FillRectangle(back, tab);
             }
@@ -122,7 +129,7 @@ namespace Pacioli.WindowsApp.Controls
 
             if (space <= 0 || !signColours.TryGetValue(value[..space], out Color colour))
             {
-                TextRenderer.DrawText(g, value, tabs.Font, bounds, SystemColors.ControlText,
+                TextRenderer.DrawText(g, value, tabs.Font, bounds, Theme.Colors.Text,
                     TextFlags | TextFormatFlags.EndEllipsis);
                 return;
             }
@@ -142,7 +149,7 @@ namespace Pacioli.WindowsApp.Controls
             TextRenderer.DrawText(g, sign, tabs.Font, signBounds, colour, TextFlags);
 
             var restBounds = Rectangle.FromLTRB(signBounds.Right, bounds.Top, bounds.Right, bounds.Bottom);
-            TextRenderer.DrawText(g, rest, tabs.Font, restBounds, SystemColors.ControlText,
+            TextRenderer.DrawText(g, rest, tabs.Font, restBounds, Theme.Colors.Text,
                 TextFlags | TextFormatFlags.EndEllipsis);
         }
 
@@ -152,11 +159,11 @@ namespace Pacioli.WindowsApp.Controls
          */
         private static void DrawCrossInBox(Graphics g, Rectangle icon, bool hot)
         {
-            Color colour = hot ? SystemColors.ControlText : SystemColors.ControlDark;
+            Color colour = hot ? Theme.Colors.Text : Theme.Colors.Border;
 
             if (hot)
             {
-                using SolidBrush back = new SolidBrush(SystemColors.ControlLight);
+                using SolidBrush back = new SolidBrush(Theme.Colors.TabIconHover);
                 g.FillRectangle(back, icon);
             }
 
@@ -224,6 +231,67 @@ namespace Pacioli.WindowsApp.Controls
             }
 
             return -1;
+        }
+
+        /*
+         * Paints the free part of the header row and the frame around the page with the
+         * color of the window.
+         *
+         * The tab control draws these parts itself, in the light colors of the visual
+         * style, also in the dark mode. OwnerDrawFixed gives only the tabs to the program.
+         * Thus this class paints over the light parts after each paint of the control.
+         * The page and the tabs keep their own paint.
+         */
+        private sealed class FramePainter : NativeWindow
+        {
+            private const int WmPaint = 0x000F;
+
+            /* The width of the frame of the visual style around a tab, in pixels. */
+            private const int EdgeWidth = 2;
+
+            private readonly TabControl tabs;
+
+            public FramePainter(TabControl tabs)
+            {
+                this.tabs = tabs;
+
+                if (tabs.IsHandleCreated)
+                {
+                    AssignHandle(tabs.Handle);
+                }
+
+                tabs.HandleCreated += (sender, e) => AssignHandle(tabs.Handle);
+                tabs.HandleDestroyed += (sender, e) => ReleaseHandle();
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                base.WndProc(ref m);
+
+                if (m.Msg == WmPaint)
+                {
+                    PaintFrame();
+                }
+            }
+
+            private void PaintFrame()
+            {
+                using Region free = new Region(tabs.ClientRectangle);
+                free.Exclude(tabs.DisplayRectangle);
+
+                /*
+                 * The edge of each tab is free too, because the visual style draws a
+                 * light frame there. The tab keeps the inner part that OnDrawItem paints.
+                 */
+                for (int i = 0; i < tabs.TabCount; i++)
+                {
+                    free.Exclude(Rectangle.Inflate(tabs.GetTabRect(i), -EdgeWidth, -EdgeWidth));
+                }
+
+                using Graphics g = Graphics.FromHwnd(tabs.Handle);
+                using SolidBrush back = new SolidBrush(Theme.Colors.Surface);
+                g.FillRegion(back, free);
+            }
         }
     }
 }

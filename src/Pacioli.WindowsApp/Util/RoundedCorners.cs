@@ -99,7 +99,7 @@ namespace Pacioli.WindowsApp.Util
                         bounds.Height - width);
 
                     using var outline = RoundedRectangle(line, Math.Max(0, radius - width / 2));
-                    using var pen = new Pen(SystemColors.ControlDark, width);
+                    using var pen = new Pen(Theme.Colors.Border, width);
                     graphics.DrawPath(pen, outline);
                 }
             }

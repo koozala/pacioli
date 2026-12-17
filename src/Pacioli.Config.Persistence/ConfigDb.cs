@@ -113,7 +113,7 @@ namespace Pacioli.Config.Persistence
                 var command = connection.CreateCommand();
                 command.CommandText =
                     @"
-SELECT User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData, ValidateOnOpen
+SELECT User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData, ValidateOnOpen, Theme
 FROM UserPreferences
 WHERE User = $user
 ";
@@ -136,6 +136,7 @@ WHERE User = $user
                             Bool(reader, "PerformUpdateCheck", preferences.PerformUpdateCheck);
                         preferences.SendRatingData = Bool(reader, "SendRatingData", preferences.SendRatingData);
                         preferences.ValidateOnOpen = Bool(reader, "ValidateOnOpen", preferences.ValidateOnOpen);
+                        preferences.Theme = Text(reader, "Theme", preferences.Theme);
                     }
                 }
                 return preferences;
@@ -152,7 +153,7 @@ WHERE User = $user
                 command.CommandText =
                     @"
 UPDATE UserPreferences
-SET Folder = $folder, AttachmentFolder = $attachFlr, Language = $lang, OpenAfterSave = $openAfterSave, PerformUpdateCheck = $performUpdateCheck, SendRatingData = $sendRatingData, ValidateOnOpen = $validateOnOpen
+SET Folder = $folder, AttachmentFolder = $attachFlr, Language = $lang, OpenAfterSave = $openAfterSave, PerformUpdateCheck = $performUpdateCheck, SendRatingData = $sendRatingData, ValidateOnOpen = $validateOnOpen, Theme = $theme
 WHERE User = $user
 ";
                 AddParameters(command, pref);
@@ -162,8 +163,8 @@ WHERE User = $user
                     var command2 = connection.CreateCommand();
                     command2.CommandText =
                         @"
-INSERT INTO UserPreferences (User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData, ValidateOnOpen)
-VALUES ($user, $folder, $attachFlr, $lang, $openAfterSave, $performUpdateCheck, $sendRatingData, $validateOnOpen)
+INSERT INTO UserPreferences (User, Folder, AttachmentFolder, Language, OpenAfterSave, PerformUpdateCheck, SendRatingData, ValidateOnOpen, Theme)
+VALUES ($user, $folder, $attachFlr, $lang, $openAfterSave, $performUpdateCheck, $sendRatingData, $validateOnOpen, $theme)
 ";
                     AddParameters(command2, pref);
                     r = command2.ExecuteNonQuery();
@@ -201,6 +202,7 @@ VALUES ($user, $folder, $attachFlr, $lang, $openAfterSave, $performUpdateCheck, 
             command.Parameters.AddWithValue("$performUpdateCheck", pref.PerformUpdateCheck);
             command.Parameters.AddWithValue("$sendRatingData", pref.SendRatingData);
             command.Parameters.AddWithValue("$validateOnOpen", pref.ValidateOnOpen);
+            command.Parameters.AddWithValue("$theme", pref.Theme);
         }
 
         public void SaveProgramInfoVersionName(string versionName)
@@ -563,11 +565,12 @@ WHERE User = $user
                 var command = connection.CreateCommand();
                 command.CommandText =
                     @"
-CREATE TABLE IF NOT EXISTS UserPreferences (User TEXT, Folder TEXT, AttachmentFolder TEXT, Language TEXT, OpenAfterSave BOOLEAN, PerformUpdateCheck BOOLEAN, SendRatingData BOOLEAN, ValidateOnOpen BOOLEAN)
+CREATE TABLE IF NOT EXISTS UserPreferences (User TEXT, Folder TEXT, AttachmentFolder TEXT, Language TEXT, OpenAfterSave BOOLEAN, PerformUpdateCheck BOOLEAN, SendRatingData BOOLEAN, ValidateOnOpen BOOLEAN, Theme TEXT)
 ";
                 command.ExecuteNonQuery();
 
                 AddColumnIfMissing(connection, "ValidateOnOpen", "BOOLEAN");
+                AddColumnIfMissing(connection, "Theme", "TEXT");
             }
         }
 

@@ -565,3 +565,110 @@ the widths.
 
 Status of 2026-11-29. See `doc/UX-Review.md`: the open UX issues of the app on the
 screen and in the code, and how to examine the app with screenshots.
+
+## Conversion of the Windows app to WinUI 3 (assessment)
+
+Status of 2026-12-17. Assessment only. Nothing is changed.
+
+### Result
+
+A conversion is possible. It is a new UI, not a conversion of the code: no tool
+changes Windows Forms code and designer files into XAML. Only the project
+`Pacioli.WindowsApp` changes (approximately 7,300 lines, with the designer files).
+The libraries have no UI and stay as they are: `En16931`, `Pacioli.Pdf`,
+`Pacioli.Validation`, `Pacioli.Preview`, `Pacioli.Language`,
+`Pacioli.Config.Persistence`, `Pacioli.Updater`.
+
+### Easy parts
+
+- WebView2: WinUI 3 has its own WebView2 control.
+- Tabs: `TabView` has close buttons. `TabCloseIcon.cs` is then not necessary.
+- Rounded corners, Fluent style, dark mode: WinUI 3 has them. `RoundedCorners.cs`
+  is then not necessary.
+- Start screen (`LogoPanel.cs`): XAML layout and `SvgImageSource` replace the paint code.
+- Tooltips, context menus, `Invoke`/`BeginInvoke`: `ToolTipService`, `MenuFlyout`,
+  `DispatcherQueue`.
+
+### Difficult parts
+
+1. **List of findings** (`ValidationPanel.cs`). The list uses `ListView` with
+   columns, groups and grid lines. WinUI 3 has no such control. Use a `ListView`
+   with a template, or the DataGrid of the Community Toolkit 7.x. That DataGrid
+   gets no new development.
+2. **XML tree** (`XmlViewPanel*.cs`). The tree draws its nodes itself and
+   measures the width of the text. In WinUI 3, a `TreeView` with templates
+   replaces this. Make sure that the speed is satisfactory for large XML files.
+3. **Splitters of the views** (`ViewSplitPanel.cs`). WinUI 3 has no splitter.
+   Use the `GridSplitter` of the Community Toolkit, or a control of your own.
+4. **Message boxes** (16 calls). `ContentDialog` replaces `MessageBox`. It is
+   asynchronous, thus the flow changes, for example the decisions of the user in
+   the check of attachments (`DefenderScanner.cs`, `AttachmentStore.cs`).
+5. **Dialogs** (`AppSettingsForm`, `RatingForm`, file dialogs). Forms become
+   `ContentDialog` or windows. File pickers in an unpackaged app need the window
+   handle.
+6. **Drag and drop** (62 places in 6 files). The API is different and asynchronous.
+   The drop on the WebView2 needs a test.
+7. **Texts of the forms** (`*.de.resx`, `*.en.resx`). Change them to `.resw` with
+   `x:Uid`, or bind them to `Pacioli.Language`.
+
+### Installation and update
+
+- The app can stay unpackaged and self-contained
+  (`WindowsAppSDKSelfContained`). Then `paciolisetup.exe` and the updater stay as
+  they are. The installation becomes larger.
+- WinUI 3 needs Windows 10 version 1809 or later.
+- MSIX is possible, but it changes the update model. It is not necessary.
+
+### Risks and effort
+
+- Visual Studio has no visual designer for WinUI 3. The work is in XAML only.
+- The app has no automatic UI tests. A manual test of all functions is necessary.
+- Estimate: 4 to 8 weeks for one developer who knows WinUI 3.
+
+### Alternatives
+
+- **WPF with the Fluent theme (.NET 9 and later).** It has a mature `DataGrid`,
+  `GridSplitter`, `TreeView` and WebView2. Less risk than WinUI 3, and also a
+  Fluent look. It is also a new UI.
+- **Keep Windows Forms and improve the look step by step.** This costs the least.
+  Examples: rounded corners, flat buttons, more space. Dark mode in Windows Forms
+  is experimental.
+
+## Appearance: light, dark, blue, and the setting of Windows
+
+Status of 2026-12-17. Done. The user selects the appearance in the settings
+("Darstellung"). The value goes into the column `Theme` of `UserPreferences`. The
+default is "Light", thus the program looks as before after an update.
+
+### Findings
+
+- Windows Forms (.NET 10) sets the color mode only at the start
+  (`Application.SetColorMode` in `Program.Main`). Thus a new appearance needs a
+  restart. The settings ask the user, and `Application.Restart` starts the program
+  again. The open documents close.
+- "Same as Windows" reads the setting of Windows at the start. A change in Windows
+  while the program runs applies at the next start.
+- The fixed colors are now in `Util/Theme.cs` (`ThemePalette`). The light palette has
+  the colors of before.
+- The dark mode of Windows Forms leaves some parts light. The program corrects them:
+  - The tab control paints the free part of the header row and the frame light.
+    `TabCloseIcon.FramePainter` paints over them.
+  - A text box with a 3D border gets a light frame. In the dark mode it gets a
+    single line.
+  - The list view paints the names of the groups dark blue, and no visual style
+    changes that. `Util/DarkGroupHeaders.cs` paints them itself. It uses the
+    internal property `ListViewGroup.ID`. If a later version of Windows Forms
+    removes it, the names are dark blue again, but nothing fails.
+- The blue appearance is a light appearance with blue colors, a blue menu
+  (`ToolStripProfessionalRenderer`) and a blue title bar (Windows 11 only).
+- The PDF viewer (WebView2) follows the dark mode with its bar and its background.
+  The pages stay white.
+
+### Open
+
+1. The thin lines of the logo on the start screen are black. On the dark background
+   they are almost invisible. A light version of the logo would help.
+2. The title bar in the dark mode shows the accent color of Windows if the user
+   selected "Show accent color on title bars". This is the behavior of Windows.
+3. The message boxes (`MessageBox.Show`) use the style of Windows, not the
+   appearance of the program.
